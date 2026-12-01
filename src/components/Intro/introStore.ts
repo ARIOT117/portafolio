@@ -9,10 +9,10 @@ import { useSyncExternalStore } from 'react'
 export type IntroPhase = 'type' | 'fly' | 'done'
 
 export const INTRO_STORAGE_KEY = 'intro-seen'
-/** Tiempo que dura la fase `type` antes de volar (decodificado, golpe, nombre; total con vuelo ~2.75 s). */
-export const TYPE_MS = 1950
+/** Tiempo que dura la fase `type` antes de volar (decodificado, golpe, nombre; total con vuelo ~1.35 s). */
+export const TYPE_MS = 900
 /** Duración del vuelo; coincide con el layout transition de la Nav. */
-export const FLY_MS = 800
+export const FLY_MS = 450
 
 function shouldSkipIntro(): boolean {
   // Entrada directa a una vista de proyecto: sin intro

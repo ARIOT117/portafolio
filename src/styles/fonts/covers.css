@@ -1,0 +1,58 @@
+/* Fuentes de las portadas de carpeta: subconjunto mínimo generado con `npm run fonts`
+   (scripts/subset-cover-fonts.mjs). Los layouts de proyecto usan sus fuentes completas. */
+@font-face {
+  font-family: 'Fraunces Cover';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../assets/fonts/cover/fraunces-600.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces Cover';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../assets/fonts/cover/fraunces-italic-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Manrope Cover';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600 800;
+  src: url(../../assets/fonts/cover/manrope-600-800.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Figtree Cover';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url(../../assets/fonts/cover/figtree-800.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono Cover';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../assets/fonts/cover/ibm-plex-mono-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono Cover';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../assets/fonts/cover/ibm-plex-mono-500.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono Cover';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../assets/fonts/cover/jetbrains-mono-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Rajdhani Cover';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../assets/fonts/cover/rajdhani-600.woff2) format('woff2');
+}

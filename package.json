@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "images": "node scripts/optimize-images.mjs",
+    "fonts": "node scripts/subset-cover-fonts.mjs",
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
@@ -36,6 +37,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "jsdom": "^31.0.1",
     "sharp": "^0.35.5",
+    "subset-font": "^2.9.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.6",
     "vitest": "^5.1.1"

@@ -1,4 +1,4 @@
-import { useContext, useRef, type PointerEvent } from 'react'
+import { memo, useContext, useRef, type PointerEvent } from 'react'
 import { Link, useLocation } from 'react-router'
 import { projects, type Project } from '../../content/projects'
 import { useProjectText } from '../../content/useProjectText'
@@ -12,7 +12,7 @@ import styles from './Folder.module.css'
 
 const MAGNET_PX = 6
 
-export default function Folder({ project, caption = true }: { project: Project; caption?: boolean }) {
+function Folder({ project, caption = true }: { project: Project; caption?: boolean }) {
   const { t } = useT()
   const text = useProjectText(project)
   const location = useLocation()
@@ -72,3 +72,5 @@ export default function Folder({ project, caption = true }: { project: Project; 
     </Link>
   )
 }
+
+export default memo(Folder)

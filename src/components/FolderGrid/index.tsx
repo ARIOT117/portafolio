@@ -18,8 +18,8 @@ const USER_DWELL_MS = 5500
 const DRAG_DEG_PER_PX = 0.32
 const DRAG_THRESHOLD = 6
 const RESUME_DELAY = 1400
-/** Cuánto se inclinan hacia el centro las carpetas laterales (fracción de su ángulo). */
-const TILT = 0.38
+/** Perspectiva (px) que tenía el anillo 3D; se usa para calcular la escala por profundidad. */
+const PERSPECTIVE = 1500
 
 const labels = {
   es: { prev: 'Proyecto anterior', next: 'Proyecto siguiente', ring: 'Carrusel de proyectos', pause: 'Pausar el carrusel', play: 'Reanudar el carrusel', pick: 'Elegir proyecto' },
@@ -62,8 +62,6 @@ export default function FolderGrid() {
     const i = projects.findIndex((p) => p.slug === open)
     return i < 0 ? 0 : i
   })
-  // Carpeta más cercana al ángulo actual (no al pie): la que flota y desenfoca mientras gira el anillo.
-  const [near, setNear] = useState(front)
   const [userPaused, setUserPaused] = useState(false)
   // El lector de pantalla solo anuncia el pie tras una interacción; el avance automático es mudo.
   const [live, setLive] = useState(false)
@@ -73,6 +71,8 @@ export default function FolderGrid() {
     angle: 0,
     target: 0,
     radius: 300,
+    /** Distancia vertical del centro de las carpetas al origen de la perspectiva (45 % del escenario). */
+    cy: 0,
     anim: null as null | { stop: () => void },
     dragging: false,
     moved: false,
@@ -83,7 +83,7 @@ export default function FolderGrid() {
     dwell: 0,
     userPaused: false,
     front: 0,
-    near: -1,
+    still: -2,
     open: null as string | null,
   })
 
@@ -101,23 +101,39 @@ export default function FolderGrid() {
         el.style.transform = 'none'
         el.style.zIndex = '20'
         face.style.opacity = '1'
-        face.style.filter = 'none'
+        el.style.visibility = ''
       } else {
-        const x = Math.sin(rad) * s.radius
+        // Anillo en 2D (sin 3D real: la composición por software no lo aguanta). La profundidad se
+        // emula con escala: la perspectiva de 1500 px que producía el desplazamiento en z se pliega aquí.
         const z = (cos - 1) * s.radius
+        const p = PERSPECTIVE / (PERSPECTIVE - z)
         const k = (1 + cos) / 2 // 1 al frente, 0 atrás
-        // Las traseras se apagan y encogen para leerse «detrás» sin asomar junto a la frontal.
-        el.style.transform = `translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${(-th * TILT).toFixed(2)}deg) scale(${(1 - 0.12 * (1 - k)).toFixed(3)})`
+        const x = Math.sin(rad) * s.radius * p
+        const y = s.cy * (p - 1) // el origen de la perspectiva queda por encima del centro de la carpeta
+        const sc = p * (1 - 0.12 * (1 - k))
+        // La inclinación hacia el centro (antes rotateY) se descarta: un estrechamiento horizontal las
+        // dejaba más pequeñas que antes, porque la perspectiva del giro también las ensanchaba.
+        el.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${sc.toFixed(3)})`
         el.style.zIndex = String(Math.round(cos * 10) + 10)
         face.style.opacity = (0.15 + 0.85 * Math.pow(k, 1.6)).toFixed(3)
-        face.style.filter = `blur(${((1 - k) * 2.2).toFixed(2)}px)`
+        // Las traseras apenas se ven: se ocultan del todo para no pintarlas ni componerlas.
+        const hide = cos < -0.3
+        el.style.visibility = hide ? 'hidden' : ''
+        // Un elemento oculto no puede conservar el foco (quedaría invisible): pasa al escenario.
+        if (hide && el.contains(document.activeElement)) (document.activeElement as HTMLElement).blur()
       }
       el.style.pointerEvents = cos < -0.2 ? 'none' : ''
     }
-    const nearest = frontIndex(angle)
-    if (nearest !== s.near) {
-      s.near = nearest
-      setNear(nearest)
+    // Solo la carpeta exactamente al frente anima (vaivén y portada); el resto queda pausada.
+    const exact = Math.abs(wrap180(angle - Math.round(angle / STEP) * STEP)) < 0.01 ? frontIndex(angle) : -1
+    if (exact !== s.still) {
+      s.still = exact
+      for (let i = 0; i < N; i++) {
+        const el = itemRefs.current[i]
+        if (!el) continue
+        if (i === exact) el.removeAttribute('data-still')
+        else el.setAttribute('data-still', '')
+      }
     }
     // El pie cambia al aterrizar: durante un vuelo animado sigue al destino cuando ya está cerca.
     let fi = frontIndex(angle)
@@ -134,19 +150,21 @@ export default function FolderGrid() {
   const stopAnim = () => {
     c.current.anim?.stop()
     c.current.anim = null
+    if (!c.current.dragging) stageRef.current?.removeAttribute('data-moving')
   }
 
   /** Lleva el anillo a un ángulo con un muelle suave (sin rebote). */
   const animateTo = (target: number, velocity = 0, user = true) => {
     const s = c.current
     stopAnim()
+    stageRef.current?.setAttribute('data-moving', '')
     s.target = target
     s.dwell = user ? -(USER_DWELL_MS - DWELL_MS) : 0
     s.resumeAt = performance.now() + RESUME_DELAY
     const ctl = animate(s.angle, target, {
       type: 'spring',
-      stiffness: 70,
-      damping: 17,
+      stiffness: 140,
+      damping: 24,
       mass: 1,
       velocity,
       restDelta: 0.01,
@@ -155,6 +173,7 @@ export default function FolderGrid() {
       onComplete: () => {
         s.anim = null
         render(target)
+        if (!s.dragging) stageRef.current?.removeAttribute('data-moving')
       },
     })
     s.anim = ctl
@@ -182,6 +201,8 @@ export default function FolderGrid() {
     const measure = () => {
       const w = itemRefs.current[0]?.offsetWidth ?? 280
       c.current.radius = w * 1.15
+      const first = itemRefs.current[0]
+      if (first) c.current.cy = first.offsetTop + first.offsetHeight / 2 - stage.clientHeight * 0.45
       render(c.current.angle)
     }
     const i = projects.findIndex((p) => p.slug === open)
@@ -226,18 +247,36 @@ export default function FolderGrid() {
       }
       raf = requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
+    // El bucle solo corre con la sección en pantalla y la pestaña visible.
+    const start = () => {
+      if (raf || !s.visible || document.hidden) return
+      last = performance.now()
+      raf = requestAnimationFrame(tick)
+    }
+    const stop = () => {
+      cancelAnimationFrame(raf)
+      raf = 0
+    }
+    const onVisibility = () => (document.hidden ? stop() : start())
+    document.addEventListener('visibilitychange', onVisibility)
     let io: IntersectionObserver | undefined
     if (stage && typeof IntersectionObserver !== 'undefined') {
       io = new IntersectionObserver(([e]) => {
         if (!e) return
         s.visible = e.isIntersecting
-        if (e.isIntersecting) s.resumeAt = performance.now() + 400
+        // Fuera de pantalla se pausan también las animaciones CSS (vaivén, sombra, portadas).
+        if (e.isIntersecting) stage.removeAttribute('data-offscreen')
+        else stage.setAttribute('data-offscreen', '')
+        if (e.isIntersecting) {
+          s.resumeAt = performance.now() + 400
+          start()
+        } else stop()
       })
       io.observe(stage)
-    }
+    } else start()
     return () => {
-      cancelAnimationFrame(raf)
+      stop()
+      document.removeEventListener('visibilitychange', onVisibility)
       io?.disconnect()
       stopAnim()
     }
@@ -268,6 +307,7 @@ export default function FolderGrid() {
       s.dragging = true
       s.moved = true
       stopAnim()
+      stageRef.current?.setAttribute('data-moving', '')
       d.angle = s.angle
       d.x = e.clientX
       d.lastX = e.clientX
@@ -289,6 +329,7 @@ export default function FolderGrid() {
     d.down = false
     if (!s.dragging) return
     s.dragging = false
+    stageRef.current?.removeAttribute('data-moving')
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
     const stale = performance.now() - d.lastT > 90
     const v = stale ? 0 : d.v
@@ -402,7 +443,9 @@ export default function FolderGrid() {
             if (e.pointerType !== 'mouse') return
             const s = c.current
             s.hover = true
-            if (!s.dragging && !s.open) animateTo(Math.round(s.angle / STEP) * STEP)
+            // Solo asienta un giro residual; si ya hay un vuelo en curso (flecha, avance) no lo pisa.
+            const rest = Math.round(s.angle / STEP) * STEP
+            if (!s.dragging && !s.open && !s.anim && Math.abs(s.angle - rest) > 0.05) animateTo(rest)
           }}
           onPointerLeave={(e) => {
             if (e.pointerType !== 'mouse') return
@@ -437,8 +480,6 @@ export default function FolderGrid() {
                     ref={(el) => {
                       faceRefs.current[i] = el
                     }}
-                    className={styles.face}
-                    data-front={i === near ? 'true' : 'false'}
                   >
                     <Folder project={p} caption={false} />
                   </div>

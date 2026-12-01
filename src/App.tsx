@@ -1,5 +1,5 @@
 import { AnimatePresence } from 'motion/react'
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Route, Routes, useLocation, useMatch, useNavigationType } from 'react-router'
 import Certificates from './components/Certificates'
 import Contact from './components/Contact'
@@ -10,9 +10,12 @@ import Intro from './components/Intro'
 import { useIntroPhase } from './components/Intro/introStore'
 import { preloadAllLayouts } from './components/layouts'
 import Nav from './components/Nav'
-import ProjectView from './components/ProjectView'
+import { loadProjectView } from './components/ProjectView/load'
 import { OpenProjectContext } from './components/ProjectView/context'
 import { useT } from './i18n/context'
+
+/** El visor de proyectos va en su propio chunk: la home no lo descarga hasta que hace falta. */
+const ProjectView = lazy(loadProjectView)
 
 /** El hash de la URL lo gestiona el router; aquí solo se mueve el foco al contenido. */
 function skipToMain(e: React.MouseEvent<HTMLAnchorElement>) {
@@ -73,7 +76,13 @@ export default function App() {
       <Routes location={backgroundLocation ?? location}>
         <Route path="*" element={<Home />} />
       </Routes>
-      <AnimatePresence>{slug && <ProjectView key={slug} slug={slug} />}</AnimatePresence>
+      <AnimatePresence>{slug && (
+          // Suspense dentro del hijo con key: AnimatePresence conserva el elemento al salir
+          // y usePresence del diálogo sigue viendo su contexto a través del Suspense.
+          <Suspense key={slug} fallback={null}>
+            <ProjectView slug={slug} />
+          </Suspense>
+        )}</AnimatePresence>
     </OpenProjectContext.Provider>
   )
 }

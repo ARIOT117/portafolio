@@ -29,7 +29,7 @@
   max-width: 40ch;
 }
 
-/* Carrusel 3D */
+/* Carrusel: anillo en 2D (escala y opacidad emulan la profundidad) */
 .clip {
   overflow-x: clip;
   padding-block: var(--space-4);
@@ -40,8 +40,6 @@
   position: relative;
   /* Carpeta 360:270 (0.75 del ancho) + holgura para las hojas que suben + pie */
   height: calc(var(--fw) * 0.75 + 4rem);
-  perspective: 1500px;
-  perspective-origin: 50% 45%;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -58,8 +56,7 @@
   margin: 0;
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
-  /* El plano del anillo (z=0) taparía a las carpetas laterales, que están detrás */
+  /* El plano del anillo taparía a las carpetas laterales, que están detrás */
   pointer-events: none;
 }
 
@@ -69,12 +66,7 @@
   inset-inline-start: 50%;
   width: var(--fw);
   margin-inline-start: calc(var(--fw) / -2);
-  will-change: transform;
   pointer-events: auto;
-}
-
-.face {
-  will-change: opacity, filter;
 }
 
 .controls {

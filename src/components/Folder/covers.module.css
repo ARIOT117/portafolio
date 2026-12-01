@@ -11,6 +11,8 @@
   overflow: hidden;
   container-type: size;
   user-select: none;
+  /* Escaladas en 2D, las letras pequeñas se ajustan a píxel entero y quedan disparejas ("Ca ts") */
+  text-rendering: geometricPrecision;
   --ease: cubic-bezier(0.45, 0, 0.55, 1);
 }
 
@@ -25,9 +27,19 @@
   pointer-events: none;
 }
 
+/* Solo la carpeta del frente anima; el anillo en giro mueve solo transforms */
+:global([data-still]) .cover *,
+:global([data-still]) .cover *::after,
+:global([data-moving]) .cover *,
+:global([data-moving]) .cover *::after {
+  animation-play-state: paused !important;
+}
+
 /* Animaciones congeladas con la carpeta en vuelo y en la hoja que vuela */
 :global([data-flying]) .cover *,
-.cover[data-eager] * {
+:global([data-flying]) .cover *::after,
+.cover[data-eager] *,
+.cover[data-eager] *::after {
   animation-play-state: paused !important;
 }
 
@@ -40,7 +52,7 @@
 /* ---------- Eclipse Rojo ---------- */
 .cover[data-cover='eclipse-rojo'] {
   background: #04070d;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Rajdhani Cover', sans-serif;
   color: #f2ede4;
 }
 
@@ -102,15 +114,37 @@
   animation: erPulse 2.4s var(--ease) infinite;
 }
 
+/* Anillo de pulso: solo transform y opacity (sin repintar box-shadow). Mismo color que el punto. */
+.erAnomaly::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgb(212 80 26);
+  opacity: 0.7;
+  animation: erPing 2.4s var(--ease) infinite;
+}
+
 @keyframes erPulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(212 80 26 / 0.7);
     transform: scale(0.85);
   }
   50% {
-    box-shadow: 0 0 0 1.6cqw rgb(212 80 26 / 0);
     transform: scale(1.1);
+  }
+}
+
+/* Radio final = (3cqw + 2 * 1.6cqw) / 3cqw */
+@keyframes erPing {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(2.07);
+    opacity: 0;
   }
 }
 
@@ -168,7 +202,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.8cqw;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'IBM Plex Mono Cover', monospace;
   font-size: 3.4cqw;
   line-height: 1.2;
   letter-spacing: 0.04em;
@@ -192,7 +226,7 @@
 /* ---------- Gym Zong ---------- */
 .cover[data-cover='gym-zong'] {
   background: #faf8f4;
-  font-family: 'Manrope Variable', sans-serif;
+  font-family: 'Manrope Cover', sans-serif;
 }
 
 .gzRoot {
@@ -318,7 +352,7 @@
 /* ---------- ApiGym ---------- */
 .cover[data-cover='apigym'] {
   background: #0b1b20;
-  font-family: 'Manrope Variable', sans-serif;
+  font-family: 'Manrope Cover', sans-serif;
   color: #e6f4f0;
 }
 
@@ -412,7 +446,7 @@
   border-radius: 1.4cqw;
   background: rgb(61 217 184 / 0.14);
   border: 0.3cqw solid rgb(61 217 184 / 0.4);
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'IBM Plex Mono Cover', monospace;
   font-size: 3.2cqw;
   font-weight: 500;
   color: #3dd9b8;
@@ -422,7 +456,7 @@
 /* ---------- iMoney ---------- */
 .cover[data-cover='imoney'] {
   background: #111112;
-  font-family: 'Figtree Variable', sans-serif;
+  font-family: 'Figtree Cover', sans-serif;
   color: #f3f1ee;
 }
 
@@ -496,7 +530,7 @@
   border-radius: 99cqw;
   border: 0.3cqw solid #ff8a3d;
   background: rgb(255 138 61 / 0.12);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono Cover', monospace;
   font-size: 3.2cqw;
   font-weight: 400;
   color: #ff8a3d;
@@ -529,7 +563,7 @@
   padding: 3cqw 2.6cqw 6cqw;
   background: #f3f1ee;
   color: #161412;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono Cover', monospace;
   font-size: 2.3cqw;
   line-height: 1;
   white-space: nowrap;
@@ -590,7 +624,7 @@
 /* ---------- CATSTORE ---------- */
 .cover[data-cover='catstore'] {
   background: #f8f3e9;
-  font-family: 'Fraunces Variable', serif;
+  font-family: 'Fraunces Cover', serif;
   color: #322f25;
 }
 
@@ -677,7 +711,7 @@
   border-radius: 99cqw;
   background: #b04a2c;
   color: #f8f3e9;
-  font-family: 'Manrope Variable', sans-serif;
+  font-family: 'Manrope Cover', sans-serif;
   font-size: 3.1cqw;
   font-weight: 700;
   white-space: nowrap;

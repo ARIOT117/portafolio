@@ -22,6 +22,20 @@ function preloadGeist(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), preloadGeist()],
+  build: {
+    rolldownOptions: {
+      output: {
+        // Librerías en chunks propios: se cachean aparte y un deploy de la app no las invalida.
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 30 },
+            { name: 'router', test: /node_modules[\\/]react-router[\\/]/, priority: 20 },
+            { name: 'motion', test: /node_modules[\\/](motion|framer-motion|motion-dom|motion-utils)[\\/]/, priority: 10 },
+          ],
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     globals: true,

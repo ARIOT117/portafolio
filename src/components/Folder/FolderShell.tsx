@@ -1,4 +1,4 @@
-import { useId, type CSSProperties, type ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import styles from './Folder.module.css'
 
 /*
@@ -60,7 +60,6 @@ interface Props {
  */
 export default function FolderShell({ sheet }: Props) {
   const uid = useId().replace(/:/g, '')
-  const clipId = `flap-clip-${uid}`
   const paperId = `paper-shadow-${uid}`
   const flapId = `flap-shadow-${uid}`
   return (
@@ -80,11 +79,7 @@ export default function FolderShell({ sheet }: Props) {
           </span>
 
           <span className={styles.flap} data-folder-part>
-            <span className={styles.glass} style={{ clipPath: `url(#${clipId})` } as CSSProperties} />
             <svg className={styles.flapSvg} viewBox="0 0 360 241" preserveAspectRatio="none" fill="none">
-              <clipPath id={clipId} clipPathUnits="objectBoundingBox">
-                <path d={FLAP_PATH} transform="scale(0.0027778 0.0041494)" />
-              </clipPath>
               <g filter={`url(#${flapId})`}>
                 <path className={styles.flapFill} d={FLAP_PATH} />
                 <path className={styles.flapStroke} d={FLAP_EDGE} />

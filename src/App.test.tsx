@@ -67,9 +67,9 @@ describe('carpetas y vista de proyecto', () => {
     expect(screen.getByRole('link', { name: 'Abrir Gym Zong' })).toBeInTheDocument()
   })
 
-  it('un slug inválido muestra el aviso y un enlace a la home', () => {
+  it('un slug inválido muestra el aviso y un enlace a la home', async () => {
     renderAt('/p/no-existe')
-    expect(screen.getByText('No encontré ese proyecto.')).toBeInTheDocument()
+    expect(await screen.findByText('No encontré ese proyecto.')).toBeInTheDocument()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Ir al inicio' }).some((a) => a.getAttribute('href') === '/')).toBe(true)
   })

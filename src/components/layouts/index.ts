@@ -1,5 +1,6 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 import type { Project, ProjectSlug } from '../../content/projects'
+import { preloadProjectView } from '../ProjectView/load'
 
 type LayoutModule = { default: ComponentType<{ project: Project }> }
 
@@ -47,8 +48,9 @@ export const layouts: Record<ProjectSlug, LazyExoticComponent<ComponentType<{ pr
   catstore: lazyLayout(loaders.catstore),
 }
 
-/** Empieza a descargar el layout de un proyecto (el import() se comparte con lazy). */
+/** Empieza a descargar el layout de un proyecto y el visor (el import() se comparte con lazy). */
 export function preloadLayout(slug: string): void {
+  preloadProjectView()
   if (slug in loaders) void loaders[slug as ProjectSlug]().catch(() => undefined)
 }
 
@@ -57,7 +59,10 @@ export function preloadAllLayouts(): void {
   // Con ahorro de datos solo se descarga el layout que se abre.
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
   if (conn?.saveData) return
-  const run = () => (Object.keys(loaders) as ProjectSlug[]).forEach(preloadLayout)
+  const run = () => {
+    preloadProjectView()
+    ;(Object.keys(loaders) as ProjectSlug[]).forEach(preloadLayout)
+  }
   if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 4000 })
   else window.setTimeout(run, 1500)
 }
