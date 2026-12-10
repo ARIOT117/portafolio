@@ -249,7 +249,8 @@
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--color-ink-2);
-  animation: fadeOut 400ms linear var(--t-fade) forwards;
+  /* Se borra con un barrido, no con opacidad: el texto nunca queda a medio contraste */
+  animation: wipeOut 400ms var(--ease) var(--t-fade) forwards;
 }
 @media (min-width: 641px) {
   .cajetin {
@@ -266,7 +267,7 @@
   grid-template-columns: 2.5em 1fr;
   padding-block: 6px;
   border-top: 1px solid var(--color-ink);
-  animation: fadeIn 200ms linear var(--row-at) backwards;
+  animation: wipeIn 200ms linear var(--row-at) backwards;
 }
 .row:last-child { border-bottom: 1px solid var(--color-ink); }
 .rowN { color: var(--color-ink-3); }
@@ -289,6 +290,8 @@
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wipeIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes wipeOut { from { clip-path: inset(0); } to { clip-path: inset(0 0 0 100%); } }
 @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
 @keyframes nameIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes track { from { letter-spacing: 0.04em; } to { letter-spacing: var(--tracking-display); } }
