@@ -35,6 +35,90 @@
       1440
     ]
   },
+  "/projects/ardang/ambiente.webp": {
+    "width": 1280,
+    "webp": [
+      640,
+      960
+    ],
+    "avif": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "/projects/ardang/codigo.webp": {
+    "width": 1440,
+    "webp": [
+      640,
+      960
+    ],
+    "avif": [
+      640,
+      960,
+      1440
+    ]
+  },
+  "/projects/ardang/conversacion.webp": {
+    "width": 1440,
+    "webp": [
+      640,
+      960
+    ],
+    "avif": [
+      640,
+      960,
+      1440
+    ]
+  },
+  "/projects/ardang/estado.webp": {
+    "width": 1440,
+    "webp": [
+      640,
+      960
+    ],
+    "avif": [
+      640,
+      960,
+      1440
+    ]
+  },
+  "/projects/ardang/fuentes.webp": {
+    "width": 1440,
+    "webp": [
+      640,
+      960
+    ],
+    "avif": [
+      640,
+      960,
+      1440
+    ]
+  },
+  "/projects/ardang/memoria.webp": {
+    "width": 1440,
+    "webp": [
+      640,
+      960
+    ],
+    "avif": [
+      640,
+      960,
+      1440
+    ]
+  },
+  "/projects/ardang/vacio.webp": {
+    "width": 1440,
+    "webp": [
+      640,
+      960
+    ],
+    "avif": [
+      640,
+      960,
+      1440
+    ]
+  },
   "/projects/catstore/extra-01.webp": {
     "width": 1440,
     "webp": [
@@ -308,6 +392,92 @@
     "avif": [
       360,
       585
+    ]
+  },
+  "/projects/lanza-proof/ambiente.webp": {
+    "width": 1280,
+    "webp": [
+      640,
+      960
+    ],
+    "avif": [
+      640,
+      960,
+      1280
+    ]
+  },
+  "/projects/lanza-proof/informe-lanza.webp": {
+    "width": 880,
+    "webp": [],
+    "avif": [
+      880
+    ]
+  },
+  "/projects/lanza-proof/lighthouse-lanza.webp": {
+    "width": 880,
+    "webp": [],
+    "avif": [
+      880
+    ]
+  },
+  "/projects/lanza/antes-despues.webp": {
+    "width": 2880,
+    "webp": [
+      960,
+      1440
+    ],
+    "avif": [
+      960,
+      1440,
+      2880
+    ]
+  },
+  "/projects/lanza/diagnostico-movil.webp": {
+    "width": 780,
+    "webp": [
+      360,
+      540
+    ],
+    "avif": [
+      360,
+      540,
+      780
+    ]
+  },
+  "/projects/lanza/diagnostico.webp": {
+    "width": 1440,
+    "webp": [
+      640,
+      960
+    ],
+    "avif": [
+      640,
+      960,
+      1440
+    ]
+  },
+  "/projects/lanza/en-movil.webp": {
+    "width": 780,
+    "webp": [
+      360,
+      540
+    ],
+    "avif": [
+      360,
+      540,
+      780
+    ]
+  },
+  "/projects/lanza/inicio.webp": {
+    "width": 1440,
+    "webp": [
+      640,
+      960
+    ],
+    "avif": [
+      640,
+      960,
+      1440
     ]
   },
   "/certificates/eclipse-rojo-mini.webp": {

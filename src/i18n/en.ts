@@ -4,7 +4,7 @@ export const en: Dict = {
   meta: {
     title: 'Diego Esparza (ARIOT117) · Software developer',
     description:
-      'Portfolio of Diego Esparza, a software developer in Chihuahua, Mexico. Databases and AI integration.',
+      'Portfolio of Diego Esparza (ARIOT117), a Software Engineering student in Chihuahua, Mexico: local AI, quality tooling and apps, with case studies.',
   },
   nav: {
     brand: 'ARIOT117',
@@ -25,8 +25,8 @@ export const en: Dict = {
   hero: {
     greeting: "Hi, I'm",
     name: 'Diego Esparza',
-    role: 'Software developer focused on databases and AI integration.',
-    about: 'Software development student. Open to full-time roles and freelance projects.',
+    role: 'Software Engineering student. I build complete products: local AI, quality tooling and apps.',
+    about: 'Open to full-time roles and freelance projects.',
     location: 'Chihuahua, Mexico',
     ctaProjects: 'See projects',
     ctaContact: 'Contact',
@@ -119,6 +119,54 @@ export const en: Dict = {
   footer: {
     copyright: '© 2026 Diego Esparza · ARIOT117',
     built: 'Built with React, TypeScript and Motion',
+  },
+  ardang: {
+    name: 'ARDANG',
+    kicker: 'A local assistant that answers from my notes and shows the evidence',
+    summary:
+      'ARDANG answers questions from my Obsidian notes and the code in repositories I authorize. Everything runs on my computer with a small model served by Ollama, and every answer comes with cards showing the literal excerpt, its path, its lines and its fingerprint.',
+    role: [
+      'Defined the product, architecture and security rules',
+      'Designed the "Reading room" desktop interface',
+      'Directed and reviewed the implementation with AI agents',
+    ],
+    highlights: [
+      'Local model on 127.0.0.1, no cloud and no telemetry.',
+      'Evidence cards with path, lines and sha256 fingerprint.',
+      'Memory only on request, forgetting only with confirmation.',
+    ],
+  },
+  lanzaProof: {
+    name: 'Lanza Proof',
+    kicker: 'Website audits you can repeat and verify',
+    summary:
+      'An internal tool to review a site before handing it over: screenshots at three sizes, accessibility with axe-core, Lighthouse, links, visual diffs between versions and a report with a SHA-256 manifest. Approvals go into an append-only chain.',
+    role: [
+      'Designed what it checks and what a report may claim',
+      'Defined browser isolation and the target policy',
+      'Directed and reviewed the implementation with AI agents',
+    ],
+    highlights: [
+      'Playwright, axe-core and Lighthouse in a single run.',
+      'Chromium isolated with bubblewrap and a proxy that validates every IP.',
+      'HTML and PDF report with a SHA-256 manifest.',
+    ],
+  },
+  lanza: {
+    name: 'Lanza',
+    kicker: 'Website for the software studio I run in Chihuahua',
+    summary:
+      'A full redesign of the Lanza website, live at lanzaiacuu.com: Spanish and English with their own routes, a free rule-based AI assessment and a delivery sheet reviewed with Lanza Proof.',
+    role: [
+      'Design and development of the whole site',
+      'Assessment engine with 22 rules',
+      'Review with Lanza Proof and release',
+    ],
+    highlights: [
+      'Spanish and English with their own routes, sitemap and hreflang.',
+      'Deterministic AI assessment: same answers, same result.',
+      'In production on Vercel since December 10, 2026.',
+    ],
   },
   eclipseRojo: {
     name: 'Operation Red Eclipse',

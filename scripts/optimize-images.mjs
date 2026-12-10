@@ -21,6 +21,8 @@ const VARIANTS_BY_WIDTH = {
   2048: [1024], // textura de Marte
   1600: [800, 1200], // constancias
   1056: [640, 800],
+  1280: [640, 960], // ambientes ilustrativos de casos
+  2880: [960, 1440], // montaje antes/después de Lanza
 }
 
 const AVIF = { quality: 55, effort: 6 }

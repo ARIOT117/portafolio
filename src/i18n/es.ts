@@ -3,7 +3,7 @@ export const es = {
   meta: {
     title: 'Diego Esparza (ARIOT117) · Desarrollador de software',
     description:
-      'Portafolio de Diego Esparza, desarrollador de software en Chihuahua, México. Bases de datos e integración de IA.',
+      'Portafolio de Diego Esparza (ARIOT117), estudiante de Ingeniería de Software en Chihuahua, México: IA local, herramientas de calidad y apps, con casos de estudio.',
   },
   nav: {
     brand: 'ARIOT117',
@@ -24,9 +24,9 @@ export const es = {
   hero: {
     greeting: 'Hola, soy',
     name: 'Diego Esparza',
-    role: 'Desarrollador de software, con foco en bases de datos e integración de IA.',
+    role: 'Estudiante de Ingeniería de Software. Construyo productos completos: IA local, herramientas de calidad y apps.',
     about:
-      'Estudiante de desarrollo de software. Disponible para empleo y proyectos freelance.',
+      'Disponible para empleo y proyectos freelance.',
     location: 'Chihuahua, México',
     ctaProjects: 'Ver proyectos',
     ctaContact: 'Contacto',
@@ -119,6 +119,54 @@ export const es = {
   footer: {
     copyright: '© 2026 Diego Esparza · ARIOT117',
     built: 'Hecho con React, TypeScript y Motion',
+  },
+  ardang: {
+    name: 'ARDANG',
+    kicker: 'Asistente local que responde con mis notas y enseña la evidencia',
+    summary:
+      'ARDANG responde preguntas con mis notas de Obsidian y el código de repositorios que autorizo. Todo corre en mi computadora con un modelo pequeño servido por Ollama, y cada respuesta trae fichas con el fragmento literal, su ruta, sus líneas y su huella.',
+    role: [
+      'Definí el producto, la arquitectura y las reglas de seguridad',
+      'Diseñé la interfaz de escritorio «Sala de lectura»',
+      'Dirigí y revisé la implementación con agentes de IA',
+    ],
+    highlights: [
+      'Modelo local en 127.0.0.1, sin nube ni telemetría.',
+      'Fichas de evidencia con ruta, líneas y huella sha256.',
+      'Memoria solo a pedido y olvido con confirmación.',
+    ],
+  },
+  lanzaProof: {
+    name: 'Lanza Proof',
+    kicker: 'Auditorías de sitios que se pueden repetir y verificar',
+    summary:
+      'Herramienta interna para revisar un sitio antes de entregarlo: capturas en tres tamaños, accesibilidad con axe-core, Lighthouse, enlaces, comparación visual entre versiones y un informe con manifiesto SHA-256. Las aprobaciones quedan en una cadena que solo admite agregar.',
+    role: [
+      'Diseñé qué revisa y qué puede afirmar un informe',
+      'Definí el aislamiento del navegador y la política de destinos',
+      'Dirigí y revisé la implementación con agentes de IA',
+    ],
+    highlights: [
+      'Playwright, axe-core y Lighthouse en una sola corrida.',
+      'Chromium aislado con bubblewrap y un proxy que valida cada IP.',
+      'Informe HTML y PDF con manifiesto SHA-256.',
+    ],
+  },
+  lanza: {
+    name: 'Lanza',
+    kicker: 'Sitio del estudio de software que llevo en Chihuahua',
+    summary:
+      'Renovación completa del sitio de Lanza, publicado en lanzaiacuu.com: versión en español e inglés con rutas propias, un diagnóstico de IA gratuito que funciona con reglas y una hoja de entrega revisada con Lanza Proof.',
+    role: [
+      'Diseño y desarrollo del sitio completo',
+      'Motor de diagnóstico con 22 reglas',
+      'Revisión con Lanza Proof y publicación',
+    ],
+    highlights: [
+      'Español e inglés con rutas, sitemap y hreflang propios.',
+      'Diagnóstico de IA determinista: mismas respuestas, mismo resultado.',
+      'En producción en Vercel desde el 10 de diciembre de 2026.',
+    ],
   },
   eclipseRojo: {
     name: 'Operación Eclipse Rojo',

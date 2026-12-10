@@ -1,4 +1,12 @@
-export type ProjectSlug = 'eclipse-rojo' | 'gym-zong' | 'apigym' | 'imoney' | 'catstore'
+export type ProjectSlug =
+  | 'ardang'
+  | 'lanza-proof'
+  | 'lanza'
+  | 'eclipse-rojo'
+  | 'gym-zong'
+  | 'apigym'
+  | 'imoney'
+  | 'catstore'
 
 export type LinkKind = 'live' | 'demo' | 'repo' | 'play' | 'showcase' | 'instagram'
 
@@ -40,6 +48,57 @@ const imoneyScreens = [1, 2, 3, 4, 5, 6].map(
 
 export const projects: Project[] = [
   {
+    slug: 'ardang',
+    accent: '#D9A441',
+    accent2: '#16151A',
+    folderGradient: 'linear-gradient(160deg, #4A463C 0%, #26252B 55%, #16151A 100%)',
+    // Repositorio privado: el caso usa capturas con una bóveda ficticia.
+    links: [],
+    stack: ['Python', 'SQLite FTS5', 'Ollama', 'PySide6', 'whisper.cpp'],
+    assets: {
+      cover: '/projects/ardang/conversacion.webp',
+      images: [
+        '/projects/ardang/conversacion.webp',
+        '/projects/ardang/codigo.webp',
+        '/projects/ardang/memoria.webp',
+        '/projects/ardang/estado.webp',
+      ],
+    },
+    i18nKey: 'ardang',
+  },
+  {
+    slug: 'lanza-proof',
+    accent: '#3F4A12',
+    accent2: '#C4F24A',
+    folderGradient: 'linear-gradient(160deg, #E4E0D5 0%, #C9C4B6 55%, #A39E90 100%)',
+    // Herramienta interna con repositorio privado: sin enlaces públicos.
+    links: [],
+    stack: ['Node.js', 'TypeScript', 'Playwright', 'Lighthouse', 'axe-core'],
+    assets: {
+      cover: '/projects/lanza-proof/informe-lanza.webp',
+      images: ['/projects/lanza-proof/informe-lanza.webp', '/projects/lanza-proof/lighthouse-lanza.webp'],
+    },
+    i18nKey: 'lanzaProof',
+  },
+  {
+    slug: 'lanza',
+    accent: '#C4F24A',
+    accent2: '#0A0A0B',
+    folderGradient: 'linear-gradient(160deg, #34362A 0%, #18190F 55%, #0A0A0B 100%)',
+    links: [{ kind: 'live', href: 'https://www.lanzaiacuu.com/' }],
+    stack: ['Next.js', 'React', 'TypeScript', 'Zod', 'Playwright'],
+    assets: {
+      cover: '/projects/lanza/inicio.webp',
+      images: [
+        '/projects/lanza/inicio.webp',
+        '/projects/lanza/diagnostico.webp',
+        '/projects/lanza/en-movil.webp',
+        '/projects/lanza/diagnostico-movil.webp',
+      ],
+    },
+    i18nKey: 'lanza',
+  },
+  {
     slug: 'eclipse-rojo',
     accent: '#C1440E',
     accent2: '#2FB8D6',
@@ -72,25 +131,6 @@ export const projects: Project[] = [
     i18nKey: 'gymZong',
   },
   {
-    slug: 'apigym',
-    accent: '#3DD9B8',
-    accent2: '#0B1B20',
-    folderGradient: 'linear-gradient(160deg, #2A4750 0%, #12272D 55%, #0B1B20 100%)',
-    links: [
-      { kind: 'live', href: 'https://apigym-production-b297.up.railway.app/' },
-      { kind: 'repo', href: 'https://github.com/5-5DE/ApiGym' },
-    ],
-    stack: ['Node.js', 'JavaScript', 'SVG'],
-    team: '5-5DE',
-    assets: {
-      // Los ids de ejercicio salen del manifest; frames: /projects/apigym/<id>/frame-00.svg..frame-02.svg
-      cover: '/projects/apigym/manifest.json',
-      images: [],
-      manifest: '/projects/apigym/manifest.json',
-    },
-    i18nKey: 'apigym',
-  },
-  {
     slug: 'imoney',
     accent: '#FF8A3D',
     accent2: '#111112',
@@ -104,6 +144,23 @@ export const projects: Project[] = [
       logo: '/projects/imoney/ajolote-perfil.webp',
     },
     i18nKey: 'imoney',
+  },
+  {
+    slug: 'apigym',
+    accent: '#3DD9B8',
+    accent2: '#0B1B20',
+    folderGradient: 'linear-gradient(160deg, #2A4750 0%, #12272D 55%, #0B1B20 100%)',
+    // La API en Railway dejó de responder (404) en diciembre de 2026: solo se enlaza el repo.
+    links: [{ kind: 'repo', href: 'https://github.com/5-5DE/ApiGym' }],
+    stack: ['Node.js', 'JavaScript', 'SVG'],
+    team: '5-5DE',
+    assets: {
+      // Los ids de ejercicio salen del manifest; frames: /projects/apigym/<id>/frame-00.svg..frame-02.svg
+      cover: '/projects/apigym/manifest.json',
+      images: [],
+      manifest: '/projects/apigym/manifest.json',
+    },
+    i18nKey: 'apigym',
   },
   {
     slug: 'catstore',
