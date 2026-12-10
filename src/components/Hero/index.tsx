@@ -10,6 +10,9 @@ import { Build, ScrollScene } from "../motion/ScrollScene";
 import { useIntroPhase } from "../Intro/introStore";
 import styles from "./Hero.module.css";
 
+const NOW = { es: "Ahora", en: "Now" };
+const NOW_AND = { es: "y", en: "and" };
+
 const PROOF = {
   es: "1er lugar local · NASA Space Apps 2026",
   en: "1st place (local) · NASA Space Apps 2026",
@@ -22,13 +25,13 @@ export default function Hero() {
   const reduced = useReducedMotionSafe();
 
   const item: Variants = {
-    hidden: { opacity: 0, y: reduced ? 0 : 14 },
+    hidden: { opacity: 1, y: reduced ? 0 : 14 },
     show: (i: number) => ({
       opacity: 1,
       y: 0,
       transition: reduced
         ? reducedTransition
-        : { duration: 0.8, ease: easeOutExpo, delay: 0.3 + i * 0.08 },
+        : { duration: 0.8, ease: easeOutExpo, delay: 0.1 + i * 0.08 },
     }),
   };
   const state = phase === "type" ? "hidden" : "show";
@@ -139,6 +142,16 @@ export default function Hero() {
           >
             <p className={`mono ${styles.location}`}>{t.hero.location}</p>
             <p className={styles.about}>{t.hero.about}</p>
+            <p className={styles.now}>
+              <span className={`mono ${styles.nowLabel}`}>{NOW[lang]}</span>
+              <Link to="/p/ardang" state={{ backgroundLocation: location }}>
+                ARDANG 2.0
+              </Link>{" "}
+              {NOW_AND[lang]}{" "}
+              <Link to="/p/lanza-proof" state={{ backgroundLocation: location }}>
+                Lanza Proof
+              </Link>
+            </p>
           </motion.div>
         </Build>
       </div>

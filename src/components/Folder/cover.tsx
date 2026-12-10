@@ -41,6 +41,13 @@ const L = {
   ticketTotal: { es: 'TOTAL', en: 'TOTAL' } satisfies Bi,
   ticketFood: { es: 'Comida', en: 'Food' } satisfies Bi,
   cafe: { es: 'Cat café · Chihuahua', en: 'Cat café · Chihuahua' } satisfies Bi,
+  question: { es: '¿Cada cuánto riego en verano?', en: 'How often do I water in summer?' } satisfies Bi,
+  local: { es: 'Local · sin nube', en: 'Local · no cloud' } satisfies Bi,
+  perf: { es: 'Rend.', en: 'Perf.' } satisfies Bi,
+  report: { es: 'Informe', en: 'Report' } satisfies Bi,
+  axe: { es: 'axe · 0 violaciones', en: 'axe · 0 violations' } satisfies Bi,
+  headline: { es: 'Software entregado con comprobante.', en: 'Software delivered with proof.' } satisfies Bi,
+  assess: { es: 'Diagnóstico de IA', en: 'AI assessment' } satisfies Bi,
 }
 
 type Props = { project: Project; srcs: string[]; eager?: boolean }
@@ -222,6 +229,84 @@ function CatstoreCover({ eager }: Pick<Props, 'eager'>) {
   )
 }
 
+function ArdangCover() {
+  const { lang } = useT()
+  return (
+    <span className={styles.adRoot}>
+      <span className={styles.adMark}>ARDANG</span>
+      <span className={styles.adSeal}>
+        <span className={styles.adDot} />
+        {L.local[lang]}
+      </span>
+      <span className={styles.adCard}>
+        <span className={styles.adQuestion}>
+          {L.question[lang]} <span className={styles.adCite}>[D1]</span>
+        </span>
+        <span className={styles.adPath}>Riego/Calendario.md · L12–L18</span>
+        <span className={styles.adHash}>sha256 57c832e3</span>
+      </span>
+    </span>
+  )
+}
+
+const SCORES = [
+  { key: 'perf', value: 99 },
+  { key: 'a11y', value: 100 },
+  { key: 'seo', value: 100 },
+] as const
+
+function LanzaProofCover() {
+  const { lang } = useT()
+  return (
+    <span className={styles.lpRoot}>
+      <span className={styles.lpCross} data-pos="tl" />
+      <span className={styles.lpCross} data-pos="tr" />
+      <span className={styles.lpCross} data-pos="bl" />
+      <span className={styles.lpCross} data-pos="br" />
+      <span className={styles.lpHead}>
+        {L.report[lang]} · LP-9b2a3f
+      </span>
+      <span className={styles.lpRings}>
+        {SCORES.map((r) => (
+          <span key={r.key} className={styles.lpScore}>
+            <span className={styles.lpRing} style={{ '--v': r.value } as CSSProperties}>
+              <span className={styles.lpNum} data-mark={r.key === 'a11y' || undefined}>
+                {r.value}
+              </span>
+            </span>
+            <span className={styles.lpLabel}>{r.key === 'perf' ? L.perf[lang] : r.key === 'a11y' ? 'A11y' : 'SEO'}</span>
+          </span>
+        ))}
+      </span>
+      <span className={styles.lpRow}>
+        <span>{L.axe[lang]}</span>
+        <span className={styles.lpSha}>
+          SHA-256 <span className={styles.lpTick} />
+        </span>
+      </span>
+    </span>
+  )
+}
+
+function LanzaCover() {
+  const { lang } = useT()
+  return (
+    <span className={styles.lzRoot}>
+      <span className={styles.lzBrand}>
+        <svg viewBox="0 0 24 24" aria-hidden>
+          <path d="M5 11.5 12 5l7 6.5M5 19l7-6.5 7 6.5" />
+        </svg>
+        LANZA
+      </span>
+      <span className={styles.lzHead}>
+        {L.headline[lang]}
+        <span className={styles.lzBar} />
+      </span>
+      <span className={styles.lzPill}>{L.assess[lang]}</span>
+    </span>
+  )
+}
+
 /**
  * Contenido de la hoja: lo usan la hoja de la carpeta y la hoja que vuela, para que
  * sean idénticas. Todo se mide en cqw/cqh del contenedor, así escala sin deformarse.
@@ -230,6 +315,9 @@ function CatstoreCover({ eager }: Pick<Props, 'eager'>) {
 export function CoverArt({ project, srcs, eager }: Props) {
   return (
     <span className={styles.cover} data-cover={project.slug} data-eager={eager || undefined} aria-hidden>
+      {project.slug === 'ardang' && <ArdangCover />}
+      {project.slug === 'lanza-proof' && <LanzaProofCover />}
+      {project.slug === 'lanza' && <LanzaCover />}
       {project.slug === 'eclipse-rojo' && <EclipseCover eager={eager} />}
       {project.slug === 'gym-zong' && <GymZongCover eager={eager} />}
       {project.slug === 'apigym' && <ApiGymCover srcs={srcs} eager={eager} />}

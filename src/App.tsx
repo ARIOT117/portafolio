@@ -9,7 +9,9 @@ import Hero from './components/Hero'
 import Intro from './components/Intro'
 import { useIntroPhase } from './components/Intro/introStore'
 import { preloadAllLayouts } from './components/layouts'
+import Method from './components/Method'
 import Nav from './components/Nav'
+import Profile from './components/Profile'
 import { loadProjectView } from './components/ProjectView/load'
 import { OpenProjectContext } from './components/ProjectView/context'
 import { useT } from './i18n/context'
@@ -31,6 +33,8 @@ function Home() {
       <main id="contenido" tabIndex={-1}>
         <Hero />
         <FolderGrid />
+        <Profile />
+        <Method />
         <Certificates />
         <Contact />
       </main>

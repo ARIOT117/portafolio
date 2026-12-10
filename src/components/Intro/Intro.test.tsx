@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { LangProvider } from '../../i18n/LangProvider'
 import Intro from '.'
-import { resetIntroForTests } from './introStore'
+import { getIntroMode, getIntroPhase, replayIntro, resetIntroForTests, setIntroPhase } from './introStore'
 
 function renderIntro() {
   return render(
@@ -39,7 +39,6 @@ describe('Intro (decodificado)', () => {
   })
 
   it('al saltar con Escape pasa a done y desmonta la intro', async () => {
-    const { getIntroPhase } = await import('./introStore')
     renderIntro()
     expect(getIntroPhase()).toBe('type')
     fireEvent.keyDown(window, { key: 'Escape' })
@@ -49,10 +48,10 @@ describe('Intro (decodificado)', () => {
   it('avanza sola a done con temporizadores y no actualiza tras desmontar', async () => {
     vi.useFakeTimers()
     try {
-      const { getIntroPhase, TYPE_MS, FLY_MS } = await import('./introStore')
+      const { TYPE_MS, TYPE_MS_SHORT, FLY_MS } = await import('./introStore')
       const { unmount } = renderIntro()
       act(() => {
-        vi.advanceTimersByTime(TYPE_MS + 1)
+        vi.advanceTimersByTime((getIntroMode() === 'full' ? TYPE_MS : TYPE_MS_SHORT) + 1)
       })
       expect(getIntroPhase()).toBe('fly')
       act(() => {
@@ -66,5 +65,35 @@ describe('Intro (decodificado)', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+})
+
+describe('Intro (gestos, repetición y modos)', () => {
+  it('salta con la rueda y no bloquea el scroll', () => {
+    renderIntro()
+    expect(document.documentElement.style.overflow).not.toBe('hidden')
+    fireEvent.wheel(window)
+    expect(getIntroPhase()).toBe('fly')
+  })
+
+  it('replayIntro vuelve a type tras done, varias veces', () => {
+    window.scrollTo = vi.fn()
+    renderIntro()
+    for (let i = 0; i < 2; i++) {
+      act(() => setIntroPhase('done'))
+      expect(getIntroPhase()).toBe('done')
+      act(() => replayIntro())
+      expect(getIntroPhase()).toBe('type')
+    }
+    expect(window.scrollTo).toHaveBeenCalledTimes(2)
+  })
+
+  it('getIntroMode devuelve short con 2 núcleos y full con 8', () => {
+    const spy = vi.spyOn(navigator, 'hardwareConcurrency', 'get')
+    spy.mockReturnValue(2)
+    expect(getIntroMode()).toBe('short')
+    spy.mockReturnValue(8)
+    expect(getIntroMode()).toBe('full')
+    spy.mockRestore()
   })
 })

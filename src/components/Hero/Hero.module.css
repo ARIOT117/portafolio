@@ -133,9 +133,38 @@
   color: var(--color-ink-2);
 }
 
+.now {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.nowLabel {
+  margin-inline-end: var(--space-2);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-3);
+}
+
+.now a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  text-underline-offset: 0.25em;
+}
+
+.now a:hover {
+  text-decoration-color: currentColor;
+}
+
 @media (min-width: 48rem) {
   .foot {
     grid-template-columns: 1fr 1fr;
     align-items: baseline;
+  }
+  .now {
+    grid-column: 1 / -1;
   }
 }

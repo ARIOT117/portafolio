@@ -7,6 +7,7 @@ import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
 import { easeOutExpo, useReducedMotionSafe } from '../../styles/motion'
 import { Build, ScrollScene } from '../motion/ScrollScene'
+import CaseNotes from '../case/CaseNotes'
 import ProjectBasics, { ProjectClosing } from './ProjectBasics'
 import styles from './GymZongLayout.module.css'
 import Picture from '../Picture'
@@ -348,6 +349,7 @@ export default function GymZongLayout({ project }: { project: Project }) {
         </ScrollScene>
       </div>
 
+<CaseNotes slug="gym-zong" tone="light" />
       <ProjectClosing project={project} className={styles.closing} />
 
       {text.credits && <p className={styles.credits}>{text.credits}</p>}

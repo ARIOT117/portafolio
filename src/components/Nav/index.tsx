@@ -6,6 +6,12 @@ import { brandFlight } from '../Intro'
 import { useIntroPhase } from '../Intro/introStore'
 import styles from './Nav.module.css'
 
+const LABELS = {
+  es: { profile: 'Perfil', method: 'Método' },
+  en: { profile: 'Profile', method: 'Method' },
+}
+const SECTIONS = ['proyectos', 'perfil', 'metodo', 'constancias', 'contacto']
+
 export default function Nav() {
   const { t, lang, setLang } = useT()
   const phase = useIntroPhase()
@@ -13,12 +19,29 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const groupRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
+  const [active, setActive] = useState('')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Sección bajo la línea media del visor.
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id)
+      },
+      { rootMargin: '-50% 0px -50% 0px' },
+    )
+    for (const id of SECTIONS) {
+      const el = document.getElementById(id)
+      if (el) io.observe(el)
+    }
+    return () => io.disconnect()
   }, [])
 
   // Al cruzar 390 px se esconde uno de los dos controles de idioma: si tenía el foco, pasa a su pareja visible.
@@ -85,9 +108,22 @@ export default function Nav() {
           }}
         >
           <nav aria-label="Principal" className={styles.links}>
-            <Link to={{ pathname: '/', hash: '#proyectos' }}>{t.nav.projects}</Link>
-            <Link to={{ pathname: '/', hash: '#constancias' }} className={styles.linkCerts}>{t.nav.certificates}</Link>
-            <Link to={{ pathname: '/', hash: '#contacto' }}>{t.nav.contact}</Link>
+            {[
+              ['proyectos', t.nav.projects, ''],
+              ['perfil', LABELS[lang].profile, ''],
+              ['metodo', LABELS[lang].method, styles.linkHide],
+              ['constancias', t.nav.certificates, styles.linkHide],
+              ['contacto', t.nav.contact, ''],
+            ].map(([id, label, cls]) => (
+              <Link
+                key={id}
+                to={{ pathname: '/', hash: `#${id}` }}
+                className={cls || undefined}
+                aria-current={active === id ? 'location' : undefined}
+              >
+                {label}
+              </Link>
+            ))}
           </nav>
           <div ref={groupRef} role="group" aria-label={t.nav.language} className={styles.lang}>
             {options.map((o) => (

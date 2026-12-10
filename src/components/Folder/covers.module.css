@@ -716,3 +716,323 @@
   font-weight: 700;
   white-space: nowrap;
 }
+
+/* ---------- ARDANG: sala de lectura ---------- */
+.cover[data-cover='ardang'] {
+  background: #16151a;
+  color: #ece6da;
+  font-family: 'Manrope Cover', sans-serif;
+}
+
+.adRoot {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.adMark {
+  position: absolute;
+  inset-inline-start: 7cqw;
+  inset-block-start: 9cqh;
+  font-size: 3.4cqw;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: #ece6da;
+}
+
+.adSeal {
+  position: absolute;
+  inset-inline-end: 7cqw;
+  inset-block-start: 7cqh;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  padding: 1.3cqw 2.6cqw;
+  border: 0.3cqw solid rgb(95 167 154 / 0.55);
+  border-radius: 99cqw;
+  font-size: 2.8cqw;
+  font-weight: 700;
+  color: #5fa79a;
+  white-space: nowrap;
+}
+
+.adDot {
+  width: 1.8cqw;
+  height: 1.8cqw;
+  border-radius: 50%;
+  background: #5fa79a;
+  box-shadow: 0 0 1.6cqw rgb(95 167 154 / 0.7);
+}
+
+.adCard {
+  position: absolute;
+  inset-inline: 7cqw;
+  inset-block-start: 26cqh;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqw;
+  padding: 5cqw 5.5cqw;
+  background: #1e1d23;
+  border: 0.3cqw solid rgb(236 230 218 / 0.12);
+  border-inline-start: 0.9cqw solid #d9a441;
+  border-radius: 2.4cqw;
+  box-shadow: 0 2cqw 5cqw rgb(0 0 0 / 0.4);
+}
+
+.adQuestion {
+  font-family: 'Fraunces Cover', serif;
+  font-size: 5.6cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.adCite {
+  display: inline-block;
+  padding: 0.2cqw 1.4cqw;
+  border-radius: 1cqw;
+  background: #d9a441;
+  color: #16151a;
+  font-family: 'IBM Plex Mono Cover', monospace;
+  font-size: 3.1cqw;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: 0.5cqw;
+}
+
+.adPath,
+.adHash {
+  font-family: 'IBM Plex Mono Cover', monospace;
+  font-size: 3cqw;
+  color: rgb(236 230 218 / 0.72);
+  white-space: nowrap;
+}
+
+.adHash {
+  font-size: 2.7cqw;
+  color: rgb(236 230 218 / 0.5);
+}
+
+/* ---------- Lanza Proof: hoja de pruebas ---------- */
+.cover[data-cover='lanza-proof'] {
+  background: #f1ebdd;
+  color: #1b1a16;
+  font-family: 'Manrope Cover', sans-serif;
+}
+
+.lpRoot {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.lpCross {
+  position: absolute;
+  width: 4cqw;
+  height: 4cqw;
+}
+
+.lpCross::before,
+.lpCross::after {
+  content: '';
+  position: absolute;
+  background: #1b1a16;
+  opacity: 0.55;
+}
+
+.lpCross::before {
+  inset-inline: 0;
+  inset-block-start: 50%;
+  height: 0.3cqw;
+}
+
+.lpCross::after {
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: 0.3cqw;
+}
+
+.lpCross[data-pos='tl'] {
+  inset-inline-start: 3cqw;
+  inset-block-start: 4cqh;
+}
+
+.lpCross[data-pos='tr'] {
+  inset-inline-end: 3cqw;
+  inset-block-start: 4cqh;
+}
+
+.lpCross[data-pos='bl'] {
+  inset-inline-start: 3cqw;
+  inset-block-start: 74cqh;
+}
+
+.lpCross[data-pos='br'] {
+  inset-inline-end: 3cqw;
+  inset-block-start: 74cqh;
+}
+
+.lpHead {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 11cqh;
+  text-align: center;
+  font-family: 'IBM Plex Mono Cover', monospace;
+  font-size: 3cqw;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.lpRings {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 23cqh;
+  display: flex;
+  justify-content: center;
+  gap: 7cqw;
+}
+
+.lpScore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6cqw;
+}
+
+.lpRing {
+  display: grid;
+  place-items: center;
+  width: 20cqw;
+  height: 20cqw;
+  position: relative;
+}
+
+.lpRing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#1b1a16 calc(var(--v) * 3.6deg), rgb(27 26 22 / 0.14) 0);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%);
+  mask: radial-gradient(circle, transparent 62%, #000 64%);
+}
+
+.lpNum {
+  position: relative;
+}
+
+/* Trazo de resaltador detrás de la cifra: decorativo, el texto sigue en tinta */
+.lpScore .lpNum[data-mark] {
+  padding-inline: 1.2cqw;
+  background: linear-gradient(transparent 56%, #c4f24a 56% 94%, transparent 94%);
+}
+
+.lpScore .lpNum {
+  font-size: 6.4cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.lpLabel {
+  font-family: 'IBM Plex Mono Cover', monospace;
+  font-size: 2.7cqw;
+  letter-spacing: 0.04em;
+}
+
+.lpRow {
+  position: absolute;
+  inset-inline: 9cqw;
+  inset-block-start: 62cqh;
+  display: flex;
+  justify-content: space-between;
+  padding-block-start: 2cqw;
+  border-block-start: 0.3cqw solid rgb(27 26 22 / 0.35);
+  font-family: 'IBM Plex Mono Cover', monospace;
+  font-size: 2.7cqw;
+  white-space: nowrap;
+}
+
+.lpSha {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqw;
+}
+
+.lpTick {
+  width: 1.5cqw;
+  height: 2.6cqw;
+  margin-inline-start: 0.4cqw;
+  border: solid #1b1a16;
+  border-width: 0 0.5cqw 0.5cqw 0;
+  transform: translateY(-0.4cqw) rotate(40deg);
+}
+
+/* ---------- Lanza: taller de noche ---------- */
+.cover[data-cover='lanza'] {
+  background: #0a0a0b;
+  color: #fff;
+  font-family: 'Manrope Cover', sans-serif;
+}
+
+.lzRoot {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.lzBrand {
+  position: absolute;
+  inset-inline-start: 7cqw;
+  inset-block-start: 8cqh;
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  font-size: 3.4cqw;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+.lzBrand svg {
+  width: 5cqw;
+  height: 5cqw;
+  fill: none;
+  stroke: #c4f24a;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lzHead {
+  position: absolute;
+  inset-inline: 7cqw;
+  inset-block-start: 23cqh;
+  font-size: 9cqw;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lzBar {
+  display: block;
+  width: 34cqw;
+  height: 1.8cqw;
+  margin-block-start: 3cqw;
+  background: #c4f24a;
+  border-radius: 1cqw;
+}
+
+.lzPill {
+  position: absolute;
+  inset-inline-start: 7cqw;
+  inset-block-start: 66cqh;
+  padding: 1.7cqw 3.4cqw;
+  border-radius: 99cqw;
+  background: #c4f24a;
+  color: #0a0a0b;
+  font-size: 3.2cqw;
+  font-weight: 800;
+  white-space: nowrap;
+}

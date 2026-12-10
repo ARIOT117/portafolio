@@ -8,6 +8,7 @@ import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
 import { useReducedMotionSafe } from '../../styles/motion'
 import { Build, ScrollScene } from '../motion/ScrollScene'
+import CaseNotes from '../case/CaseNotes'
 import { ProjectClosing, ProjectLinks, projectTitleId } from './ProjectBasics'
 import styles from './ImoneyLayout.module.css'
 import Picture from '../Picture'
@@ -253,6 +254,7 @@ export default function ImoneyLayout({ project }: { project: Project }) {
         {text.credits && <Build as="p" i={2} className={styles.credits}>{text.credits}</Build>}
       </ScrollScene>
 
+<CaseNotes slug="imoney" tone="dark" />
       <section className={styles.block}>
         <ProjectClosing project={project} linksClassName={styles.links} />
       </section>

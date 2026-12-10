@@ -6,6 +6,7 @@ import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
 import { tween, useReducedMotionSafe } from '../../styles/motion'
 import { Build, ScrollScene } from '../motion/ScrollScene'
+import CaseNotes from '../case/CaseNotes'
 import { ProjectClosing, ProjectLinks, projectTitleId } from './ProjectBasics'
 import styles from './ApiGymLayout.module.css'
 import Picture from '../Picture'
@@ -442,6 +443,7 @@ export default function ApiGymLayout({ project }: { project: Project }) {
         </div>
       </ScrollScene>
 
+<CaseNotes slug="apigym" tone="dark" />
       <section className={styles.block}>
         <ProjectClosing project={project} linksClassName={styles.links} />
       </section>

@@ -111,6 +111,6 @@ describe('carpetas y vista de proyecto', () => {
     expect(external.length).toBeGreaterThan(0)
     for (const a of external) expect(a).toHaveAttribute('href', 'https://imoney-demo.vercel.app')
     expect(within(dialog).queryByRole('link', { name: /github/i })).not.toBeInTheDocument()
-    expect(within(dialog).getByText(/Repositorio privado/)).toBeInTheDocument()
+    expect(within(dialog).getAllByText(/Repositorio privado/).length).toBeGreaterThan(0)
   })
 })

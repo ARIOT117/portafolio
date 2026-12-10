@@ -5,6 +5,7 @@ import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
 import { easeOutExpo, reducedTransition, useReducedMotionSafe } from '../../styles/motion'
 import Folder from '../Folder'
+import ProjectIndex, { chipNames, StatusLabel } from '../ProjectIndex'
 import { OpenProjectContext } from '../ProjectView/context'
 import { Build, ScrollScene } from '../motion/ScrollScene'
 import styles from './FolderGrid.module.css'
@@ -26,15 +27,6 @@ const labels = {
   en: { prev: 'Previous project', next: 'Next project', ring: 'Project carousel', pause: 'Pause the carousel', play: 'Resume the carousel', pick: 'Choose project' },
 }
 
-/** Nombres cortos para los chips. */
-const chipNames: Record<string, { es: string; en: string }> = {
-  'eclipse-rojo': { es: 'Eclipse Rojo', en: 'Red Eclipse' },
-  'gym-zong': { es: 'Gym Zong', en: 'Gym Zong' },
-  apigym: { es: 'ApiGym', en: 'ApiGym' },
-  imoney: { es: 'iMoney', en: 'iMoney' },
-  catstore: { es: 'CATSTORE', en: 'CATSTORE' },
-}
-
 const wrap180 = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180
 const nearestTo = (angle: number, i: number) => i * STEP + 360 * Math.round((angle - i * STEP) / 360)
 const frontIndex = (angle: number) => ((Math.round(angle / STEP) % N) + N) % N
@@ -45,6 +37,9 @@ function Caption({ project }: { project: Project }) {
     <>
       <span className={styles.capName}>{text.name}</span>
       <span className={styles.capKicker}>{text.kicker}</span>
+      <span className={styles.capStatus}>
+        <StatusLabel slug={project.slug} />
+      </span>
     </>
   )
 }
@@ -200,7 +195,8 @@ export default function FolderGrid() {
     if (!stage) return
     const measure = () => {
       const w = itemRefs.current[0]?.offsetWidth ?? 280
-      c.current.radius = w * 1.15
+      // Cuerpo de cada vecino a ~1.4 anchos del frente en el arco: con 8 carpetas apenas se solapan.
+      c.current.radius = w / Math.sin((STEP * Math.PI) / 180)
       const first = itemRefs.current[0]
       if (first) c.current.cy = first.offsetTop + first.offsetHeight / 2 - stage.clientHeight * 0.45
       render(c.current.angle)
@@ -421,6 +417,7 @@ export default function FolderGrid() {
             ))}
           </ul>
         </div>
+        <ProjectIndex />
       </ScrollScene>
     )
   }
@@ -536,6 +533,7 @@ export default function FolderGrid() {
           </li>
         ))}
       </Build>
+      <ProjectIndex />
     </ScrollScene>
   )
 }

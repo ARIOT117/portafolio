@@ -6,6 +6,9 @@ type LayoutModule = { default: ComponentType<{ project: Project }> }
 
 /** Importadores de cada layout: un chunk por proyecto, con sus fuentes y su CSS. */
 const loaders: Record<ProjectSlug, () => Promise<LayoutModule>> = {
+  ardang: () => import('./ArdangLayout'),
+  'lanza-proof': () => import('./LanzaProofLayout'),
+  lanza: () => import('./LanzaLayout'),
   'eclipse-rojo': () => import('./EclipseRojoLayout'),
   'gym-zong': () => import('./GymZongLayout'),
   apigym: () => import('./ApiGymLayout'),
@@ -41,6 +44,9 @@ function lazyLayout(load: () => Promise<LayoutModule>) {
 
 /** Layout de cada proyecto (carga diferida). Cada archivo exporta un componente por defecto. */
 export const layouts: Record<ProjectSlug, LazyExoticComponent<ComponentType<{ project: Project }>>> = {
+  ardang: lazyLayout(loaders.ardang),
+  'lanza-proof': lazyLayout(loaders['lanza-proof']),
+  lanza: lazyLayout(loaders.lanza),
   'eclipse-rojo': lazyLayout(loaders['eclipse-rojo']),
   'gym-zong': lazyLayout(loaders['gym-zong']),
   apigym: lazyLayout(loaders.apigym),

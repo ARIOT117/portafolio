@@ -12,6 +12,7 @@ import { useScroller } from '../../hooks/useScroller'
 import { useT, type Lang } from '../../i18n/context'
 import { useReducedMotionSafe } from '../../styles/motion'
 import { Build, ScrollScene } from '../motion/ScrollScene'
+import CaseNotes from '../case/CaseNotes'
 import { ProjectClosing, ProjectLinks, projectTitleId } from './ProjectBasics'
 import EclipseRojoPlanet from './EclipseRojoPlanet'
 import styles from './EclipseRojoLayout.module.css'
@@ -387,6 +388,7 @@ export default function EclipseRojoLayout({ project }: { project: Project }) {
           </Build>
         </ScrollScene>
 
+<CaseNotes slug="eclipse-rojo" tone="dark" />
         <ProjectClosing project={project} linksClassName={styles.actions} />
 
         <Build as="p" className={styles.honest}>{pick(L.honest, lang)}</Build>

@@ -9,6 +9,7 @@ import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
 import { duration, easeOutExpo, useReducedMotionSafe } from '../../styles/motion'
 import { Build, ScrollScene } from '../motion/ScrollScene'
+import CaseNotes from '../case/CaseNotes'
 import { ProjectClosing, ProjectLinks, projectTitleId } from './ProjectBasics'
 import styles from './CatstoreLayout.module.css'
 import Picture from '../Picture'
@@ -244,6 +245,7 @@ export default function CatstoreLayout({ project }: { project: Project }) {
             </ul>
           </Build>
         </div>
+<CaseNotes slug="catstore" tone="light" />
         <div className={styles.closingWrap}>
           <ProjectClosing project={project} />
         </div>

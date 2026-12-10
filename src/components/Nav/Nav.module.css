@@ -65,8 +65,16 @@
   transition: color var(--duration-fast) var(--ease-out-quart);
 }
 
-.links a:hover {
+.links a:hover,
+.links a[aria-current='location'] {
   color: var(--color-ink);
+}
+
+.links a[aria-current='location'] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
 }
 
 .lang {
@@ -143,9 +151,9 @@
   }
 }
 
-/* Sin espacio para Constancias: se llega a ella desde la página */
-@media (width < 350px) {
-  .linkCerts {
+/* Sin espacio para Método y Constancias: se llega a ellas desde la página */
+@media (width < 520px) {
+  .linkHide {
     display: none;
   }
 }

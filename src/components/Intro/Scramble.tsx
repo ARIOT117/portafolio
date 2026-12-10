@@ -24,7 +24,7 @@ interface Props {
 export default function Scramble({ text, start, step, cycle }: Props) {
   const chars = text.split('')
   const [shown, setShown] = useState<(string | null)[]>(() =>
-    chars.map((c, i) => (c !== ' ' && start + i * step <= 0 ? randomGlyph() : null)),
+    chars.map((c) => (c === ' ' ? null : randomGlyph())),
   )
 
   useEffect(() => {
@@ -38,7 +38,7 @@ export default function Scramble({ text, start, step, cycle }: Props) {
         const next = chars.map((c, i) => {
           const lockAt = start + i * step + cycle
           if (c === ' ' || t >= lockAt) return c
-          return t >= start + i * step ? randomGlyph() : null
+          return randomGlyph()
         })
         setShown((prev) => (prev.every((p, i) => p === next[i]) ? prev : next))
         if (t >= start + (chars.length - 1) * step + cycle) return

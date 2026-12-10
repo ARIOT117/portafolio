@@ -1,0 +1,85 @@
+/* Lanza: «taller de noche». Casi negro, hueso, lima para subrayados y botones. */
+.root {
+  --lz-bg: #0a0a0b;
+  --lz-panel: #141416;
+  --lz-line: #36363a;
+  --lz-ink: #f2f2ee;
+  --lz-ink-2: #b6b6af;
+  --lz-ink-3: #9d9d96;
+  --lz-lime: #c4f24a;
+
+  --c-ink: var(--lz-ink);
+  --c-ink-2: var(--lz-ink-2);
+  --c-ink-3: var(--lz-ink-3);
+  --c-line: var(--lz-line);
+  --c-panel: var(--lz-panel);
+  --c-accent: var(--lz-lime);
+  --c-core: var(--lz-lime);
+  --c-core-bg: rgb(196 242 74 / 0.08);
+  --c-amber: var(--lz-lime);
+  --c-demo: #7f9bf0;
+  --c-bar: #1c1c1f;
+  --c-phone: var(--lz-ink-3);
+  --pc-ink: var(--lz-ink);
+  --pc-ink-2: var(--lz-ink-2);
+  --pc-line: var(--lz-line);
+  --pc-card: var(--lz-panel);
+  --pc-accent: var(--lz-lime);
+  --pc-radius: 6px;
+
+  --pb-ink: var(--lz-ink);
+  --pb-ink-2: var(--lz-ink-2);
+  --pb-ink-3: var(--lz-ink-3);
+  --pb-line: var(--lz-line);
+  --pb-bg: var(--lz-bg);
+  --pb-chip: var(--lz-panel);
+  --pb-accent: var(--lz-lime);
+
+  background: var(--lz-bg);
+  color: var(--lz-ink);
+  min-height: 100%;
+  font-family: var(--font-sans);
+}
+
+.root .pb {
+  --pb-ink: var(--lz-ink);
+  --pb-ink-2: var(--lz-ink-2);
+  --pb-ink-3: var(--lz-ink-3);
+  --pb-line: var(--lz-line);
+  --pb-bg: var(--lz-bg);
+  --pb-chip: var(--lz-panel);
+  padding-block-end: var(--space-6);
+}
+
+.closing {
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 0 var(--gutter) var(--space-9);
+}
+
+.root .pb h1::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-block-start: var(--space-4);
+  background: var(--lz-lime);
+}
+
+.root .pb a[data-kind]:first-child,
+.root .closing a[data-kind]:first-child {
+  background: var(--lz-lime);
+  border-color: var(--lz-lime);
+  color: var(--lz-bg);
+}
+
+.root .pb a[data-kind]:first-child:hover,
+.root .closing a[data-kind]:first-child:hover {
+  background: #d4f77a;
+  border-color: #d4f77a;
+}
+
+.closing source {
+  display: none; /* el reset global lo muestra y ocupa una celda del grid de la tarjeta */
+}
