@@ -90,6 +90,23 @@
   justify-content: flex-end;
 }
 
+/* Móvil: el pie ocupa todo el ancho y los botones pasan debajo */
+@media (max-width: 520px) {
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .caption {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .cluster {
+    justify-content: flex-end;
+  }
+  .clusterStart {
+    justify-content: flex-start;
+  }
+}
+
 .chips {
   list-style: none;
   padding: 0 var(--gutter);

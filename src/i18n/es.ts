@@ -16,6 +16,7 @@ export const es = {
     langEsLabel: 'Español',
     langEnLabel: 'English',
     home: 'Ir al inicio',
+    primary: 'Principal',
   },
   intro: {
     skip: 'Saltar',

@@ -157,7 +157,7 @@
   }
 }
 
-/* Sin espacio para Método y Constancias: se llega a ellas desde la página */
+/* Sin espacio para Perfil y Método: se llega a ellas desde la página */
 @media (width < 520px) {
   .linkHide {
     display: none;

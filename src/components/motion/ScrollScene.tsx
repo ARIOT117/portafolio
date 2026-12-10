@@ -1,7 +1,5 @@
 import { motion, motionValue, useTransform, type MotionValue } from 'motion/react'
 import {
-  createContext,
-  useContext,
   useLayoutEffect,
   useRef,
   useState,
@@ -13,33 +11,22 @@ import {
 import { useReducedMotionSafe } from '../../styles/motion'
 
 /* Escena de scroll: cada elemento `Build` sigue SU propia posición en el visor
-   (no la del bloque) y se construye al entrar por abajo y se borra al subir.
-   Todo es función del scroll (reversible) y sale de MotionValues: sin
-   re-render por fotograma.
+   (no la del bloque) y se construye al entrar por abajo. No hay salida: lo que
+   ya entró queda siempre legible. Todo es función del scroll (reversible) y
+   sale de MotionValues: sin re-render por fotograma.
 
    Posiciones en fracción del alto del visor (0 = arriba, 1 = abajo):
-   - Construcción: el borde superior recorre 1 → 0.72 (opacidad 0→1, y 40→0,
-     desenfoque 8→0). Cada índice de la secuencia se retrasa un poco.
-   - Borrado: del borde superior en 0.22 al borde inferior en 0.02 (opacidad
-     1→0, y 0→-24, escala 1→0.96, desenfoque 0→8). Lo que se lee más abajo no
-     se toca. Un elemento más alto que ~0.7 del visor no se borra (se leería
-     desvanecido), solo se construye.
-   - Lo que ya está a la vista con scrollTop 0 nace construido y empieza a
-     borrarse desde donde está. Si la página no llega a scroll suficiente para
-     construir lo de abajo, la construcción se comprime al scroll disponible. */
+   - Construcción: el borde superior recorre 1 → 0.88 (opacidad 0→1, y 40→0,
+     desenfoque 8→0). Cada índice de la secuencia empieza un poco después.
+   - Lo que ya está a la vista con scrollTop 0 nace construido. Si la página no
+     llega a scroll suficiente para construir lo de abajo, la construcción se
+     comprime al scroll disponible. */
 const ENTER_FROM = 1
-const ENTER_TO = 0.72
-const ENTER_STEP = 0.025
-const ERASE_FROM = 0.22
-const ERASE_END = 0.02
-const MAX_ERASE_HEIGHT = 0.7
+const ENTER_TO = 0.88
+const ENTER_STEP = 0.01
 const ENTER_Y = 40
-const ERASE_Y = -24
 const BLUR = 8
 const MAX_BLUR_HEIGHT = 0.22
-
-/** Una escena con `erase={false}` hace que sus `Build` solo animen al entrar. */
-const EraseContext = createContext(true)
 
 type Mode = 'static' | 'lite' | 'full'
 
@@ -118,11 +105,9 @@ interface Metrics {
   max: number
   /** Medido con scrollTop 0 y ya a la vista: nace construido. */
   built0: boolean
-  /** Fracción del visor donde empieza a borrarse. */
-  eraseFrom: number
 }
 
-const NO_METRICS: Metrics = { top: 0, height: 0, vh: 0, max: 0, built0: true, eraseFrom: ERASE_FROM }
+const NO_METRICS: Metrics = { top: 0, height: 0, vh: 0, max: 0, built0: true }
 
 function measure(el: HTMLElement, root: Root): Metrics {
   const win = isWindow(root)
@@ -132,61 +117,42 @@ function measure(el: HTMLElement, root: Root): Metrics {
   const top = win ? pageTop(el) : pageTop(el) - pageTop(root) - root.clientTop
   const y = readY(root)
   const rest = y < 2
-  const topRel = (top - y) / vh
   return {
     top,
     height: el.offsetHeight,
     vh,
     max: Math.max(0, scrollH - vh),
-    built0: rest && topRel < ENTER_FROM,
-    eraseFrom: rest ? Math.min(ERASE_FROM, topRel) : ERASE_FROM,
+    built0: rest && (top - y) / vh < ENTER_FROM,
   }
 }
 
-/** Progresos de construcción (0→1) y borrado (0→1) de un elemento para un scroll dado. */
-function progress(m: Metrics, y: number, i: number, erase: boolean, enter: boolean): [number, number] {
-  if (!m.vh) return [1, 0]
-  const topRel = (m.top - y) / m.vh
-  const hRel = m.height / m.vh
-
-  let e = 1
-  if (enter && !m.built0) {
-    const from = ENTER_FROM - Math.min(i, 6) * ENTER_STEP
-    const to = ENTER_TO - Math.min(i, 6) * ENTER_STEP
-    const sFrom = m.top - from * m.vh
-    // Al final de la página no hay más scroll: se comprime al disponible
-    const sTo = Math.min(m.top - to * m.vh, m.max)
-    e = sTo - sFrom < 1 ? (y >= sFrom ? 1 : 0) : clamp01((y - sFrom) / (sTo - sFrom))
-  }
-
-  let x = 0
-  if (erase && hRel <= MAX_ERASE_HEIGHT) {
-    const from = m.eraseFrom
-    const span = Math.max(0.12, from - (ERASE_END - hRel))
-    x = clamp01((from - topRel) / span)
-  }
-  return [e, x]
+/** Progreso de construcción (0→1) de un elemento para un scroll dado. */
+function progress(m: Metrics, y: number, i: number, enter: boolean): number {
+  if (!m.vh || !enter || m.built0) return 1
+  const from = ENTER_FROM - Math.min(i, 6) * ENTER_STEP
+  const sFrom = m.top - from * m.vh
+  // Al final de la página no hay más scroll: se comprime al disponible
+  const sTo = Math.min(m.top - ENTER_TO * m.vh, m.max)
+  return sTo - sFrom < 1 ? (y >= sFrom ? 1 : 0) : clamp01((y - sFrom) / (sTo - sFrom))
 }
 
 interface BuildOpts {
   i?: number
   line?: boolean
   blur?: boolean
-  erase?: boolean
   enter?: boolean
 }
 
 /**
- * Estilo + ref de construcción/borrado de un elemento (también para
+ * Estilo + ref de construcción de un elemento (también para
  * componentes que no son `<Build>`, p. ej. `Link`). El ref es obligatorio:
  * de él sale la posición del elemento.
  */
-export function useBuildStyle({ i = 0, line = false, blur = true, erase = true, enter = true }: BuildOpts = {}): {
+export function useBuildStyle({ i = 0, line = false, blur = true, enter = true }: BuildOpts = {}): {
   ref: RefObject<HTMLElement | null>
   style: Record<string, unknown> | undefined
 } {
   const mode = useSceneMode()
-  const sceneErase = useContext(EraseContext)
   const animate = mode !== 'static'
   const ref = useRef<HTMLElement>(null)
   const metrics = useRef<Metrics>(NO_METRICS)
@@ -226,26 +192,17 @@ export function useBuildStyle({ i = 0, line = false, blur = true, erase = true, 
     }
   }, [animate, yMv, ready])
 
-  const eraseOn = erase && sceneErase && !line
-  const pair = useTransform([yMv, ready], () => progress(metrics.current, yMv.get(), i, eraseOn, enter))
-  const e = useTransform(pair, (p) => p[0])
-  const x = useTransform(pair, (p) => p[1])
-
-  const opacity = useTransform([e, x], ([a, b]: number[]) => a! * (1 - b!))
-  const y = useTransform([e, x], ([a, b]: number[]) => (1 - a!) * ENTER_Y + b! * ERASE_Y)
-  const scale = useTransform(x, (b) => 1 - 0.04 * b)
-  const scaleX = e
-  const filter = useTransform([e, x], ([a, b]: number[]) => {
+  const e = useTransform([yMv, ready], () => progress(metrics.current, yMv.get(), i, enter))
+  const y = useTransform(e, (a) => (1 - a) * ENTER_Y)
+  const filter = useTransform(e, (a) => {
     // Rasterizar un desenfoque sobre piezas grandes es caro: ahí solo opacidad y movimiento
-    const px = metrics.current.height > metrics.current.vh * MAX_BLUR_HEIGHT ? 0 : (1 - a!) * BLUR + b! * BLUR
+    const px = metrics.current.height > metrics.current.vh * MAX_BLUR_HEIGHT ? 0 : (1 - a) * BLUR
     return px < 0.05 ? 'none' : `blur(${px.toFixed(2)}px)`
   })
 
-  const lineOpacity = useTransform(x, (b) => 1 - b)
-
   if (!animate) return { ref, style: undefined }
-  if (line) return { ref, style: { scaleX, opacity: lineOpacity, transformOrigin: '0% 50%' } }
-  return { ref, style: { opacity, y, scale, ...(mode === 'full' && blur ? { filter } : null) } }
+  if (line) return { ref, style: { scaleX: e, transformOrigin: '0% 50%' } }
+  return { ref, style: { opacity: e, y, ...(mode === 'full' && blur ? { filter } : null) } }
 }
 
 type SceneTag = 'section' | 'div' | 'header' | 'footer' | 'ul' | 'li'
@@ -260,23 +217,16 @@ const sceneTags = {
 
 type SceneProps = Omit<ComponentPropsWithoutRef<'section'>, 'children'> & {
   as?: SceneTag
-  /** Sin borrado de salida en los `Build` hijos (por defecto sí). */
-  erase?: boolean
   children?: ReactNode
 }
 
 /**
  * Agrupa un bloque semántico. No transforma nada por sí mismo: cada `<Build>`
- * hijo se construye y se borra solo.
+ * hijo se construye solo.
  */
-export function ScrollScene({ as = 'div', erase = true, children, ...rest }: SceneProps) {
+export function ScrollScene({ as = 'div', children, ...rest }: SceneProps) {
   const Tag = sceneTags[as] as ElementType
-  const parent = useContext(EraseContext)
-  return (
-    <EraseContext.Provider value={parent && erase}>
-      <Tag {...rest}>{children}</Tag>
-    </EraseContext.Provider>
-  )
+  return <Tag {...rest}>{children}</Tag>
 }
 
 type BuildTag = 'div' | 'p' | 'h1' | 'h2' | 'h3' | 'ul' | 'li' | 'span' | 'figure' | 'section' | 'header' | 'a'
@@ -303,15 +253,13 @@ type BuildProps = Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
   line?: boolean
   /** Desenfoque (apágalo sobre contenido 3D). */
   blur?: boolean
-  /** Se borra al salir por arriba (por defecto sí). */
-  erase?: boolean
   /** Se construye al entrar por abajo (por defecto sí). */
   enter?: boolean
   children?: ReactNode
 }
 
-export function Build({ as = 'div', i = 0, line = false, blur = true, erase = true, enter = true, style: userStyle, children, ...rest }: BuildProps) {
-  const { ref, style } = useBuildStyle({ i, line, blur, erase, enter })
+export function Build({ as = 'div', i = 0, line = false, blur = true, enter = true, style: userStyle, children, ...rest }: BuildProps) {
+  const { ref, style } = useBuildStyle({ i, line, blur, enter })
   const Tag = buildTags[as] as ElementType
   return (
     <Tag ref={ref as never} {...rest} style={userStyle || style ? { ...userStyle, ...style } : undefined}>

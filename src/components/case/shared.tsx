@@ -35,7 +35,7 @@ export function useL() {
 /** Sección con h2 y construcción por scroll. `id` es el ancla de la página. */
 export function Section({ id, title, tone, wide, className, children }: { id: string; title: string; tone?: 'light' | 'dark'; wide?: boolean; className?: string; children: ReactNode }) {
   return (
-    <ScrollScene as="section" erase={false} id={id} aria-labelledby={`${id}-h`} className={cx(s.sec, wide && s.wide, className)} data-tone={tone}>
+    <ScrollScene as="section" id={id} aria-labelledby={`${id}-h`} className={cx(s.sec, wide && s.wide, className)} data-tone={tone}>
       <Build as="h2" id={`${id}-h`} className={s.h2}>{title}</Build>
       {children}
     </ScrollScene>

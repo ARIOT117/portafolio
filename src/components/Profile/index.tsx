@@ -21,7 +21,7 @@ function ProjectLink({ slug }: { slug: ProjectSlug }) {
 export default function Profile() {
   const { lang } = useT()
   return (
-    <ScrollScene as="section" erase={false} id="perfil" className={styles.root} aria-labelledby="perfil-titulo">
+    <ScrollScene as="section" id="perfil" className={styles.root} aria-labelledby="perfil-titulo">
       <div className={styles.inner}>
         <div className={styles.intro}>
           <Build as="h2" id="perfil-titulo" className={styles.title}>

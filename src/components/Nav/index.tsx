@@ -111,12 +111,12 @@ export default function Nav() {
             visibility: introRunning ? 'hidden' : 'visible',
           }}
         >
-          <nav aria-label="Principal" className={styles.links}>
+          <nav aria-label={t.nav.primary} className={styles.links}>
             {[
               ['proyectos', t.nav.projects, ''],
-              ['perfil', LABELS[lang].profile, ''],
+              ['perfil', LABELS[lang].profile, styles.linkHide],
               ['metodo', LABELS[lang].method, styles.linkHide],
-              ['constancias', t.nav.certificates, styles.linkHide],
+              ['constancias', t.nav.certificates, ''],
               ['contacto', t.nav.contact, ''],
             ].map(([id, label, cls]) => (
               <Link

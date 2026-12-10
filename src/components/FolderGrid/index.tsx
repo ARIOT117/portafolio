@@ -23,8 +23,8 @@ const RESUME_DELAY = 1400
 const PERSPECTIVE = 1500
 
 const labels = {
-  es: { prev: 'Proyecto anterior', next: 'Proyecto siguiente', ring: 'Carrusel de proyectos', pause: 'Pausar el carrusel', play: 'Reanudar el carrusel', pick: 'Elegir proyecto' },
-  en: { prev: 'Previous project', next: 'Next project', ring: 'Project carousel', pause: 'Pause the carousel', play: 'Resume the carousel', pick: 'Choose project' },
+  es: { prev: 'Proyecto anterior', next: 'Proyecto siguiente', ring: 'Carrusel de proyectos', pause: 'Pausar el carrusel', pick: 'Elegir proyecto' },
+  en: { prev: 'Previous project', next: 'Next project', ring: 'Project carousel', pause: 'Pause the carousel', pick: 'Choose project' },
 }
 
 const wrap180 = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180
@@ -510,7 +510,7 @@ export default function FolderGrid() {
           <button type="button" className={styles.nav} aria-label={l.next} onClick={() => step(1)}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          <button type="button" className={styles.nav} aria-label={userPaused ? l.play : l.pause} aria-pressed={userPaused} onClick={togglePause}>
+          <button type="button" className={styles.nav} aria-label={l.pause} aria-pressed={userPaused} onClick={togglePause}>
             {userPaused ? (
               <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
             ) : (

@@ -43,7 +43,6 @@ const L = {
   cafe: { es: 'Cat café · Chihuahua', en: 'Cat café · Chihuahua' } satisfies Bi,
   question: { es: '¿Cada cuánto riego en verano?', en: 'How often do I water in summer?' } satisfies Bi,
   local: { es: 'Local · sin nube', en: 'Local · no cloud' } satisfies Bi,
-  perf: { es: 'Rend.', en: 'Perf.' } satisfies Bi,
   report: { es: 'Informe', en: 'Report' } satisfies Bi,
   axe: { es: 'axe · 0 violaciones', en: 'axe · 0 violations' } satisfies Bi,
   headline: { es: 'Software entregado con comprobante.', en: 'Software delivered with proof.' } satisfies Bi,
@@ -250,10 +249,10 @@ function ArdangCover() {
 }
 
 const SCORES = [
-  { key: 'perf', value: 99 },
-  { key: 'a11y', value: 100 },
-  { key: 'seo', value: 100 },
-] as const
+  { value: '86', label: { es: 'enlaces', en: 'links' } },
+  { value: '0', label: { es: 'violaciones', en: 'violations' } },
+  { value: '22', label: { es: 'pruebas', en: 'tests' } },
+] satisfies { value: string; label: Bi }[]
 
 function LanzaProofCover() {
   const { lang } = useT()
@@ -267,14 +266,14 @@ function LanzaProofCover() {
         {L.report[lang]} · LP-9b2a3f
       </span>
       <span className={styles.lpRings}>
-        {SCORES.map((r) => (
-          <span key={r.key} className={styles.lpScore}>
-            <span className={styles.lpRing} style={{ '--v': r.value } as CSSProperties}>
-              <span className={styles.lpNum} data-mark={r.key === 'a11y' || undefined}>
+        {SCORES.map((r, n) => (
+          <span key={r.label.en} className={styles.lpScore}>
+            <span className={styles.lpRing} style={{ '--v': 100 } as CSSProperties}>
+              <span className={styles.lpNum} data-mark={n === 1 || undefined}>
                 {r.value}
               </span>
             </span>
-            <span className={styles.lpLabel}>{r.key === 'perf' ? L.perf[lang] : r.key === 'a11y' ? 'A11y' : 'SEO'}</span>
+            <span className={styles.lpLabel}>{r.label[lang]}</span>
           </span>
         ))}
       </span>

@@ -17,6 +17,7 @@ export const en: Dict = {
     langEsLabel: 'Español',
     langEnLabel: 'English',
     home: 'Go to top',
+    primary: 'Main',
   },
   intro: {
     skip: 'Skip',
