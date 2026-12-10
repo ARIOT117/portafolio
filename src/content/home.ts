@@ -107,14 +107,15 @@ export const method = {
   ],
   auditTitle: { es: 'Este portafolio, revisado con Lanza Proof', en: 'This portfolio, reviewed with Lanza Proof' },
   auditNote: {
-    es: 'Build local, misma máquina y mismas condiciones que la versión anterior. Son pruebas automáticas: no sustituyen una revisión con lector de pantalla.',
-    en: 'Local build, same machine and conditions as the previous version. These are automated checks: they do not replace a screen reader review.',
+    es: 'Medianas de 5 corridas sobre el build local, en la misma máquina y con las mismas condiciones que la versión anterior. Son pruebas automáticas: no sustituyen una revisión con lector de pantalla.',
+    en: 'Medians of 5 runs on the local build, same machine and conditions as the previous version. These are automated checks: they do not replace a screen reader review.',
   },
 } as const
 
 /**
  * Resultado real de la auditoría de este portafolio con Lanza Proof.
- * Se llena después de auditar la candidata; mientras sea null, el bloque no se muestra.
+ * Medianas de 5 corridas de Lighthouse sobre el build local, antes (45564a) y después (5e0857).
+ * Mientras sea null, el bloque no se muestra.
  */
 export interface QualityAudit {
   runId: string
@@ -123,4 +124,14 @@ export interface QualityAudit {
   facts: { value: string; label: Bi<string> }[]
 }
 
-export const qualityAudit: QualityAudit | null = null
+export const qualityAudit: QualityAudit | null = {
+  runId: '5e0857',
+  date: '2026-12-10',
+  commit: 'a43963b',
+  facts: [
+    { value: '79 → 91', label: { es: 'Rendimiento en móvil', en: 'Mobile performance' } },
+    { value: '3.9 → 1.9 s', label: { es: 'LCP en móvil', en: 'Mobile LCP' } },
+    { value: '91 → 100', label: { es: 'SEO', en: 'SEO' } },
+    { value: '24 → 10', label: { es: 'Incidencias, ninguna crítica ni alta', en: 'Issues, none critical or high' } },
+  ],
+}
