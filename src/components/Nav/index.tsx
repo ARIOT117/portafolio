@@ -34,7 +34,10 @@ export default function Nav() {
     if (typeof IntersectionObserver === 'undefined') return
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id)
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(e.target.id)
+          else setActive((a) => (a === e.target.id ? '' : a))
+        }
       },
       { rootMargin: '-50% 0px -50% 0px' },
     )

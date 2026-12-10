@@ -34,7 +34,6 @@ export const en: Dict = {
   projects: {
     title: 'Projects',
     intro: "A selection of things I've built, from games to APIs.",
-    open: 'Open',
     close: 'Close',
     back: 'Back',
     backLabel: 'Back to projects',

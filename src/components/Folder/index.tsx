@@ -48,7 +48,7 @@ function Folder({ project, caption = true }: { project: Project; caption?: boole
       state={{ backgroundLocation: location }}
       data-folder-slug={project.slug}
       data-active={active || undefined}
-      // Con leyenda el nombre sale del texto visible; sin ella (carrusel) la portada es decorativa.
+      // Con leyenda el nombre sale del texto visible; sin ella (carrusel) el enlace necesita su nombre.
       aria-label={caption ? undefined : text.name}
       className={styles.card}
       style={

@@ -86,9 +86,10 @@ describe('carpetas y vista de proyecto', () => {
 
   it('cambiar ES a EN en /p/ardang va a /en/p/ardang con el diálogo abierto', async () => {
     renderAt('/p/ardang')
-    await screen.findByRole('dialog')
-    fireEvent.click(screen.getAllByRole('button', { name: /English/ })[0]!)
-    expect(await screen.findByRole('dialog', { name: 'ARDANG' })).toBeInTheDocument()
+    const dialog = await screen.findByRole('dialog')
+    fireEvent.click(within(dialog).getByRole('button', { name: /^EN/ }))
+    const en = await screen.findByRole('dialog', { name: 'ARDANG' })
+    expect(within(en).getByRole('button', { name: /^EN/ })).toHaveAttribute('aria-pressed', 'true')
     expect(document.documentElement.lang).toBe('en')
   })
 

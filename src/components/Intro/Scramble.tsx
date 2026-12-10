@@ -12,7 +12,7 @@ interface Props {
   start: number
   /** Ms entre el bloqueo de una letra y la siguiente. */
   step: number
-  /** Ms que cada letra cicla caracteres antes de fijarse (a partir de su turno). */
+  /** Ms que cada letra cicla caracteres antes de fijarse (desde el primer cuadro ya se ve un glifo al azar). */
   cycle: number
 }
 

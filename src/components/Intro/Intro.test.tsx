@@ -48,6 +48,24 @@ describe('Intro (decodificado)', () => {
     expect(getIntroPhase()).toBe('fly')
   })
 
+  it('Tab salta la intro sin bloquear el foco', () => {
+    renderIntro()
+    const ev = new KeyboardEvent('keydown', { key: 'Tab', cancelable: true })
+    window.dispatchEvent(ev)
+    expect(getIntroPhase()).toBe('fly')
+    expect(ev.defaultPrevented).toBe(false)
+  })
+
+  it('Ctrl+tecla salta la intro sin bloquear el atajo; Shift solo no hace nada', () => {
+    renderIntro()
+    fireEvent.keyDown(window, { key: 'Shift' })
+    expect(getIntroPhase()).toBe('type')
+    const ev = new KeyboardEvent('keydown', { key: 'l', ctrlKey: true, cancelable: true })
+    window.dispatchEvent(ev)
+    expect(getIntroPhase()).toBe('fly')
+    expect(ev.defaultPrevented).toBe(false)
+  })
+
   it('avanza sola a done con temporizadores y no actualiza tras desmontar', async () => {
     vi.useFakeTimers()
     try {

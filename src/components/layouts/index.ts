@@ -4,11 +4,14 @@ import { preloadProjectView } from '../ProjectView/load'
 
 type LayoutModule = { default: ComponentType<{ project: Project }> }
 
+const caseLayout = () => import('./CaseLayout')
+
 /** Importadores de cada layout: un chunk por proyecto, con sus fuentes y su CSS. */
 const loaders: Record<ProjectSlug, () => Promise<LayoutModule>> = {
-  ardang: () => import('./ArdangLayout'),
-  'lanza-proof': () => import('./LanzaProofLayout'),
-  lanza: () => import('./LanzaLayout'),
+  // La mono de ARDANG solo se descarga con su caso
+  ardang: () => Promise.all([import('./ardangFonts'), caseLayout()]).then(([, m]) => m),
+  'lanza-proof': caseLayout,
+  lanza: caseLayout,
   'eclipse-rojo': () => import('./EclipseRojoLayout'),
   'gym-zong': () => import('./GymZongLayout'),
   apigym: () => import('./ApiGymLayout'),

@@ -1,0 +1,156 @@
+/* Casos de estudio: ARDANG «sala de lectura», Lanza «taller de noche», Lanza Proof «hoja de pruebas». */
+.root {
+  min-height: 100%;
+  font-family: var(--font-sans);
+}
+
+.root .pb {
+  padding-block-end: var(--space-6);
+}
+
+.closing {
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 0 var(--gutter) var(--space-9);
+}
+
+/* ARDANG: grafito, papel hueso, ocre para citas y núcleo, verdigris de apoyo. */
+.root[data-case='ardang'] {
+  --ar-bg: #16151a;
+  --ar-panel: #1e1d23;
+  --ar-line: #3a3942;
+  --ar-ink: #ece6da;
+  --ar-ink-2: #a39e94;
+  --ar-ochre: #d9a441;
+  --ar-verdigris: #5fa79a;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --c-ink: var(--ar-ink);
+  --c-ink-2: var(--ar-ink-2);
+  --c-ink-3: var(--ar-ink-2);
+  --c-line: var(--ar-line);
+  --c-panel: var(--ar-panel);
+  --c-accent: var(--ar-ochre);
+  --c-core: var(--ar-ochre);
+  --c-core-bg: rgb(217 164 65 / 0.12);
+  --c-amber: var(--ar-ochre);
+  --c-demo: var(--ar-verdigris);
+  --c-bar: #25242b;
+  --c-phone: var(--ar-ink-2);
+  --pc-ink: var(--ar-ink);
+  --pc-ink-2: var(--ar-ink-2);
+  --pc-line: var(--ar-line);
+  --pc-card: var(--ar-panel);
+  --pc-accent: var(--ar-ochre);
+  --pc-radius: 4px;
+
+  background: var(--ar-bg);
+  color: var(--ar-ink);
+}
+
+.root[data-case='ardang'],
+.root[data-case='ardang'] .pb {
+  --pb-ink: var(--ar-ink);
+  --pb-ink-2: var(--ar-ink-2);
+  --pb-ink-3: var(--ar-ink-2);
+  --pb-line: var(--ar-line);
+  --pb-bg: var(--ar-bg);
+  --pb-chip: var(--ar-panel);
+  --pb-accent: var(--ar-ochre);
+}
+
+/* Lanza: casi negro, hueso, lima para subrayados y botones. */
+.root[data-case='lanza'] {
+  --lz-bg: #0a0a0b;
+  --lz-panel: #141416;
+  --lz-line: #36363a;
+  --lz-ink: #f2f2ee;
+  --lz-ink-2: #b6b6af;
+  --lz-ink-3: #9d9d96;
+  --lz-lime: #c4f24a;
+
+  --c-ink: var(--lz-ink);
+  --c-ink-2: var(--lz-ink-2);
+  --c-ink-3: var(--lz-ink-3);
+  --c-line: var(--lz-line);
+  --c-panel: var(--lz-panel);
+  --c-accent: var(--lz-lime);
+  --c-core: var(--lz-lime);
+  --c-core-bg: rgb(196 242 74 / 0.08);
+  --c-amber: var(--lz-lime);
+  --c-demo: #7f9bf0;
+  --c-bar: #1c1c1f;
+  --c-phone: var(--lz-ink-3);
+  --pc-ink: var(--lz-ink);
+  --pc-ink-2: var(--lz-ink-2);
+  --pc-line: var(--lz-line);
+  --pc-card: var(--lz-panel);
+  --pc-accent: var(--lz-lime);
+  --pc-radius: 6px;
+
+  background: var(--lz-bg);
+  color: var(--lz-ink);
+}
+
+.root[data-case='lanza'],
+.root[data-case='lanza'] .pb {
+  --pb-ink: var(--lz-ink);
+  --pb-ink-2: var(--lz-ink-2);
+  --pb-ink-3: var(--lz-ink-3);
+  --pb-line: var(--lz-line);
+  --pb-bg: var(--lz-bg);
+  --pb-chip: var(--lz-panel);
+  --pb-accent: var(--lz-lime);
+}
+
+.root[data-case='lanza'] .pb h1::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-block-start: var(--space-4);
+  background: var(--lz-lime);
+}
+
+.root[data-case='lanza'] .pb a[data-kind]:first-child,
+.root[data-case='lanza'] .closing a[data-kind]:first-child {
+  background: var(--lz-lime);
+  border-color: var(--lz-lime);
+  color: var(--lz-bg);
+}
+
+.root[data-case='lanza'] .pb a[data-kind]:first-child:hover,
+.root[data-case='lanza'] .closing a[data-kind]:first-child:hover {
+  background: #d4f77a;
+  border-color: #d4f77a;
+}
+
+/* Lanza Proof: papel del portafolio, tinta, un solo trazo lima como marcatextos. */
+.root[data-case='lanza-proof'] {
+  --lp-lime: #c4f24a;
+  --lp-accent: #3f4a12;
+
+  --c-accent: var(--lp-accent);
+  --c-core: var(--lp-accent);
+  --c-core-bg: rgb(63 74 18 / 0.08);
+  --c-hl: var(--lp-lime);
+  --c-panel: var(--color-surface);
+  --pc-accent: var(--lp-accent);
+  --pc-card: var(--color-surface);
+  --pc-radius: 2px;
+
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.root[data-case='lanza-proof'],
+.root[data-case='lanza-proof'] .pb {
+  --pb-ink: var(--color-ink);
+  --pb-ink-2: var(--color-ink-2);
+  --pb-ink-3: var(--color-ink-3);
+  --pb-line: var(--color-line-strong);
+  --pb-bg: var(--color-bg);
+  --pb-chip: var(--color-surface-sunken);
+  --pb-accent: var(--lp-accent);
+}

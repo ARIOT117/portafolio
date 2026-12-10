@@ -34,7 +34,6 @@ export const es = {
   projects: {
     title: 'Proyectos',
     intro: 'Una selección de lo que he construido, de juegos a APIs.',
-    open: 'Abrir',
     close: 'Cerrar',
     back: 'Volver',
     backLabel: 'Volver a los proyectos',

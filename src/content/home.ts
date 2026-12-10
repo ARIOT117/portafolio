@@ -22,7 +22,7 @@ export const profile = {
   },
 } as const
 
-export interface Skill {
+interface Skill {
   name: Bi<string>
   /** Una línea concreta: qué hice que lo demuestra. */
   proof: Bi<string>

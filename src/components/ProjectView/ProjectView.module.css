@@ -83,6 +83,50 @@
   transform: scale(0.98);
 }
 
+/* ES/EN a la derecha de la barra, a la altura del botón Volver */
+.lang {
+  position: absolute;
+  inset-block-start: var(--space-5);
+  inset-inline-end: var(--gutter);
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: var(--space-1);
+  color: var(--color-ink-3);
+}
+
+.lang button {
+  min-width: 2rem;
+  min-height: 1.75rem;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: inherit;
+}
+
+.lang button:hover,
+.lang button[aria-pressed='true'] {
+  color: var(--color-ink);
+}
+
+.lang button[aria-pressed='true'] {
+  background: var(--color-surface-sunken);
+}
+
+.lang[data-tone='dark'] button:hover,
+.lang[data-tone='dark'] button[aria-pressed='true'] {
+  color: rgb(255 255 255 / 0.92);
+}
+
+.lang[data-tone='dark'] {
+  color: rgb(255 255 255 / 0.6);
+}
+
+.lang[data-tone='dark'] button[aria-pressed='true'] {
+  background: rgb(255 255 255 / 0.12);
+}
+
 .notFound {
   position: fixed;
   inset: 0;
@@ -112,6 +156,11 @@
     inset-block-start: var(--space-3);
     min-height: 2.5rem;
     padding-inline: var(--space-3) var(--space-4);
+  }
+
+  .lang {
+    inset-block-start: var(--space-3);
+    min-height: 2.5rem;
   }
 }
 

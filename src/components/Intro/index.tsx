@@ -85,8 +85,9 @@ export default function Intro() {
   useEffect(() => {
     if (phase !== 'type') return
     const onKey = (e: KeyboardEvent) => {
-      if (['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return
-      e.preventDefault()
+      if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return
+      // Tab y atajos del navegador (Ctrl/Cmd/Alt) siguen su curso; el foco cae en el contenido ya visible
+      if (e.key !== 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault()
       leave()
     }
     const onGesture = () => leave()

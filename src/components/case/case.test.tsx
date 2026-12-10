@@ -4,18 +4,16 @@ import { MemoryRouter } from 'react-router'
 import { caseNotes, caseStudies } from '../../content/cases'
 import { getProject, type Project, type ProjectSlug } from '../../content/projects'
 import { LangProvider } from '../../i18n/LangProvider'
-import ArdangLayout from '../layouts/ArdangLayout'
-import LanzaLayout from '../layouts/LanzaLayout'
-import LanzaProofLayout from '../layouts/LanzaProofLayout'
+import CaseLayout from '../layouts/CaseLayout'
 import CaseNotes from './CaseNotes'
 
 /** Claves = archivos reales bajo public/ (Vite resuelve el glob al compilar). */
 const publicImages = Object.keys(import.meta.glob('/public/projects/**/*.webp'))
 
 const layoutOf: Record<string, ComponentType<{ project: Project }>> = {
-  ardang: ArdangLayout,
-  'lanza-proof': LanzaProofLayout,
-  lanza: LanzaLayout,
+  ardang: CaseLayout,
+  'lanza-proof': CaseLayout,
+  lanza: CaseLayout,
 }
 
 function renderIn(node: React.ReactNode) {

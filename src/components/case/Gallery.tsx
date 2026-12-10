@@ -21,7 +21,7 @@ function Marks() {
   )
 }
 
-export interface MediaFigureProps {
+interface MediaFigureProps {
   media: CaseMedia
   /** Atributo `sizes` del <img>. */
   sizes: string
@@ -33,7 +33,7 @@ export interface MediaFigureProps {
 }
 
 /** Una imagen del caso en su marco, con pie y visor a tamaño completo. */
-export function MediaFigure({ media, sizes, eager, marks, i = 0 }: MediaFigureProps) {
+function MediaFigure({ media, sizes, eager, marks, i = 0 }: MediaFigureProps) {
   const { lang, l } = useL()
   const stageRef = useRef<HTMLDivElement>(null)
   const dlg = useRef<HTMLDialogElement>(null)

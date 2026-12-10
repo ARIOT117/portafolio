@@ -86,7 +86,7 @@ function LayoutMounted({ onMount }: { onMount: (ready: boolean) => void }) {
 }
 
 function ProjectDialog({ project }: { project: Project }) {
-  const { t, lang } = useT()
+  const { t, lang, setLang } = useT()
   const baseTitle = useRef(t.meta.title)
   baseTitle.current = t.meta.title
   const location = useLocation()
@@ -388,6 +388,17 @@ function ProjectDialog({ project }: { project: Project }) {
           </svg>
           {t.projects.back}
         </button>
+        <div role="group" aria-label={t.nav.language} className={styles.lang} data-tone={tone}>
+          {(['es', 'en'] as const).map((code) => {
+            const short = code === 'es' ? t.nav.langEs : t.nav.langEn
+            const label = code === 'es' ? t.nav.langEsLabel : t.nav.langEnLabel
+            return (
+              <button key={code} type="button" lang={code} aria-pressed={lang === code} aria-label={`${short} · ${label}`} onClick={() => setLang(code)}>
+                {short}
+              </button>
+            )
+          })}
+        </div>
       </motion.div>
     </motion.div>
   )
