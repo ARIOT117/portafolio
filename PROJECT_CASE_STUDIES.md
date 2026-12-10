@@ -224,7 +224,7 @@ Diseño y desarrollo del sitio completo, de la herramienta con la que se revisó
 | Reglas antes que un modelo de lenguaje | El diagnóstico es una función pura con 22 reglas: las mismas respuestas dan el mismo resultado, se puede auditar y no cuesta nada por consulta. El servidor lo recalcula y no confía en el cliente. |
 | Recepción cerrada hasta tener aviso legal | Mientras el aviso de privacidad sea borrador, el sitio no pide datos personales: el diagnóstico muestra el resultado y la conversación sigue por WhatsApp. |
 | Rutas propias por idioma | Español sin prefijo e inglés bajo `/en` con sus propios slugs. Una sola tabla genera rewrites, redirecciones 308 y el sitemap con hreflang. |
-| Citar la mediana, no la mejor corrida | La hoja de entrega del sitio muestra 99 y 123 ms (mediana), aunque una corrida dio 100 y 80 ms. |
+| Citar la mediana, no la mejor corrida | Cuatro auditorías del mismo código dieron un TBT de 80 a 123 ms. La hoja de entrega cita la de 99 y 123 ms, no la mejor. |
 
 ### Arquitectura por capas
 
@@ -339,7 +339,7 @@ Estos proyectos tienen su propia vista con diseño propio. Su ficha común usa `
 
 ## 5. Criterio de orden
 
-El orden del arreglo `projects` (`src/content/projects.ts`) es el del carrusel, el índice y el botón "Siguiente proyecto". El índice lo rotula "Ordenados por madurez y evidencia".
+El orden del arreglo `projects` (`src/content/projects.ts`) es el del carrusel, el índice y el botón "Siguiente proyecto". El índice lo rotula "Ordenados por relevancia".
 
 1. Primero los tres con caso de estudio completo: ARDANG, Lanza Proof y Lanza. Son los que tienen pruebas con cifras, condiciones de medida y límites por escrito.
 2. Después los que se pueden abrir y comprobar en línea o con evidencia pública: Eclipse Rojo (con premio comprobable), Gym Zong (en desarrollo), iMoney (demo), ApiGym (repositorio público, API caída) y CATSTORE (proyecto escolar).

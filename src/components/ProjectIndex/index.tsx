@@ -9,8 +9,8 @@ import { Build } from '../motion/ScrollScene'
 import styles from './ProjectIndex.module.css'
 
 const copy = {
-  es: { title: 'Índice', note: 'Ordenados por madurez y evidencia', open: 'Abrir' },
-  en: { title: 'Index', note: 'Ordered by maturity and evidence', open: 'Open' },
+  es: { title: 'Índice', note: 'Ordenados por relevancia', open: 'Abrir' },
+  en: { title: 'Index', note: 'Ordered by relevance', open: 'Open' },
 }
 
 /** Nombres cortos para los chips y el índice. */

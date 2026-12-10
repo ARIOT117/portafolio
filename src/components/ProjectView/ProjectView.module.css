@@ -3,6 +3,7 @@
   inset: 0;
   z-index: var(--z-view);
   overflow: hidden;
+  outline: none;
 }
 
 .bg {
@@ -32,6 +33,7 @@
   inset: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  isolation: isolate;
 }
 
 .bar {
@@ -54,6 +56,7 @@
 
 .close {
   position: absolute;
+  z-index: 2;
   inset-block-start: var(--space-5);
   inset-inline-start: var(--gutter);
   display: inline-flex;
@@ -86,6 +89,7 @@
 /* ES/EN a la derecha de la barra, a la altura del botón Volver */
 .lang {
   position: absolute;
+  z-index: 2;
   inset-block-start: var(--space-5);
   inset-inline-end: var(--gutter);
   display: flex;

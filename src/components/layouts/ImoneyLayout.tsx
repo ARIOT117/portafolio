@@ -144,7 +144,7 @@ export default function ImoneyLayout({ project }: { project: Project }) {
         } as CSSProperties
       }
     >
-      <ScrollScene as="header" className={styles.hero}>
+      <ScrollScene as="header" role="none" className={styles.hero}>
         <div className={styles.heroText}>
           <Build as="p" className={styles.kicker}>
             {project.assets.logo && (

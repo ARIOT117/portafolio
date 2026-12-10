@@ -32,7 +32,7 @@ interface Skill {
 export const skills: Skill[] = [
   {
     name: { es: 'Desarrollo full-stack', en: 'Full-stack development' },
-    proof: { es: 'Sitio bilingüe con API, validación y motor de reglas en producción.', en: 'A bilingual site with an API, validation and a rule engine in production.' },
+    proof: { es: 'Sitio bilingüe en producción con motor de reglas, validación y una API probada en local.', en: 'A bilingual site in production with a rule engine, validation and an API tested locally.' },
     projects: ['lanza', 'imoney', 'catstore'],
   },
   {
@@ -47,7 +47,7 @@ export const skills: Skill[] = [
   },
   {
     name: { es: 'Pruebas y control de calidad', en: 'Testing and quality control' },
-    proof: { es: 'Suites de miles de pruebas, pruebas adversariales y auditorías con evidencia por hash.', en: 'Suites with thousands of tests, adversarial tests and hash-backed audits.' },
+    proof: { es: 'Más de 2,000 pruebas en ARDANG, pruebas adversariales y auditorías con evidencia por hash.', en: 'More than 2,000 tests in ARDANG, adversarial tests and hash-backed audits.' },
     projects: ['ardang', 'lanza-proof', 'lanza'],
   },
   {
@@ -98,7 +98,7 @@ export const method = {
     },
     {
       title: { es: 'Auditoría independiente', en: 'Independent audit' },
-      text: { es: 'Otro revisor, que no escribió el cambio, lo audita antes de fusionar.', en: 'A reviewer who did not write the change audits it before the merge.' },
+      text: { es: 'Un agente revisor que no escribió el cambio lo audita, y yo decido antes de fusionar.', en: 'A reviewer agent that did not write the change audits it, and I decide before the merge.' },
     },
     {
       title: { es: 'Entrega con evidencia', en: 'Delivery with evidence' },

@@ -99,7 +99,7 @@ const ardang: CaseStudy = {
     kind: 'development',
     label: { es: 'En desarrollo · v2.0', en: 'In development · v2.0' },
     detail: {
-      es: 'Versión 2.0 cerrada como candidata el 10 de diciembre de 2026. Corre en mi equipo; no hay instalador público.',
+      es: 'Versión 2.0 cerrada como candidata el 10 de diciembre de 2026. Corre en mi computadora; no hay instalador público.',
       en: 'Version 2.0 closed as a candidate on December 10, 2026. It runs on my machine; there is no public installer.',
     },
   },
@@ -185,7 +185,7 @@ const ardang: CaseStudy = {
   facts: [
     { value: '2,330', label: { es: 'pruebas en verde', en: 'passing tests' }, source: { es: 'Suite completa con Qt, cierre de la v2.0, 10 dic 2026', en: 'Full suite with Qt, v2.0 close, Dec 10, 2026' } },
     { value: '40/40', label: { es: 'casos de recuperación', en: 'retrieval cases' }, source: { es: 'Banco propio, modos literal e híbrido', en: 'Own benchmark, literal and hybrid modes' } },
-    { value: '10.2 ms', label: { es: 'búsqueda literal p95', en: 'literal search p95' }, source: { es: '5,000 notas sintéticas, mi equipo', en: '5,000 synthetic notes, my machine' } },
+    { value: '10.2 ms', label: { es: 'búsqueda literal p95', en: 'literal search p95' }, source: { es: '5,000 notas sintéticas, mi computadora', en: '5,000 synthetic notes, my machine' } },
     { value: '518 ms', label: { es: 'búsqueda semántica p95', en: 'semantic search p95' }, source: { es: 'Mismo banco; la meta era 300 ms y no se cumplió', en: 'Same benchmark; the 300 ms target was missed' } },
   ],
   testing: {
@@ -223,7 +223,7 @@ const lanzaProof: CaseStudy = {
     kind: 'internal',
     label: { es: 'Herramienta interna · v0.1', en: 'Internal tool · v0.1' },
     detail: {
-      es: 'La uso en mi equipo para revisar entregas; no es un servicio público. Revisó la renovación de Lanza y este portafolio.',
+      es: 'La uso en mi computadora para revisar entregas; no es un servicio público. Revisó la renovación de Lanza y este portafolio.',
       en: 'I run it on my machine to review deliveries; it is not a public service. It reviewed the Lanza redesign and this portfolio.',
     },
   },
@@ -327,7 +327,7 @@ const lanzaProof: CaseStudy = {
   },
   media: [
     { src: '/projects/lanza-proof/informe-lanza.webp', width: 880, height: 720, kind: 'report', alt: { es: 'Informe de revisión de Lanza Proof: resumen, enlaces verificados y tabla de Lighthouse.', en: 'Lanza Proof review report: summary, verified links and Lighthouse table.' }, caption: { es: 'Informe real de la candidata de Lanza (build local). Avisa que la revisión manual queda fuera.', en: 'Real report for the Lanza candidate (local build). It states that manual review is out of scope.' } },
-    { src: '/projects/lanza-proof/lighthouse-lanza.webp', width: 880, height: 416, kind: 'report', alt: { es: 'Tabla de Lighthouse de una corrida de Lanza Proof.', en: 'Lighthouse table from a Lanza Proof run.' }, caption: { es: 'Lighthouse como mediana de varias corridas, celular y escritorio.', en: 'Lighthouse as the median of several runs, phone and desktop.' } },
+    { src: '/projects/lanza-proof/lighthouse-lanza.webp', width: 880, height: 416, kind: 'report', alt: { es: 'Tabla de Lighthouse de una corrida de Lanza Proof.', en: 'Lighthouse table from a Lanza Proof run.' }, caption: { es: 'Una de esas auditorías, sobre el build local: mediana de 5 corridas. La hoja de entrega cita otra del mismo código (99 y 123 ms).', en: 'One of those audits, on the local build: median of 5 runs. The delivery sheet cites another one of the same code (99 and 123 ms).' } },
     { src: '/projects/lanza-proof/ambiente.webp', width: 1280, height: 720, kind: 'illustration', alt: { es: 'Ilustración: pruebas de imprenta con marcas de registro y una lupa sobre una mesa de luz.', en: 'Illustration: printed proofs with registration marks and a loupe on a light table.' }, caption: { es: 'Imagen ilustrativa generada con IA. No es una captura del producto.', en: 'Illustrative image generated with AI. Not a product screenshot.' } },
   ],
   limitations: {
@@ -378,13 +378,13 @@ const lanza: CaseStudy = {
       { title: 'Reglas antes que un modelo de lenguaje', why: 'El diagnóstico es una función pura con 22 reglas: las mismas respuestas dan el mismo resultado, se puede auditar y no cuesta nada por consulta. El servidor lo recalcula y no confía en el cliente.' },
       { title: 'Recepción cerrada hasta tener aviso legal', why: 'Mientras el aviso de privacidad sea borrador, el sitio no pide datos personales: el diagnóstico muestra el resultado y la conversación sigue por WhatsApp.' },
       { title: 'Rutas propias por idioma', why: 'Español sin prefijo e inglés bajo /en con sus propios slugs. Una sola tabla genera rewrites, redirecciones 308 y el sitemap con hreflang.' },
-      { title: 'Citar la mediana, no la mejor corrida', why: 'La hoja de entrega del sitio muestra 99 y 123 ms (mediana), aunque una corrida dio 100 y 80 ms.' },
+      { title: 'Citar la mediana, no la mejor corrida', why: 'Cuatro auditorías del mismo código dieron un TBT de 80 a 123 ms. La hoja de entrega cita la de 99 y 123 ms, no la mejor.' },
     ],
     en: [
       { title: 'Rules before a language model', why: 'The assessment is a pure function with 22 rules: the same answers give the same result, it can be audited and it costs nothing per query. The server recomputes it and does not trust the client.' },
       { title: 'Intake closed until the legal notice is ready', why: 'While the privacy notice is a draft, the site asks for no personal data: the assessment shows its result and the conversation moves to WhatsApp.' },
       { title: 'Language-specific routes', why: 'Spanish with no prefix and English under /en with its own slugs. One table generates the rewrites, 308 redirects and the sitemap with hreflang.' },
-      { title: 'Quote the median, not the best run', why: 'The site\'s delivery sheet shows 99 and 123 ms (median), even though one run scored 100 and 80 ms.' },
+      { title: 'Quote the median, not the best run', why: 'Four audits of the same code gave a TBT between 80 and 123 ms. The delivery sheet cites the 99 and 123 ms one, not the best.' },
     ],
   },
   architecture: {

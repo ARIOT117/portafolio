@@ -63,6 +63,21 @@ describe('carpetas y vista de proyecto', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   })
 
+  it('Escape con un visor de imagen abierto no cierra el proyecto', async () => {
+    renderAt('/')
+    fireEvent.click(folder('catstore'))
+    const dialog = await screen.findByRole('dialog')
+    const lightbox = document.createElement('dialog')
+    lightbox.setAttribute('open', '')
+    dialog.appendChild(lightbox)
+    fireEvent.keyDown(window, { key: 'Escape' })
+    await new Promise((r) => setTimeout(r, 400))
+    expect(dialog).toBeInTheDocument()
+    lightbox.remove()
+    fireEvent.keyDown(window, { key: 'Escape' })
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  })
+
   it('entrar directo a /p/catstore muestra la vista', async () => {
     renderAt('/p/catstore')
     expect(await screen.findByRole('dialog', { name: 'CATSTORE · Snacks and Cats' })).toBeInTheDocument()

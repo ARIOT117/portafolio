@@ -335,7 +335,7 @@ export default function ApiGymLayout({ project }: { project: Project }) {
 
   return (
     <div className={styles.root} style={{ '--ag-accent': project.accent } as CSSProperties}>
-      <ScrollScene as="header" className={styles.hero}>
+      <ScrollScene as="header" role="none" className={styles.hero}>
         <div className={styles.heroText}>
           <Build as="p" className={styles.kicker}>
             <img src="/projects/apigym/logo-b-menta.svg" alt="" width={36} height={32} className={styles.symbol} />

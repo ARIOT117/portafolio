@@ -48,8 +48,6 @@ function Folder({ project, caption = true }: { project: Project; caption?: boole
       state={{ backgroundLocation: location }}
       data-folder-slug={project.slug}
       data-active={active || undefined}
-      // Con leyenda el nombre sale del texto visible; sin ella (carrusel) el enlace necesita su nombre.
-      aria-label={caption ? undefined : text.name}
       className={styles.card}
       style={
         {
@@ -65,11 +63,14 @@ function Folder({ project, caption = true }: { project: Project; caption?: boole
       onPointerLeave={() => !frozen() && setOffset(0, 0)}
     >
       <FolderShell sheet={<CoverArt project={project} srcs={srcs} />} />
-      {caption && (
+      {caption ? (
         <span className={styles.caption}>
           <span className={styles.name}>{text.name}</span>
           <span className={styles.kicker}>{text.kicker}</span>
         </span>
+      ) : (
+        // Sin leyenda (carrusel) el nombre va en texto oculto: así el nombre accesible incluye el texto visible de la portada.
+        <span className="sr-only">{text.name}</span>
       )}
     </Link>
   )

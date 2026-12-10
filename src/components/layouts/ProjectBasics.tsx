@@ -78,7 +78,7 @@ export default function ProjectBasics({ project, className, tone = 'light', styl
 
   return (
     <div className={rootClass} style={{ '--pb-accent': project.accent, ...style } as CSSProperties}>
-      <header className={styles.head}>
+      <header role="none" className={styles.head}>
         {text.award && (
           <Build as="p" className={styles.award}>
             <span>{text.award}</span>

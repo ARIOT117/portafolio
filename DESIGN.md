@@ -137,7 +137,7 @@ La Nav marca la sección activa con `aria-current="location"`. Usa un observador
 
 ## 5. Sistema de carpetas y portadas
 
-Hay 8 proyectos en `src/content/projects.ts`. El orden del arreglo es el orden del carrusel, del índice y del botón "Siguiente proyecto". El índice lo rotula "Ordenados por madurez y evidencia".
+Hay 8 proyectos en `src/content/projects.ts`. El orden del arreglo es el orden del carrusel, del índice y del botón "Siguiente proyecto". El índice lo rotula "Ordenados por relevancia".
 
 | # | Proyecto | Acento | Estado en el sitio | Evidencia |
 |---|---|---|---|---|
@@ -181,7 +181,7 @@ El componente `CaseFlow` (`src/components/case/CaseFlow.tsx`) arma el cuerpo en 
 
 La parte 13 va arriba, en el cajetín, antes del problema. Así el lector sabe en qué estado está el proyecto antes de leer nada más. La parte 14 se repite al final, junto a la tarjeta del proyecto siguiente.
 
-Cada cifra de la parte 10 lleva su fuente y su condición de medida. Ejemplo: "518 ms, búsqueda semántica p95, 5,000 notas sintéticas, mi equipo; la meta era 300 ms y no se cumplió". Una cifra sin esa condición no entra.
+Cada cifra de la parte 10 lleva su fuente y su condición de medida. Ejemplo: "518 ms, búsqueda semántica p95, 5,000 notas sintéticas, mi computadora; la meta era 300 ms y no se cumplió". Una cifra sin esa condición no entra.
 
 Cada sección usa `Section` (`shared.tsx`): un `h2`, un ancla `caso-*` y construcción por scroll con `erase={false}` (los casos solo se construyen al entrar, no se borran al salir).
 

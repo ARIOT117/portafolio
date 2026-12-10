@@ -218,11 +218,9 @@ function ProjectDialog({ project }: { project: Project }) {
     }
   }, [])
 
-  // Foco al título al abrir
+  // Foco al diálogo al abrir: el lector anuncia su nombre y el primer Tab llega a «Volver».
   useEffect(() => {
-    const id = requestAnimationFrame(() =>
-      document.getElementById(projectTitleId(slug))?.focus({ preventScroll: true }),
-    )
+    const id = requestAnimationFrame(() => dialogRef.current?.focus({ preventScroll: true }))
     return () => cancelAnimationFrame(id)
   }, [slug])
 
@@ -306,6 +304,8 @@ function ProjectDialog({ project }: { project: Project }) {
   useEffect(() => {
     if (!isPresent) return
     const onKey = (e: KeyboardEvent) => {
+      // Con un visor de imagen abierto, Escape lo cierra el propio <dialog>; el proyecto sigue.
+      if (e.key === 'Escape' && dialogRef.current?.querySelector('dialog[open]')) return
       if (e.key === 'Escape') {
         e.preventDefault()
         close(true)
@@ -318,7 +318,7 @@ function ProjectDialog({ project }: { project: Project }) {
       const last = items[items.length - 1]!
       const current = document.activeElement
       const inside = dialogRef.current?.contains(current)
-      if (!inside || (e.shiftKey && current === first)) {
+      if (!inside || (e.shiftKey && (current === first || current === dialogRef.current))) {
         e.preventDefault()
         ;(e.shiftKey ? last : first).focus()
       } else if (!e.shiftKey && current === last) {
@@ -340,6 +340,7 @@ function ProjectDialog({ project }: { project: Project }) {
       animate={flight ? undefined : { opacity: 1, scale: 1, transition: { duration: fadeTime, ease: easeOutExpo } }}
       role="dialog"
       aria-modal="true"
+      tabIndex={-1}
       aria-labelledby={projectTitleId(slug)}
       className={styles.view}
     >
@@ -367,21 +368,6 @@ function ProjectDialog({ project }: { project: Project }) {
         animate={{ opacity: ready && isPresent ? 1 : 0 }}
         transition={{ duration: isPresent ? (reduced ? 0.15 : 0.35) : 0.12, delay: isPresent && flight ? 0.16 : 0, ease: 'easeOut' }}
       >
-        <div ref={scrollerRef} className={styles.scroller}>
-          <LayoutErrorBoundary>
-            <Suspense fallback={null}>
-              <Layout project={project} />
-              <LayoutMounted onMount={setLayoutReady} />
-            </Suspense>
-          </LayoutErrorBoundary>
-        </div>
-        <div
-          aria-hidden
-          className={styles.bar}
-          data-visible={scrolled || undefined}
-          data-tone={tone}
-          style={viewBg ? ({ '--view-bg': viewBg } as React.CSSProperties) : undefined}
-        />
         <button type="button" className={styles.close} data-tone={tone} style={viewBg ? ({ '--view-bg': viewBg } as React.CSSProperties) : undefined} onClick={(e) => close(e.detail === 0)} aria-label={t.projects.backLabel}>
           <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M10 3.5 5.5 8l4.5 4.5" />
@@ -399,6 +385,21 @@ function ProjectDialog({ project }: { project: Project }) {
             )
           })}
         </div>
+        <div ref={scrollerRef} className={styles.scroller}>
+          <LayoutErrorBoundary>
+            <Suspense fallback={null}>
+              <Layout project={project} />
+              <LayoutMounted onMount={setLayoutReady} />
+            </Suspense>
+          </LayoutErrorBoundary>
+        </div>
+        <div
+          aria-hidden
+          className={styles.bar}
+          data-visible={scrolled || undefined}
+          data-tone={tone}
+          style={viewBg ? ({ '--view-bg': viewBg } as React.CSSProperties) : undefined}
+        />
       </motion.div>
     </motion.div>
   )
