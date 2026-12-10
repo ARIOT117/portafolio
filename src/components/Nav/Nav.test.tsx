@@ -3,7 +3,13 @@ import { MemoryRouter } from 'react-router'
 import { LangProvider } from '../../i18n/LangProvider'
 import Nav from './index'
 
+const RealIO = window.IntersectionObserver
+
 beforeEach(() => window.localStorage.setItem('lang', 'es'))
+afterEach(() => {
+  window.IntersectionObserver = RealIO
+  document.getElementById('perfil')?.remove()
+})
 
 describe('Nav', () => {
   it('enlaza Perfil y Método', () => {
@@ -43,6 +49,5 @@ describe('Nav', () => {
     expect(link).toHaveAttribute('aria-current', 'location')
     act(() => cb(entry(false), {} as IntersectionObserver))
     expect(link).not.toHaveAttribute('aria-current')
-    sec.remove()
   })
 })

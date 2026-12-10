@@ -46,11 +46,19 @@ function Home() {
   )
 }
 
+/** Cuando termina la intro, los layouts de proyecto se descargan en tiempo ocioso. Aislado para que App y la home no se re-rendericen en cada fase. */
+function PreloadLayouts() {
+  const phase = useIntroPhase()
+  useEffect(() => {
+    if (phase === 'done') preloadAllLayouts()
+  }, [phase])
+  return null
+}
+
 export default function App() {
   const { lang } = useT()
   const location = useLocation()
   const navType = useNavigationType()
-  const introPhase = useIntroPhase()
   const matchEs = useMatch('/p/:slug')
   const matchEn = useMatch('/en/p/:slug')
   const match = matchEs ?? matchEn
@@ -69,14 +77,10 @@ export default function App() {
     document.getElementById(location.hash.slice(1))?.scrollIntoView()
   }, [location.key]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Cuando termina la intro, los layouts de proyecto se descargan en tiempo ocioso.
-  useEffect(() => {
-    if (introPhase === 'done') preloadAllLayouts()
-  }, [introPhase])
-
   return (
     <OpenProjectContext.Provider value={slug}>
       <Intro />
+      <PreloadLayouts />
       <a href="#contenido" className="skip-link" onClick={skipToMain}>
         {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
       </a>

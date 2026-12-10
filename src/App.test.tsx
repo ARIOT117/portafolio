@@ -47,12 +47,13 @@ beforeEach(() => {
 })
 
 describe('carpetas y vista de proyecto', () => {
+  // Es la primera en cargar los chunks diferidos (visor y layout): bajo carga tarda más que el 1 s por defecto.
   it('un clic en una carpeta abre el diálogo con el nombre correcto', async () => {
     renderAt('/')
     fireEvent.click(folder('gym-zong'))
-    const dialog = await screen.findByRole('dialog', { name: 'Gym Zong' })
+    const dialog = await screen.findByRole('dialog', { name: 'Gym Zong' }, { timeout: 8000 })
     expect(dialog).toHaveAttribute('aria-modal', 'true')
-  })
+  }, 12000)
 
   it('Escape cierra la vista', async () => {
     renderAt('/')
