@@ -17,7 +17,7 @@ La renovación es una evolución, no un rediseño. Se conservó lo que ya identi
 | Geist Variable y Geist Mono | Ya estaban optimizadas y cargadas en subconjunto latino. La mono sirve para anotaciones, que el lenguaje nuevo necesita. |
 | Intro de ARIOT117 con decodificación y vuelo de la marca a la Nav (`layoutId="brand"`) | Es la firma del sitio. Se rehizo por dentro, pero la idea es la misma. |
 | Carrusel de carpetas tipo macOS con portada de marca por proyecto | Es la forma de presentar proyectos que ya tenía el sitio. Ahora son 8 carpetas. |
-| `ScrollScene` y `Build`: los elementos se arman al entrar | Es el ritmo de lectura del sitio. Se añadió una prop `erase` para controlar la salida. |
+| `ScrollScene` y `Build`: los elementos se arman al entrar | Es el ritmo de lectura del sitio. Ahora se arman en la franja inferior del visor y ya no se borran al salir. |
 
 ## 2. Dirección "Plano de taller"
 
@@ -183,7 +183,7 @@ La parte 13 va arriba, en el cajetín, antes del problema. Así el lector sabe e
 
 Cada cifra de la parte 10 lleva su fuente y su condición de medida. Ejemplo: "518 ms, búsqueda semántica p95, 5,000 notas sintéticas, mi computadora; la meta era 300 ms y no se cumplió". Una cifra sin esa condición no entra.
 
-Cada sección usa `Section` (`shared.tsx`): un `h2`, un ancla `caso-*` y construcción por scroll con `erase={false}` (los casos solo se construyen al entrar, no se borran al salir).
+Cada sección usa `Section` (`shared.tsx`): un `h2`, un ancla `caso-*` y construcción por scroll al entrar (nada se borra al salir).
 
 ## 7. Tono de cada caso
 

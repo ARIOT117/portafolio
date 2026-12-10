@@ -100,18 +100,20 @@ Posiciones en fracción del alto del visor (0 arriba, 1 abajo):
 
 | Fase | Rango | Efecto |
 |---|---|---|
-| Entrada | El borde superior recorre de 1 a 0.72 | opacidad 0 a 1, `y` de 40 a 0, desenfoque de 8 px a 0 |
-| Retraso por índice | `i × 0.025`, con tope en `i = 6` | Cada elemento de una secuencia entra un poco después |
-| Salida (borrado) | Del borde superior en 0.22 al borde inferior en 0.02 | opacidad 1 a 0, `y` de 0 a -24, escala 1 a 0.96, desenfoque de 0 a 8 px |
+| Entrada | El borde superior recorre de 1 a 0.88 | opacidad 0 a 1, `y` de 40 a 0, desenfoque de 8 px a 0 |
+| Retraso por índice | Empieza `i × 0.01` más tarde, con tope en `i = 6`; todos terminan en 0.88 | Cada elemento de una secuencia entra un poco después |
+| Salida | No hay | Lo que ya entró se queda armado y legible |
 
 Reglas:
 
-- Un elemento más alto que 0.7 del visor no se borra: se leería desvanecido. Solo se construye.
+- En reposo, todo lo que tiene su borde superior por encima del 88 % del visor está a opacidad 1 y sin filtro. El armado solo ocurre en la franja inferior.
 - Con un elemento más alto que 0.22 del visor no se aplica desenfoque (rasterizar un desenfoque grande es caro); solo opacidad y movimiento.
-- Lo que ya está a la vista con scroll 0 nace construido y empieza a borrarse desde donde está.
+- Lo que ya está a la vista con scroll 0 nace construido.
 - Si la página no llega a tener scroll suficiente para construir lo de abajo, la construcción se comprime al scroll disponible.
-- La variante `line` se dibuja con `scaleX` de 0 a 1 desde la izquierda y no se borra. La usa la línea de plano del Método.
+- La variante `line` se dibuja con `scaleX` de 0 a 1 desde la izquierda. La usa la línea de plano del Método.
 - Se vuelve a medir con `ResizeObserver`, al cambiar el tamaño de la ventana, al cargar y cuando las fuentes están listas.
+
+Por qué no hay salida: la primera versión borraba los elementos al irse por arriba (opacidad, escala y desenfoque). En la revisión se vio que el texto quieto cerca de los bordes se quedaba borroso o a media opacidad mientras nadie hacía scroll, y que axe lo marcaba como falta de contraste. Se quitó el borrado y se comprimió la entrada.
 
 Modos (`useSceneMode`):
 
@@ -121,14 +123,11 @@ Modos (`useSceneMode`):
 | `lite` | Móvil o puntero grueso | Igual, sin desenfoque |
 | `static` | Movimiento reducido | Sin estilos: el contenido está siempre armado |
 
-### La prop `erase`
+### Opciones de `Build`
 
-`erase` apaga el borrado de salida y deja solo la construcción de entrada.
-
-- En `ScrollScene erase={false}`: la escena entera. Se propaga por contexto a todos los `Build` hijos y a los de escenas anidadas. Lo usan Perfil y las secciones de los casos de estudio (`Section` en `case/shared.tsx`), donde borrar un texto largo al subir estorba la relectura.
-- En `Build erase={false}`: un elemento.
-- `enter={false}`: lo contrario; el elemento no se construye, solo se borra. Lo usan los controles y los chips del carrusel.
+- `enter={false}`: el elemento nace armado y no se anima. Lo usan los controles y los chips del carrusel.
 - `blur={false}`: se apaga el desenfoque sobre contenido pesado (el carrusel y las filas del Perfil y del Método).
+- `line`: variante de línea con `scaleX`.
 
 ## 4. Carrusel de carpetas
 
