@@ -92,6 +92,11 @@
   align-items: center;
   min-height: 2.75rem;
   gap: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-line-strong);
+  /* Fondo propio y opaco: el texto no depende de lo que pase por debajo de la barra */
+  background: var(--color-surface);
   color: var(--color-ink-3);
 }
 
@@ -120,6 +125,8 @@
 }
 
 .lang[data-tone='dark'] {
+  border-color: rgb(255 255 255 / 0.16);
+  background: var(--view-bg, #0d141d);
   color: rgb(255 255 255 / 0.6);
 }
 

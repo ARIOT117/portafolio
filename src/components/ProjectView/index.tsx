@@ -388,7 +388,7 @@ function ProjectDialog({ project }: { project: Project }) {
           </svg>
           {t.projects.back}
         </button>
-        <div role="group" aria-label={t.nav.language} className={styles.lang} data-tone={tone}>
+        <div role="group" aria-label={t.nav.language} className={styles.lang} data-tone={tone} style={viewBg ? ({ '--view-bg': viewBg } as React.CSSProperties) : undefined}>
           {(['es', 'en'] as const).map((code) => {
             const short = code === 'es' ? t.nav.langEs : t.nav.langEn
             const label = code === 'es' ? t.nav.langEsLabel : t.nav.langEnLabel
