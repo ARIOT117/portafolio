@@ -486,7 +486,7 @@ export default function FolderGrid() {
           </motion.ul>
         </div>
       </Build>
-      <Build i={3} enter={false} className={styles.controls}>
+      <div className={styles.controls}>
         <div className={`${styles.cluster} ${styles.clusterStart}`}>
           <button type="button" className={styles.nav} aria-label={l.prev} onClick={() => step(-1)}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -518,8 +518,8 @@ export default function FolderGrid() {
             )}
           </button>
         </div>
-      </Build>
-      <Build as="ul" i={4} enter={false} className={styles.chips} aria-label={l.pick}>
+      </div>
+      <ul className={styles.chips} aria-label={l.pick}>
         {projects.map((p, i) => (
           <li key={p.slug}>
             <button
@@ -532,7 +532,7 @@ export default function FolderGrid() {
             </button>
           </li>
         ))}
-      </Build>
+      </ul>
       <ProjectIndex />
     </ScrollScene>
   )

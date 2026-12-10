@@ -127,8 +127,8 @@ function measure(el: HTMLElement, root: Root): Metrics {
 }
 
 /** Progreso de construcción (0→1) de un elemento para un scroll dado. */
-function progress(m: Metrics, y: number, i: number, enter: boolean): number {
-  if (!m.vh || !enter || m.built0) return 1
+function progress(m: Metrics, y: number, i: number): number {
+  if (!m.vh || m.built0) return 1
   const from = ENTER_FROM - Math.min(i, 6) * ENTER_STEP
   const sFrom = m.top - from * m.vh
   // Al final de la página no hay más scroll: se comprime al disponible
@@ -140,7 +140,6 @@ interface BuildOpts {
   i?: number
   line?: boolean
   blur?: boolean
-  enter?: boolean
 }
 
 /**
@@ -148,7 +147,7 @@ interface BuildOpts {
  * componentes que no son `<Build>`, p. ej. `Link`). El ref es obligatorio:
  * de él sale la posición del elemento.
  */
-export function useBuildStyle({ i = 0, line = false, blur = true, enter = true }: BuildOpts = {}): {
+export function useBuildStyle({ i = 0, line = false, blur = true }: BuildOpts = {}): {
   ref: RefObject<HTMLElement | null>
   style: Record<string, unknown> | undefined
 } {
@@ -192,7 +191,7 @@ export function useBuildStyle({ i = 0, line = false, blur = true, enter = true }
     }
   }, [animate, yMv, ready])
 
-  const e = useTransform([yMv, ready], () => progress(metrics.current, yMv.get(), i, enter))
+  const e = useTransform([yMv, ready], () => progress(metrics.current, yMv.get(), i))
   const y = useTransform(e, (a) => (1 - a) * ENTER_Y)
   const filter = useTransform(e, (a) => {
     // Rasterizar un desenfoque sobre piezas grandes es caro: ahí solo opacidad y movimiento
@@ -253,13 +252,11 @@ type BuildProps = Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
   line?: boolean
   /** Desenfoque (apágalo sobre contenido 3D). */
   blur?: boolean
-  /** Se construye al entrar por abajo (por defecto sí). */
-  enter?: boolean
   children?: ReactNode
 }
 
-export function Build({ as = 'div', i = 0, line = false, blur = true, enter = true, style: userStyle, children, ...rest }: BuildProps) {
-  const { ref, style } = useBuildStyle({ i, line, blur, enter })
+export function Build({ as = 'div', i = 0, line = false, blur = true, style: userStyle, children, ...rest }: BuildProps) {
+  const { ref, style } = useBuildStyle({ i, line, blur })
   const Tag = buildTags[as] as ElementType
   return (
     <Tag ref={ref as never} {...rest} style={userStyle || style ? { ...userStyle, ...style } : undefined}>

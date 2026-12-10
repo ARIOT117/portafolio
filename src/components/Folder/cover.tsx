@@ -251,7 +251,7 @@ function ArdangCover() {
 const SCORES = [
   { value: '86', label: { es: 'enlaces', en: 'links' } },
   { value: '0', label: { es: 'violaciones', en: 'violations' } },
-  { value: '22', label: { es: 'pruebas', en: 'tests' } },
+  { value: '47', label: { es: 'pruebas', en: 'tests' } },
 ] satisfies { value: string; label: Bi }[]
 
 function LanzaProofCover() {

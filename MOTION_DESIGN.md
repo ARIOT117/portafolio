@@ -125,7 +125,6 @@ Modos (`useSceneMode`):
 
 ### Opciones de `Build`
 
-- `enter={false}`: el elemento nace armado y no se anima. Lo usan los controles y los chips del carrusel.
 - `blur={false}`: se apaga el desenfoque sobre contenido pesado (el carrusel y las filas del Perfil y del Método).
 - `line`: variante de línea con `scaleX`.
 
