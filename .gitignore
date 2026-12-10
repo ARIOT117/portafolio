@@ -28,3 +28,6 @@ tmp/
 .vercel
 .env*
 .review/
+
+# paquete de revisión (no se versiona)
+ARIOT-PORTFOLIO-REVIEW.zip
