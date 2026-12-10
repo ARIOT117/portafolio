@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
 import { LangProvider } from '../../i18n/LangProvider'
 import Method from './index'
 
@@ -13,9 +14,11 @@ const audit = {
 
 const renderMethod = (a?: typeof audit | null) =>
   render(
-    <LangProvider>
-      <Method audit={a} />
-    </LangProvider>,
+    <MemoryRouter>
+      <LangProvider>
+        <Method audit={a} />
+      </LangProvider>
+    </MemoryRouter>,
   )
 
 describe('Method', () => {

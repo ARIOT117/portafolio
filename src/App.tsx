@@ -1,5 +1,5 @@
 import { AnimatePresence } from 'motion/react'
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lazy, Suspense, useContext, useEffect, useRef } from 'react'
 import { Route, Routes, useLocation, useMatch, useNavigationType } from 'react-router'
 import Certificates from './components/Certificates'
 import Contact from './components/Contact'
@@ -15,6 +15,7 @@ import Profile from './components/Profile'
 import { loadProjectView } from './components/ProjectView/load'
 import { OpenProjectContext } from './components/ProjectView/context'
 import { useT } from './i18n/context'
+import { stripLocale } from './i18n/localePath'
 
 /** El visor de proyectos va en su propio chunk: la home no lo descarga hasta que hace falta. */
 const ProjectView = lazy(loadProjectView)
@@ -28,8 +29,10 @@ function skipToMain(e: React.MouseEvent<HTMLAnchorElement>) {
 }
 
 function Home() {
+  // Con un proyecto abierto, la home queda debajo del diálogo: inerte para teclado y lectores.
+  const open = useContext(OpenProjectContext)
   return (
-    <>
+    <div style={{ display: 'contents' }} inert={open !== null}>
       <main id="contenido" tabIndex={-1}>
         <Hero />
         <FolderGrid />
@@ -39,7 +42,7 @@ function Home() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }
 
@@ -48,7 +51,9 @@ export default function App() {
   const location = useLocation()
   const navType = useNavigationType()
   const introPhase = useIntroPhase()
-  const match = useMatch('/p/:slug')
+  const matchEs = useMatch('/p/:slug')
+  const matchEn = useMatch('/en/p/:slug')
+  const match = matchEs ?? matchEn
   const slug = match?.params.slug ?? null
   const backgroundLocation = (location.state as { backgroundLocation?: typeof location } | null)
     ?.backgroundLocation
@@ -59,7 +64,7 @@ export default function App() {
   useEffect(() => {
     const isFirst = first.current
     first.current = false
-    if (!location.hash || location.pathname !== '/') return
+    if (!location.hash || stripLocale(location.pathname) !== '/') return
     if (navType === 'POP' && !isFirst) return
     document.getElementById(location.hash.slice(1))?.scrollIntoView()
   }, [location.key]) // eslint-disable-line react-hooks/exhaustive-deps

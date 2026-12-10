@@ -191,20 +191,12 @@
 
 /* ---------- Cierre del caso (ProjectClosing) ---------- */
 .closing {
-  --pc-ink: var(--pb-ink);
-  --pc-ink-2: var(--pb-ink-2);
-  --pc-line: var(--pb-line);
-  --pc-card: var(--pb-chip);
-  --pc-accent: var(--pb-accent);
-  --pc-font: inherit;
-  --pc-radius: var(--radius-lg);
-
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
   padding-block-start: var(--space-7);
-  border-block-start: 1px solid var(--pc-line);
-  color: var(--pc-ink);
+  border-block-start: 1px solid var(--pc-line, var(--pb-line, var(--color-line-strong)));
+  color: var(--pc-ink, var(--pb-ink, var(--color-ink)));
 }
 
 .closingLinks {
@@ -217,10 +209,10 @@
   align-items: center;
   gap: var(--space-5);
   padding: var(--space-4);
-  border: 1px solid var(--pc-line);
-  border-radius: var(--pc-radius);
-  background: var(--pc-card);
-  color: var(--pc-ink);
+  border: 1px solid var(--pc-line, var(--pb-line, var(--color-line-strong)));
+  border-radius: var(--pc-radius, var(--radius-lg));
+  background: var(--pc-card, var(--pb-chip, var(--color-surface-sunken)));
+  color: var(--pc-ink, var(--pb-ink, var(--color-ink)));
   font: inherit;
   text-align: start;
   cursor: pointer;
@@ -231,7 +223,7 @@
 }
 
 .next:hover {
-  border-color: var(--pc-accent);
+  border-color: var(--pc-accent, var(--pb-accent, var(--color-accent)));
 }
 
 .next:active {
@@ -239,7 +231,7 @@
 }
 
 .next:focus-visible {
-  outline: 2px solid var(--pc-accent);
+  outline: 2px solid var(--pc-accent, var(--pb-accent, var(--color-accent)));
   outline-offset: 3px;
 }
 
@@ -249,9 +241,9 @@
   height: 4.5rem;
   object-fit: cover;
   object-position: top;
-  border-radius: calc(var(--pc-radius) - 6px);
-  border: 1px solid var(--pc-line);
-  background: var(--pc-line);
+  border-radius: calc(var(--pc-radius, var(--radius-lg)) - 6px);
+  border: 1px solid var(--pc-line, var(--pb-line, var(--color-line-strong)));
+  background: var(--pc-line, var(--pb-line, var(--color-line-strong)));
 }
 
 .nextBody {
@@ -264,15 +256,15 @@
 .nextLabel {
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  color: var(--pc-ink-2);
+  color: var(--pc-ink-2, var(--pb-ink-2, var(--color-ink-2)));
 }
 
 .next:hover .nextLabel {
-  color: var(--pc-ink);
+  color: var(--pc-ink, var(--pb-ink, var(--color-ink)));
 }
 
 .nextName {
-  font-family: var(--pc-font);
+  font-family: var(--pc-font, inherit);
   font-size: var(--text-xl);
   font-weight: 700;
   line-height: 1.2;
@@ -282,7 +274,7 @@
 .nextKicker {
   font-size: var(--text-sm);
   line-height: 1.4;
-  color: var(--pc-ink-2);
+  color: var(--pc-ink-2, var(--pb-ink-2, var(--color-ink-2)));
   text-wrap: pretty;
 }
 

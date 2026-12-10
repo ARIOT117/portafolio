@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router'
 import { projects, type LinkKind, type Project } from '../../content/projects'
 import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
+import { localePath } from '../../i18n/localePath'
 import { Build, ScrollScene, useBuildStyle } from '../motion/ScrollScene'
 import styles from './ProjectBasics.module.css'
 import Picture from '../Picture'
@@ -146,7 +147,7 @@ export interface ProjectClosingProps {
  */
 /** Tarjeta del proyecto siguiente; vive dentro de la escena para construirse con el scroll. */
 function NextCard({ next }: { next: Project }) {
-  const { t } = useT()
+  const { t, lang } = useT()
   const location = useLocation()
   const backgroundLocation = (location.state as { backgroundLocation?: unknown } | null)?.backgroundLocation
   const nextText = useProjectText(next)
@@ -156,7 +157,7 @@ function NextCard({ next }: { next: Project }) {
     <MotionLink
       ref={ref as never}
       style={style}
-      to={`/p/${next.slug}`}
+      to={localePath(lang, `/p/${next.slug}`)}
       // replace: «Volver» sigue llevando a la home aunque se salte de caso en caso
       replace={Boolean(backgroundLocation)}
       state={backgroundLocation ? { backgroundLocation } : undefined}

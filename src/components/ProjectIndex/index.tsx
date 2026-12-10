@@ -3,6 +3,7 @@ import { caseNotes, caseStudies, type StatusKind } from '../../content/cases'
 import { projects, type Project } from '../../content/projects'
 import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
+import { localePath } from '../../i18n/localePath'
 import { preloadLayout } from '../layouts'
 import { Build } from '../motion/ScrollScene'
 import styles from './ProjectIndex.module.css'
@@ -59,7 +60,7 @@ function Row({ project, n }: { project: Project; n: number }) {
     <li>
       <Build i={n % 4}>
         <Link
-          to={`/p/${project.slug}`}
+          to={localePath(lang, `/p/${project.slug}`)}
           state={{ backgroundLocation: location }}
           className={styles.row}
           onPointerEnter={() => preloadLayout(project.slug)}

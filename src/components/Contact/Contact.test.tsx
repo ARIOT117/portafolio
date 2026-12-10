@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
 
 async function renderContact(email: string, whatsapp = '') {
   vi.resetModules()
@@ -11,9 +12,11 @@ async function renderContact(email: string, whatsapp = '') {
   const { default: Contact } = await import('./index')
   const { LangProvider: LP } = await import('../../i18n/LangProvider')
   return render(
-    <LP>
-      <Contact />
-    </LP>,
+    <MemoryRouter>
+      <LP>
+        <Contact />
+      </LP>
+    </MemoryRouter>,
   )
 }
 

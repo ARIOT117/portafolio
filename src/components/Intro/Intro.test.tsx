@@ -1,13 +1,16 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
 import { LangProvider } from '../../i18n/LangProvider'
 import Intro from '.'
 import { getIntroMode, getIntroPhase, replayIntro, resetIntroForTests, setIntroPhase } from './introStore'
 
 function renderIntro() {
   return render(
-    <LangProvider>
-      <Intro />
-    </LangProvider>,
+    <MemoryRouter>
+      <LangProvider>
+        <Intro />
+      </LangProvider>
+    </MemoryRouter>,
   )
 }
 

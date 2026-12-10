@@ -51,6 +51,11 @@ picture {
   display: contents;
 }
 
+/* <source> no pinta nada: sin esto el reset lo vuelve block y ocupa una celda de grid */
+source {
+  display: none;
+}
+
 input,
 button,
 textarea,

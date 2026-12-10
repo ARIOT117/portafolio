@@ -1,5 +1,7 @@
 import { motion, motionValue, useTransform, type MotionValue } from 'motion/react'
 import {
+  createContext,
+  useContext,
   useLayoutEffect,
   useRef,
   useState,
@@ -35,6 +37,9 @@ const ENTER_Y = 40
 const ERASE_Y = -24
 const BLUR = 8
 const MAX_BLUR_HEIGHT = 0.22
+
+/** Una escena con `erase={false}` hace que sus `Build` solo animen al entrar. */
+const EraseContext = createContext(true)
 
 type Mode = 'static' | 'lite' | 'full'
 
@@ -181,6 +186,7 @@ export function useBuildStyle({ i = 0, line = false, blur = true, erase = true, 
   style: Record<string, unknown> | undefined
 } {
   const mode = useSceneMode()
+  const sceneErase = useContext(EraseContext)
   const animate = mode !== 'static'
   const ref = useRef<HTMLElement>(null)
   const metrics = useRef<Metrics>(NO_METRICS)
@@ -220,7 +226,7 @@ export function useBuildStyle({ i = 0, line = false, blur = true, erase = true, 
     }
   }, [animate, yMv, ready])
 
-  const eraseOn = erase && !line
+  const eraseOn = erase && sceneErase && !line
   const pair = useTransform([yMv, ready], () => progress(metrics.current, yMv.get(), i, eraseOn, enter))
   const e = useTransform(pair, (p) => p[0])
   const x = useTransform(pair, (p) => p[1])
@@ -254,6 +260,8 @@ const sceneTags = {
 
 type SceneProps = Omit<ComponentPropsWithoutRef<'section'>, 'children'> & {
   as?: SceneTag
+  /** Sin borrado de salida en los `Build` hijos (por defecto sí). */
+  erase?: boolean
   children?: ReactNode
 }
 
@@ -261,9 +269,14 @@ type SceneProps = Omit<ComponentPropsWithoutRef<'section'>, 'children'> & {
  * Agrupa un bloque semántico. No transforma nada por sí mismo: cada `<Build>`
  * hijo se construye y se borra solo.
  */
-export function ScrollScene({ as = 'div', children, ...rest }: SceneProps) {
+export function ScrollScene({ as = 'div', erase = true, children, ...rest }: SceneProps) {
   const Tag = sceneTags[as] as ElementType
-  return <Tag {...rest}>{children}</Tag>
+  const parent = useContext(EraseContext)
+  return (
+    <EraseContext.Provider value={parent && erase}>
+      <Tag {...rest}>{children}</Tag>
+    </EraseContext.Provider>
+  )
 }
 
 type BuildTag = 'div' | 'p' | 'h1' | 'h2' | 'h3' | 'ul' | 'li' | 'span' | 'figure' | 'section' | 'header' | 'a'

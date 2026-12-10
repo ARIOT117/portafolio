@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
 import { getProject } from '../../content/projects'
 import { LangProvider } from '../../i18n/LangProvider'
 import ProjectBasics from './ProjectBasics'
@@ -9,12 +10,12 @@ const credits = {
 }
 
 function renderBasics(slug: string, lang: 'es' | 'en') {
-  window.localStorage.setItem('lang', lang)
-  vi.spyOn(window.navigator, 'language', 'get').mockReturnValue(lang)
   render(
-    <LangProvider>
-      <ProjectBasics project={getProject(slug)!} />
-    </LangProvider>,
+    <MemoryRouter initialEntries={[lang === 'en' ? '/en' : '/']}>
+      <LangProvider>
+        <ProjectBasics project={getProject(slug)!} />
+      </LangProvider>
+    </MemoryRouter>,
   )
 }
 

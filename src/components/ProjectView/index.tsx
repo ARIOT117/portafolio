@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { getProject, type Project } from '../../content/projects'
 import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
+import { localePath } from '../../i18n/localePath'
 import { duration, easeOutExpo, useReducedMotionSafe } from '../../styles/motion'
 import { CoverArt, useCover } from '../Folder/cover'
 import { layouts } from '../layouts'
@@ -12,7 +13,7 @@ import LayoutErrorBoundary from './LayoutErrorBoundary'
 import styles from './ProjectView.module.css'
 
 /** Vistas oscuras: la barra y el botón Volver toman su fondo y tinta. */
-const DARK_SLUGS: readonly string[] = ['eclipse-rojo', 'apigym', 'imoney']
+const DARK_SLUGS: readonly string[] = ['eclipse-rojo', 'apigym', 'imoney', 'ardang', 'lanza']
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -23,11 +24,11 @@ export default function ProjectView({ slug }: { slug: string }) {
 }
 
 function NotFound() {
-  const { t } = useT()
+  const { t, lang } = useT()
   return (
     <div className={styles.notFound}>
       <p>{t.projects.notFound}</p>
-      <Link to="/" className={styles.homeLink}>
+      <Link to={localePath(lang, '/')} className={styles.homeLink}>
         {t.nav.home}
       </Link>
     </div>
@@ -85,7 +86,7 @@ function LayoutMounted({ onMount }: { onMount: (ready: boolean) => void }) {
 }
 
 function ProjectDialog({ project }: { project: Project }) {
-  const { t } = useT()
+  const { t, lang } = useT()
   const baseTitle = useRef(t.meta.title)
   baseTitle.current = t.meta.title
   const location = useLocation()
@@ -115,13 +116,15 @@ function ProjectDialog({ project }: { project: Project }) {
   // El layout es diferido: la medición del fondo espera a que aparezca en el DOM.
   const [layoutReady, setLayoutReady] = useState(false)
 
+  // Si cambió el idioma con el diálogo abierto, «atrás» llevaría a la home del otro idioma.
+  const [openLang] = useState(lang)
   const close = useCallback(
     (byKeyboard = false) => {
       keyboardClose.current = byKeyboard
-      if (fromHome) navigate(-1)
-      else navigate('/', { replace: true })
+      if (fromHome && openLang === lang) navigate(-1)
+      else navigate(localePath(lang, '/'), { replace: true })
     },
-    [fromHome, navigate],
+    [fromHome, openLang, lang, navigate],
   )
 
   // La carpeta se congela con su pose actual mientras la hoja vuela. La hoja de la
@@ -178,12 +181,12 @@ function ProjectDialog({ project }: { project: Project }) {
     }
   }, [layoutReady])
 
-  // Título de la pestaña: "<proyecto> · Diego Esparza"; al cerrar vuelve al título base
+  // Título de la pestaña: "<proyecto> · Diego Esparza (ARIOT117)"; al cerrar vuelve al título base
   // (LangProvider fija el título base en su efecto, que corre después del de este hijo:
   // por eso se reaplica en el siguiente frame al cambiar de idioma.)
   const ownTitle = useRef('')
   useEffect(() => {
-    const title = `${text.name} · Diego Esparza`
+    const title = `${text.name} · Diego Esparza (ARIOT117)`
     ownTitle.current = title
     const set = () => {
       document.title = title
@@ -191,7 +194,7 @@ function ProjectDialog({ project }: { project: Project }) {
     set()
     const id = requestAnimationFrame(set)
     return () => cancelAnimationFrame(id)
-  }, [text.name])
+  }, [text.name, lang])
   useEffect(
     () => () => {
       // Con AnimatePresence la vista anterior se desmonta al terminar su salida,

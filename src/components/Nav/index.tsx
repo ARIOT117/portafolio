@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useT, type Lang } from '../../i18n/context'
+import { localePath, stripLocale } from '../../i18n/localePath'
 import { brandFlight } from '../Intro'
 import { useIntroPhase } from '../Intro/introStore'
 import styles from './Nav.module.css'
@@ -77,13 +78,13 @@ export default function Nav() {
     <header className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}>
       <div className={styles.inner}>
         <Link
-          to="/"
+          to={localePath(lang, '/')}
           className={styles.brandLink}
-          aria-label={t.nav.home}
+          aria-label={`${t.nav.brand} · ${t.nav.home}`}
           tabIndex={introRunning ? -1 : undefined}
           onClick={(e) => {
             // Ya en la home: solo sube. Desde un proyecto, navega a "/".
-            if (location.pathname === '/') {
+            if (stripLocale(location.pathname) === '/') {
               e.preventDefault()
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }
@@ -117,7 +118,7 @@ export default function Nav() {
             ].map(([id, label, cls]) => (
               <Link
                 key={id}
-                to={{ pathname: '/', hash: `#${id}` }}
+                to={{ pathname: localePath(lang, '/'), hash: `#${id}` }}
                 className={cls || undefined}
                 aria-current={active === id ? 'location' : undefined}
               >
@@ -132,7 +133,7 @@ export default function Nav() {
                 type="button"
                 lang={o.code}
                 aria-pressed={lang === o.code}
-                aria-label={o.label}
+                aria-label={`${o.short} · ${o.label}`}
                 className={styles.langBtn}
                 onClick={() => setLang(o.code)}
               >
@@ -145,7 +146,7 @@ export default function Nav() {
             ref={toggleRef}
             type="button"
             lang={other.code}
-            aria-label={other.label}
+            aria-label={`${other.short} · ${other.label}`}
             className={`${styles.langBtn} ${styles.langToggle}`}
             onClick={() => setLang(other.code)}
           >

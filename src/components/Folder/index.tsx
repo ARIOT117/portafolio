@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router'
 import { projects, type Project } from '../../content/projects'
 import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
+import { localePath } from '../../i18n/localePath'
 import { useReducedMotionSafe } from '../../styles/motion'
 import { preloadLayout } from '../layouts'
 import { OpenProjectContext } from '../ProjectView/context'
@@ -13,7 +14,7 @@ import styles from './Folder.module.css'
 const MAGNET_PX = 6
 
 function Folder({ project, caption = true }: { project: Project; caption?: boolean }) {
-  const { t } = useT()
+  const { lang } = useT()
   const text = useProjectText(project)
   const location = useLocation()
   const reduced = useReducedMotionSafe()
@@ -43,11 +44,12 @@ function Folder({ project, caption = true }: { project: Project; caption?: boole
   return (
     <Link
       ref={cardRef}
-      to={`/p/${project.slug}`}
+      to={localePath(lang, `/p/${project.slug}`)}
       state={{ backgroundLocation: location }}
       data-folder-slug={project.slug}
       data-active={active || undefined}
-      aria-label={`${t.projects.open} ${text.name}`}
+      // Con leyenda el nombre sale del texto visible; sin ella (carrusel) la portada es decorativa.
+      aria-label={caption ? undefined : text.name}
       className={styles.card}
       style={
         {

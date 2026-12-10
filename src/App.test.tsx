@@ -4,6 +4,8 @@ import App from './App'
 import { resetIntroForTests } from './components/Intro/introStore'
 import { LangProvider } from './i18n/LangProvider'
 
+const folder = (slug: string) => document.querySelector<HTMLElement>(`[data-folder-slug="${slug}"]`)!
+
 function renderAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
@@ -47,14 +49,14 @@ beforeEach(() => {
 describe('carpetas y vista de proyecto', () => {
   it('un clic en una carpeta abre el diálogo con el nombre correcto', async () => {
     renderAt('/')
-    fireEvent.click(screen.getByRole('link', { name: 'Abrir Gym Zong' }))
+    fireEvent.click(folder('gym-zong'))
     const dialog = await screen.findByRole('dialog', { name: 'Gym Zong' })
     expect(dialog).toHaveAttribute('aria-modal', 'true')
   })
 
   it('Escape cierra la vista', async () => {
     renderAt('/')
-    fireEvent.click(screen.getByRole('link', { name: 'Abrir CATSTORE · Snacks and Cats' }))
+    fireEvent.click(folder('catstore'))
     await screen.findByRole('dialog')
     fireEvent.keyDown(window, { key: 'Escape' })
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
@@ -64,7 +66,30 @@ describe('carpetas y vista de proyecto', () => {
     renderAt('/p/catstore')
     expect(await screen.findByRole('dialog', { name: 'CATSTORE · Snacks and Cats' })).toBeInTheDocument()
     // La home queda montada debajo
-    expect(screen.getByRole('link', { name: 'Abrir Gym Zong' })).toBeInTheDocument()
+    expect(folder('gym-zong')).toBeInTheDocument()
+  })
+
+  it('/en/p/ardang abre el diálogo en inglés, con <html lang> y un solo h1', async () => {
+    renderAt('/en/p/ardang')
+    const dialog = await screen.findByRole('dialog', { name: 'ARDANG' })
+    expect(document.documentElement.lang).toBe('en')
+    expect(within(dialog).getByRole('button', { name: 'Back to projects' })).toBeInTheDocument()
+    expect(document.querySelectorAll('h1')).toHaveLength(1)
+  })
+
+  it('la home tiene un solo h1 y /en está en inglés', () => {
+    renderAt('/en')
+    expect(document.querySelectorAll('h1')).toHaveLength(1)
+    expect(document.documentElement.lang).toBe('en')
+    expect(screen.getByText('See projects')).toBeInTheDocument()
+  })
+
+  it('cambiar ES a EN en /p/ardang va a /en/p/ardang con el diálogo abierto', async () => {
+    renderAt('/p/ardang')
+    await screen.findByRole('dialog')
+    fireEvent.click(screen.getAllByRole('button', { name: /English/ })[0]!)
+    expect(await screen.findByRole('dialog', { name: 'ARDANG' })).toBeInTheDocument()
+    expect(document.documentElement.lang).toBe('en')
   })
 
   it('un slug inválido muestra el aviso y un enlace a la home', async () => {

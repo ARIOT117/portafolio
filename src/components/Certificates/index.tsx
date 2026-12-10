@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 
 import { Link, useLocation } from 'react-router'
 import { certificates, type Certificate } from '../../content/certificates'
 import { useT } from '../../i18n/context'
+import { localePath } from '../../i18n/localePath'
 import { Build, ScrollScene } from '../motion/ScrollScene'
 import CertificateFolder from './CertificateFolder'
 import styles from './Certificates.module.css'
@@ -14,7 +15,7 @@ const arrow = (
 )
 
 function CertificateDialog({ cert, onClose }: { cert: Certificate; onClose: (restoreFocus?: boolean) => void }) {
-  const { t } = useT()
+  const { t, lang } = useT()
   const text = t.certificates[cert.i18nKey]
   const location = useLocation()
   const ref = useRef<HTMLDialogElement>(null)
@@ -109,7 +110,7 @@ function CertificateDialog({ cert, onClose }: { cert: Certificate; onClose: (res
               {cert.links.map((l) => (
                 <li key={l.kind}>
                   {l.kind === 'case' ? (
-                    <Link to={l.href} state={{ backgroundLocation: location }} className={`${styles.link} ${styles.linkPrimary}`} onClick={onCaseClick}>
+                    <Link to={localePath(lang, l.href)} state={{ backgroundLocation: location }} className={`${styles.link} ${styles.linkPrimary}`} onClick={onCaseClick}>
                       {t.certificates.links.case}
                     </Link>
                   ) : (

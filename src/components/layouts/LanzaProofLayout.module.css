@@ -43,7 +43,3 @@
   padding: 0 var(--gutter) var(--space-9);
 }
 
-
-.closing source {
-  display: none; /* el reset global lo muestra y ocupa una celda del grid de la tarjeta */
-}

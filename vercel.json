@@ -1,5 +1,10 @@
 {
-  "rewrites": [{ "source": "/((?!assets/|projects/|certificates/).*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/en", "destination": "/en/index.html" },
+    { "source": "/en/p/:slug", "destination": "/en/p/:slug/index.html" },
+    { "source": "/p/:slug", "destination": "/p/:slug/index.html" },
+    { "source": "/((?!assets/|projects/|certificates/|robots\\.txt|sitemap\\.xml).*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

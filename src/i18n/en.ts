@@ -1,4 +1,4 @@
-import type { Dict } from './es'
+import type { Dict } from './es.ts'
 
 export const en: Dict = {
   meta: {

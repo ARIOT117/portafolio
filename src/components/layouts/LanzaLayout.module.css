@@ -79,7 +79,3 @@
   background: #d4f77a;
   border-color: #d4f77a;
 }
-
-.closing source {
-  display: none; /* el reset global lo muestra y ocupa una celda del grid de la tarjeta */
-}

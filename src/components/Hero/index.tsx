@@ -1,6 +1,8 @@
 import { motion, type Variants } from "motion/react";
+import { useContext } from "react";
 import { Link, useLocation } from "react-router";
 import { useT } from "../../i18n/context";
+import { localePath } from "../../i18n/localePath";
 import {
   easeOutExpo,
   reducedTransition,
@@ -8,6 +10,7 @@ import {
 } from "../../styles/motion";
 import { Build, ScrollScene } from "../motion/ScrollScene";
 import { useIntroPhase } from "../Intro/introStore";
+import { OpenProjectContext } from "../ProjectView/context";
 import styles from "./Hero.module.css";
 
 const NOW = { es: "Ahora", en: "Now" };
@@ -23,6 +26,8 @@ export default function Hero() {
   const location = useLocation();
   const phase = useIntroPhase();
   const reduced = useReducedMotionSafe();
+  // Con un proyecto abierto, su título es el h1 de la página.
+  const Name = useContext(OpenProjectContext) ? motion.p : motion.h1;
 
   const item: Variants = {
     hidden: { opacity: 1, y: reduced ? 0 : 14 },
@@ -52,7 +57,7 @@ export default function Hero() {
             </motion.p>
           </Build>
           <Build>
-            <motion.h1
+            <Name
               className={styles.name}
               variants={item}
               custom={1}
@@ -60,7 +65,7 @@ export default function Hero() {
               animate={state}
             >
               {t.hero.name}
-            </motion.h1>
+            </Name>
           </Build>
           <Build>
             <motion.p
@@ -81,7 +86,7 @@ export default function Hero() {
               animate={state}
             >
               <Link
-                to="/p/eclipse-rojo"
+                to={localePath(lang, "/p/eclipse-rojo")}
                 state={{ backgroundLocation: location }}
                 className={styles.proof}
               >
@@ -144,11 +149,11 @@ export default function Hero() {
             <p className={styles.about}>{t.hero.about}</p>
             <p className={styles.now}>
               <span className={`mono ${styles.nowLabel}`}>{NOW[lang]}</span>
-              <Link to="/p/ardang" state={{ backgroundLocation: location }}>
+              <Link to={localePath(lang, "/p/ardang")} state={{ backgroundLocation: location }}>
                 ARDANG 2.0
               </Link>{" "}
               {NOW_AND[lang]}{" "}
-              <Link to="/p/lanza-proof" state={{ backgroundLocation: location }}>
+              <Link to={localePath(lang, "/p/lanza-proof")} state={{ backgroundLocation: location }}>
                 Lanza Proof
               </Link>
             </p>
