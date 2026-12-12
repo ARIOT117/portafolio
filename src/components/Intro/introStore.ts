@@ -27,24 +27,18 @@ export const INTRO_TIMELINE = {
   marksFade: 4800, // las marcas se desvanecen (1000)
 } as const
 
-/** Duración de la fase `type`: versión completa (~5.8 s) y corta (~1.1 s). */
+/** Duración de la fase `type`: versión completa (~5.8 s, solo al repetir) y corta (0.6 s, la automática). */
 export const TYPE_MS = 5800
-export const TYPE_MS_SHORT = 1100
-/** Duración del vuelo a la Nav (igual en ambos modos). Total: completa 6.3 s, corta 1.6 s. */
-export const FLY_MS = 500
+export const TYPE_MS_SHORT = 600
+/** Duración del vuelo a la Nav (igual en ambos modos). Total: completa 6.2 s, corta 1 s. */
+export const FLY_MS = 400
 
 export type IntroMode = 'full' | 'short'
 
-/** Dispositivos modestos o con ahorro de datos reciben la versión corta. */
+let mode: IntroMode = 'short'
+
 export function getIntroMode(): IntroMode {
-  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
-  const cores = nav.hardwareConcurrency
-  const mem = nav.deviceMemory
-  const low =
-    (typeof cores === 'number' && cores <= 4) ||
-    (typeof mem === 'number' && mem <= 4) ||
-    nav.connection?.saveData === true
-  return low ? 'short' : 'full'
+  return mode
 }
 
 function shouldSkipIntro(): boolean {
@@ -83,6 +77,7 @@ export function skipIntro(): void {
 
 /** Repite la intro completa desde arriba (botón del Footer). */
 export function replayIntro(): void {
+  mode = 'full'
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   setIntroPhase('type')
 }
@@ -98,6 +93,7 @@ export function markIntroSeen(): void {
 /** Solo para pruebas. */
 export function resetIntroForTests(): void {
   phase = null
+  mode = 'short'
   listeners.forEach((l) => l())
 }
 

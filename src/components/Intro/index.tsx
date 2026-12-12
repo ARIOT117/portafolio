@@ -102,10 +102,10 @@ export default function Intro() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase])
 
-  const punchAt = (full ? T.punch : 600) / 1000
+  const punchAt = (full ? T.punch : 300) / 1000
   const decode = full
     ? { start: T.decode, step: 120, cycle: 260 }
-    : { start: 0, step: 60, cycle: 120 }
+    : { start: 0, step: 40, cycle: 100 }
 
   return (
     <>

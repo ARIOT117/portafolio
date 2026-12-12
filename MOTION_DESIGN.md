@@ -9,7 +9,7 @@ Todo lo de este documento sale del código. Archivos principales: `src/styles/mo
 1. Movimiento con propósito. Cada animación hace una de tres cosas: orienta (la marca vuela a la Nav, la hoja sale de su carpeta), construye (los elementos se arman al entrar) o muestra estado (el carrusel avanza, el caption cambia). No hay movimiento decorativo continuo fuera de la portada de la carpeta que está al frente.
 2. Nunca bloquea. La intro se salta con cualquier gesto, el scroll nunca se desactiva, el carrusel se detiene si el usuario lo toca y ninguna animación espera a que termine otra para dejar leer.
 3. Todo tiene un estado reducido. Con `prefers-reduced-motion: reduce` el contenido aparece ya armado, sin intro, sin carrusel animado y sin vuelos. Ver la sección 9.
-4. Barato en equipos modestos. Se elige la versión corta de la intro, se evita el desenfoque en móvil, se pausan las animaciones fuera de pantalla y solo una carpeta usa 3D real.
+4. Barato en equipos modestos. La intro automática es corta (1 s), se evita el desenfoque en móvil, se pausan las animaciones fuera de pantalla y solo una carpeta usa 3D real.
 5. Una sola fuente de tiempos. La línea de tiempo de la intro vive en `INTRO_TIMELINE` y se comparte con el CSS por variables `--t-*`. Las curvas y duraciones viven en `tokens.css` y se espejan en `motion.ts`.
 
 ## 2. Intro
@@ -36,23 +36,17 @@ Los milisegundos son los de `INTRO_TIMELINE` y se cuentan desde que arranca la i
 | 4800 | Las marcas de registro y los rótulos se desvanecen | 1000 |
 | 5400 | Todo, menos la palabra, se desvanece | 400 |
 | 5800 | Termina la fase `type` (`TYPE_MS`) y empieza el vuelo | |
-| 6300 | La palabra llega a la Nav; la intro termina (`FLY_MS` 500) | 500 |
+| 6200 | La palabra llega a la Nav; la intro termina (`FLY_MS` 400) | 400 |
 
-Total de la versión completa: 6.3 s, de los cuales 5.8 s son la fase `type` y 0.5 s el vuelo.
+Total de la versión completa: 6.2 s, de los cuales 5.8 s son la fase `type` y 0.4 s el vuelo. Solo se ve al pulsar el botón del Footer.
 
 ### Modo corto
 
-`TYPE_MS_SHORT` es 1100 ms, más 500 ms de vuelo: 1.6 s en total. En este modo no se dibujan marcas, guías, cota, nombre ni cajetín. La palabra se decodifica desde el primer cuadro (inicio 0, paso 60 ms, ciclo 120 ms) y el golpe cae a los 600 ms. El tracking no se anima.
+`TYPE_MS_SHORT` es 600 ms, más 400 ms de vuelo: 1 s en total. Es la intro automática de la primera visita. En este modo no se dibujan marcas, guías, cota, nombre ni cajetín. La palabra se decodifica desde el primer cuadro (inicio 0, paso 40 ms, ciclo 100 ms) y el golpe cae a los 300 ms. El tracking no se anima.
 
 ### Cuándo se elige cada modo
 
-`getIntroMode()` en `introStore.ts` devuelve `short` si se cumple cualquiera de estas condiciones, y `full` en cualquier otro caso:
-
-- `navigator.hardwareConcurrency` es 4 o menos.
-- `navigator.deviceMemory` es 4 o menos.
-- `navigator.connection.saveData` es verdadero.
-
-El modo se fija al arrancar cada pasada, también en las repeticiones.
+`getIntroMode()` en `introStore.ts` lee un flag: `short` por defecto (intro automática) y `full` solo después de `replayIntro()`. Ya no hay heurística de dispositivo.
 
 ### Cuándo se muestra
 
@@ -74,7 +68,7 @@ Mientras la fase es `type` (`leave()` → `skipIntro()`):
 - Clic en cualquier parte del escenario o del overlay.
 - El botón "Saltar" (`aria-label`: "Saltar la animación de entrada"), abajo a la derecha.
 
-Si el foco estaba dentro de la intro, pasa a `#contenido` antes de desmontarla. Saltar no corta el vuelo: lleva la fase a `fly` y la palabra viaja a la Nav en los mismos 500 ms.
+Si el foco estaba dentro de la intro, pasa a `#contenido` antes de desmontarla. Saltar no corta el vuelo: lleva la fase a `fly` y la palabra viaja a la Nav en los mismos 400 ms.
 
 ### El vuelo y el truco del LCP
 
@@ -88,7 +82,7 @@ Durante la intro, la Nav oculta su grupo derecho (`opacity: 0`, `visibility: hid
 
 ### Botón para repetir
 
-El Footer tiene "Ver la intro otra vez" (`Replay intro` en inglés). Llama a `replayIntro()`: sube al inicio con scroll instantáneo y pone la fase en `type`. Elige el modo de nuevo. Con movimiento reducido el botón no se muestra.
+El Footer tiene "Ver la intro otra vez" (`Replay intro` en inglés). Llama a `replayIntro()`: sube al inicio con scroll instantáneo y pone la fase en `type`. Marca el modo completo. Con movimiento reducido el botón no se muestra.
 
 ## 3. ScrollScene y Build
 

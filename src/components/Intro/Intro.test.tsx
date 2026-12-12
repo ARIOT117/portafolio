@@ -109,12 +109,12 @@ describe('Intro (gestos, repetición y modos)', () => {
     expect(window.scrollTo).toHaveBeenCalledTimes(2)
   })
 
-  it('getIntroMode devuelve short con 2 núcleos y full con 8', () => {
-    const spy = vi.spyOn(navigator, 'hardwareConcurrency', 'get')
-    spy.mockReturnValue(2)
+  it('la intro automática es corta y replayIntro la pasa a completa', () => {
+    window.scrollTo = vi.fn()
     expect(getIntroMode()).toBe('short')
-    spy.mockReturnValue(8)
+    act(() => replayIntro())
     expect(getIntroMode()).toBe('full')
-    spy.mockRestore()
+    resetIntroForTests()
+    expect(getIntroMode()).toBe('short')
   })
 })
