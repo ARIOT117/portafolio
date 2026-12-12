@@ -5,6 +5,7 @@ import happy from '../../assets/lin/happy.svg'
 import idle from '../../assets/lin/idle.svg'
 import { useT } from '../../i18n/context'
 import { localePath } from '../../i18n/localePath'
+import { markLinCrossed } from './linPrefs'
 import styles from './Lin.module.css'
 
 /** Un cruce dura como máximo 5 s: así no exige pausa (WCAG 2.2.2). */
@@ -25,6 +26,7 @@ export default function Lin({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     const el = walker.current!
+    markLinCrossed()
     const run = animate(el, { x: [-el.offsetWidth, window.innerWidth] }, { duration: CROSS_S, ease: 'linear' })
     sync.current = () => {
       const stopped = openRef.current || document.hidden
@@ -32,7 +34,7 @@ export default function Lin({ onDone }: { onDone: () => void }) {
       if (stopped) run.pause()
       else run.play()
     }
-    void run.then(onDone)
+    void run.finished.then(onDone)
     document.addEventListener('visibilitychange', sync.current)
     return () => {
       document.removeEventListener('visibilitychange', sync.current)

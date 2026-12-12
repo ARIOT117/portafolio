@@ -16,7 +16,7 @@ export default function Footer() {
         <p>{t.footer.copyright}</p>
         <p>{t.footer.built}</p>
         <button type="button" className={styles.replay} title={t.lin.toggleHint} onClick={() => setLinVisible(!linVisible)}>
-          {linVisible ? t.lin.on : t.lin.off}
+          {linVisible ? t.lin.hide : t.lin.show}
         </button>
         {!reduced && (
           <button type="button" className={styles.replay} onClick={replayIntro}>

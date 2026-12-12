@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router'
-import { caseNotes, caseStudies, type StatusKind } from '../../content/cases'
+import { caseMeta } from '../../content/caseMeta'
+import type { StatusKind } from '../../content/cases'
 import { projects, type Project } from '../../content/projects'
 import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
@@ -35,8 +36,8 @@ const DOT: Record<StatusKind, string> = {
   offline: '#b4532a',
 }
 
-/** Estado, tipo y año de un proyecto (casos nuevos en caseStudies, el resto en caseNotes). */
-export const projectMeta = (slug: Project['slug']) => caseStudies[slug] ?? caseNotes[slug]
+/** Estado, tipo y año de un proyecto (viven en caseMeta, aparte de los textos de los casos). */
+export const projectMeta = (slug: Project['slug']) => caseMeta[slug]
 
 /** Punto de color + etiqueta: el texto siempre está, el color solo acompaña. */
 export function StatusLabel({ slug }: { slug: Project['slug'] }) {

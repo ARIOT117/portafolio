@@ -3,6 +3,7 @@
  * Solo hechos comprobados (fuentes y fechas en PROJECT_CASE_STUDIES.md, en la raíz del repo).
  * Fecha de corte de los datos: 10 de diciembre de 2026.
  */
+import { caseMeta } from './caseMeta'
 import type { ProjectSlug } from './projects'
 
 export type Bi<T> = { es: T; en: T }
@@ -95,16 +96,7 @@ export interface CaseNotes {
 
 const ardang: CaseStudy = {
   slug: 'ardang',
-  status: {
-    kind: 'development',
-    label: { es: 'En desarrollo · v2.0', en: 'In development · v2.0' },
-    detail: {
-      es: 'Versión 2.0 cerrada como candidata el 10 de diciembre de 2026. Corre en mi computadora; no hay instalador público.',
-      en: 'Version 2.0 closed as a candidate on December 10, 2026. It runs on my machine; there is no public installer.',
-    },
-  },
-  type: { es: 'Producto propio', en: 'Personal product' },
-  year: '2026',
+  ...caseMeta['ardang'],
   code: { es: 'Repositorio privado', en: 'Private repository' },
   problem: {
     es: 'Tengo años de notas en Obsidian y varios repositorios. Preguntarle a un modelo de lenguaje sobre ese material obliga a mandarlo a un servicio externo, y la respuesta puede sonar segura sin apoyarse en nada que yo haya escrito.',
@@ -219,16 +211,7 @@ const ardang: CaseStudy = {
 
 const lanzaProof: CaseStudy = {
   slug: 'lanza-proof',
-  status: {
-    kind: 'internal',
-    label: { es: 'Herramienta interna · v0.1', en: 'Internal tool · v0.1' },
-    detail: {
-      es: 'La uso en mi computadora para revisar entregas; no es un servicio público. Revisó la renovación de Lanza y este portafolio.',
-      en: 'I run it on my machine to review deliveries; it is not a public service. It reviewed the Lanza redesign and this portfolio.',
-    },
-  },
-  type: { es: 'Herramienta interna', en: 'Internal tool' },
-  year: '2026',
+  ...caseMeta['lanza-proof'],
   code: { es: 'Repositorio privado', en: 'Private repository' },
   problem: {
     es: 'Entregar un sitio a un cliente casi siempre termina en «a mí me funciona». No queda registro de cómo estaba el sitio al entregarlo, qué se revisó ni quién aprobó qué.',
@@ -350,16 +333,7 @@ const lanzaProof: CaseStudy = {
 
 const lanza: CaseStudy = {
   slug: 'lanza',
-  status: {
-    kind: 'production',
-    label: { es: 'En producción', en: 'In production' },
-    detail: {
-      es: 'Publicado en lanzaiacuu.com desde el 10 de diciembre de 2026. La recepción de formularios y el panel siguen cerrados a propósito.',
-      en: 'Live at lanzaiacuu.com since December 10, 2026. Form intake and the admin panel stay closed on purpose.',
-    },
-  },
-  type: { es: 'Sitio comercial', en: 'Business website' },
-  year: '2026',
+  ...caseMeta['lanza'],
   code: { es: 'Repositorio privado', en: 'Private repository' },
   problem: {
     es: 'Lanza es el estudio de software que llevo con un socio en Chihuahua. El sitio anterior apuntaba sus metadatos a otro dominio, no tenía sitemap, prometía una versión en inglés que no existía y un enlace a un proyecto daba 404.',
@@ -468,20 +442,11 @@ const lanza: CaseStudy = {
 
 const milinux: CaseStudy = {
   slug: 'milinux',
-  status: {
-    kind: 'development',
-    label: { es: 'Vista previa · Migration en RC privada', en: 'Preview · Migration in private RC' },
-    detail: {
-      es: 'milinux.app está en vista previa con lista de espera. Migration es una Release Candidate privada (0.9.0-rc.2), sin publicar, sin usuarios y probada solo en máquinas virtuales.',
-      en: 'milinux.app is a preview with a waitlist. Migration is a private Release Candidate (0.9.0-rc.2), unpublished, with no users and tested only in virtual machines.',
-    },
-  },
-  type: { es: 'Plataforma de Christian Estrada · Migration es mío', en: 'Christian Estrada\'s platform · Migration is mine' },
-  year: '2026',
+  ...caseMeta['milinux'],
   code: { es: 'Repositorio privado', en: 'Private repository' },
   problem: {
-    es: 'Pasarse a Linux da miedo por tres cosas: perder archivos, no saber qué será de los programas y que una herramienta rompa el equipo. Además, muchas personas abandonan justo después de instalar, sin saber qué hacer. Mi Linux, la plataforma de Christian, ataca esa segunda parte con Lin. Faltaba la primera: llevar lo que ya tienes.',
-    en: 'Moving to Linux is scary for three reasons: losing files, not knowing what happens to your programs, and a tool breaking the machine. Many people also give up right after installing, unsure what to do next. Mi Linux, Christian\'s platform, tackles that second part with Lin. The first one was missing: carrying over what you already have.',
+    es: 'Pasarse a Linux da miedo por tres cosas: perder archivos, no saber qué será de los programas y que una herramienta rompa el equipo. Mi Linux, la plataforma de Christian, parte de que el momento difícil no es instalar, sino lo que sigue, y lo atiende con Lin. Faltaba la otra mitad: llevar lo que ya tienes.',
+    en: 'Moving to Linux is scary for three reasons: losing files, not knowing what happens to your programs, and a tool breaking the machine. Mi Linux, Christian\'s platform, starts from the premise that the hard moment is not installing but what comes after, and handles it with Lin. The other half was missing: carrying over what you already have.',
   },
   goal: {
     es: 'Un solo camino: Lin te ayuda a elegir e instalar Linux y la mudanza lleva tus archivos. La mudanza analiza el equipo sin tocarlo, explica qué pasa con cada programa y guarda lo que elijas en un respaldo verificado.',
@@ -598,16 +563,7 @@ export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
 export const caseNotes: Partial<Record<ProjectSlug, CaseNotes>> = {
   'eclipse-rojo': {
     slug: 'eclipse-rojo',
-    status: {
-      kind: 'production',
-      label: { es: 'Publicado · premiado', en: 'Live · awarded' },
-      detail: {
-        es: 'Se juega en el navegador. 1er lugar en la sede local de NASA Space Apps 2026; la etapa global no tiene resultado todavía.',
-        en: 'Playable in the browser. 1st place at the local NASA Space Apps 2026 venue; the global stage has no result yet.',
-      },
-    },
-    type: { es: 'Hackatón · equipo', en: 'Hackathon · team' },
-    year: '2026',
+    ...caseMeta['eclipse-rojo'],
     code: { es: 'Repositorio público del equipo', en: 'Team\'s public repository' },
     decisions: {
       es: [
@@ -630,16 +586,7 @@ export const caseNotes: Partial<Record<ProjectSlug, CaseNotes>> = {
   },
   'gym-zong': {
     slug: 'gym-zong',
-    status: {
-      kind: 'development',
-      label: { es: 'En desarrollo', en: 'In development' },
-      detail: {
-        es: 'Probada en emulador, con flujos automatizados de Maestro. Todavía no está en tienda ni probada en un teléfono real.',
-        en: 'Tested on an emulator with automated Maestro flows. Not in a store yet and not tested on a real phone.',
-      },
-    },
-    type: { es: 'Producto propio', en: 'Personal product' },
-    year: '2026',
+    ...caseMeta['gym-zong'],
     code: { es: 'Repositorio privado · vitrina pública', en: 'Private repository · public showcase' },
     decisions: {
       es: [
@@ -662,16 +609,7 @@ export const caseNotes: Partial<Record<ProjectSlug, CaseNotes>> = {
   },
   apigym: {
     slug: 'apigym',
-    status: {
-      kind: 'offline',
-      label: { es: 'API fuera de línea', en: 'API offline' },
-      detail: {
-        es: 'El servidor en Railway dejó de responder en diciembre de 2026. El repositorio sigue público.',
-        en: 'The Railway server stopped responding in December 2026. The repository is still public.',
-      },
-    },
-    type: { es: 'Proyecto de equipo', en: 'Team project' },
-    year: '2026',
+    ...caseMeta['apigym'],
     code: { es: 'Repositorio público del equipo', en: 'Team\'s public repository' },
     decisions: {
       es: [
@@ -694,16 +632,7 @@ export const caseNotes: Partial<Record<ProjectSlug, CaseNotes>> = {
   },
   imoney: {
     slug: 'imoney',
-    status: {
-      kind: 'demo',
-      label: { es: 'Demo pública', en: 'Public demo' },
-      detail: {
-        es: 'La demo web está en línea con datos de ejemplo. La app móvil es un proyecto escolar del equipo.',
-        en: 'The web demo is online with sample data. The mobile app is a team school project.',
-      },
-    },
-    type: { es: 'Proyecto escolar · equipo', en: 'School project · team' },
-    year: '2026',
+    ...caseMeta['imoney'],
     code: { es: 'Repositorio privado', en: 'Private repository' },
     decisions: {
       es: [
@@ -724,16 +653,7 @@ export const caseNotes: Partial<Record<ProjectSlug, CaseNotes>> = {
   },
   catstore: {
     slug: 'catstore',
-    status: {
-      kind: 'school',
-      label: { es: 'Proyecto escolar · en línea', en: 'School project · live' },
-      detail: {
-        es: 'Entrega universitaria en línea en Railway. La tienda es de demostración: no cobra ni envía pedidos reales.',
-        en: 'A university assignment live on Railway. The shop is a demo: it does not charge or ship real orders.',
-      },
-    },
-    type: { es: 'Proyecto escolar', en: 'School project' },
-    year: '2026',
+    ...caseMeta['catstore'],
     code: { es: 'Repositorio público', en: 'Public repository' },
     decisions: {
       es: [

@@ -121,8 +121,8 @@ export const es = {
     built: 'Hecho con React, TypeScript y Motion',
   },
   lin: {
-    on: 'Lin: visible',
-    off: 'Lin: oculto',
+    hide: 'Ocultar a Lin',
+    show: 'Mostrar a Lin',
     toggleHint: 'Muestra u oculta a Lin, la mascota de Mi Linux',
     button: 'Lin, la mascota de Mi Linux. Pulsa para saludar',
     greeting: '¡Hola! Soy Lin, el asistente de Mi Linux. Me creó Christian Estrada.',

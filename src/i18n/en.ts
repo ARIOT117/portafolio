@@ -121,8 +121,8 @@ export const en: Dict = {
     built: 'Built with React, TypeScript and Motion',
   },
   lin: {
-    on: 'Lin: visible',
-    off: 'Lin: hidden',
+    hide: 'Hide Lin',
+    show: 'Show Lin',
     toggleHint: 'Show or hide Lin, the Mi Linux mascot',
     button: 'Lin, the Mi Linux mascot. Press to say hi',
     greeting: 'Hi! I\'m Lin, the Mi Linux assistant. Christian Estrada created me.',

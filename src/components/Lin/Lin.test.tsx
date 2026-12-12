@@ -35,9 +35,9 @@ describe('Lin', () => {
 describe('control de Lin en el Footer', () => {
   it('guarda la preferencia en localStorage', () => {
     renderAt('/', <Footer />)
-    fireEvent.click(screen.getByRole('button', { name: 'Lin: visible' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ocultar a Lin' }))
     expect(window.localStorage.getItem('lin-hidden')).toBe('1')
-    fireEvent.click(screen.getByRole('button', { name: 'Lin: oculto' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Mostrar a Lin' }))
     expect(window.localStorage.getItem('lin-hidden')).toBeNull()
   })
 })

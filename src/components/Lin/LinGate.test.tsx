@@ -1,12 +1,22 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { LangProvider } from '../../i18n/LangProvider'
 import { resetIntroForTests } from '../Intro/introStore'
+import Footer from '../Footer'
 import LinGate, { LIN_DELAY_MS } from './LinGate'
 
 const m = vi.hoisted(() => ({ reduced: false }))
 vi.mock('../../styles/motion', () => ({ useReducedMotionSafe: () => m.reduced }))
-vi.mock('./Lin', () => ({ default: () => <button>lin</button> }))
+vi.mock('./Lin', async () => {
+  const { useEffect } = await import('react')
+  const { markLinCrossed } = await import('./linPrefs')
+  return {
+    default: ({ onDone }: { onDone: () => void }) => {
+      useEffect(() => markLinCrossed(), [])
+      return <button onClick={onDone}>lin</button>
+    },
+  }
+})
 
 function mount(projectOpen = false) {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
@@ -62,6 +72,49 @@ describe('LinGate', () => {
     window.localStorage.clear()
     mount(true)
     await wait()
+    expect(screen.queryByText('lin')).not.toBeInTheDocument()
+  })
+
+  it('se desmonta cuando termina el cruce', async () => {
+    mount()
+    await wait()
+    fireEvent.click(await screen.findByText('lin'))
+    expect(screen.queryByText('lin')).not.toBeInTheDocument()
+  })
+
+  it('si sessionStorage y localStorage lanzan, la página no se rompe y Lin no sale', async () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('bloqueado')
+    })
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('bloqueado')
+    })
+    render(
+      <MemoryRouter>
+        <LangProvider>
+          <LinGate projectOpen={false} />
+          <Footer />
+        </LangProvider>
+      </MemoryRouter>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Ocultar a Lin' }))
+    expect(screen.getByRole('button', { name: 'Mostrar a Lin' })).toBeInTheDocument()
+    expect(screen.queryByText('lin')).not.toBeInTheDocument()
+    vi.restoreAllMocks()
+  })
+
+  it('si se activa «reducir movimiento» a medio cruce, Lin se va', async () => {
+    const { rerender } = mount()
+    await wait()
+    expect(await screen.findByText('lin')).toBeInTheDocument()
+    m.reduced = true
+    rerender(
+      <MemoryRouter>
+        <LangProvider>
+          <LinGate projectOpen={false} />
+        </LangProvider>
+      </MemoryRouter>,
+    )
     expect(screen.queryByText('lin')).not.toBeInTheDocument()
   })
 })
