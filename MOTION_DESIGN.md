@@ -74,8 +74,8 @@ Si el foco estaba dentro de la intro, pasa a `#contenido` antes de desmontarla. 
 
 El Hero se pinta debajo del overlay desde el primer cuadro. En `Hero/index.tsx`, el estado `hidden` de sus elementos conserva `opacity: 1` y solo los desplaza 14 px (`y: 14`). Así el navegador pinta el texto del Hero de inmediato y el LCP no espera a la intro. El overlay (`position: fixed`, fondo `--color-bg`, `z-index: var(--z-intro)`) lo tapa, y al terminar `type` sale hacia arriba:
 
-- Overlay: `exit` con `y: -100%`, 500 ms, `easeInOutQuart`.
-- Palabra: el escenario se desmonta y la Nav monta su marca con el mismo `layoutId="brand"`. `motion` anima el cambio de posición con `brandFlight` (500 ms, `easeInOutQuart`).
+- Overlay: `exit` con `y: -100%`, 400 ms, `easeInOutQuart`.
+- Palabra: el escenario se desmonta y la Nav monta su marca con el mismo `layoutId="brand"`. `motion` anima el cambio de posición con `brandFlight` (400 ms, `easeInOutQuart`).
 - Hero: pasa a `show`. Cada elemento sube a `y: 0` en 800 ms con `easeOutExpo` y un retraso de `0.1 + i × 0.08` s.
 
 Durante la intro, la Nav oculta su grupo derecho (`opacity: 0`, `visibility: hidden`), el enlace de la marca queda con `tabIndex={-1}` y el lugar de la marca está reservado pero invisible.
@@ -218,7 +218,7 @@ Con entrada directa, sin carpeta visible o con movimiento reducido: el diálogo 
 
 | Elemento | Qué hace | Tiempo |
 |---|---|---|
-| Nav | La marca llega volando (`layoutId`); el grupo derecho aparece con fundido | 500 ms y 600 ms (retraso 0.3 s) |
+| Nav | La marca llega volando (`layoutId`); el grupo derecho aparece con fundido | 400 ms y 600 ms (retraso 0.3 s) |
 | Nav, sección activa | Cambio de color del enlace con `aria-current` | 180 ms |
 | Hero | Los elementos suben 14 px | 800 ms, retraso `0.1 + i × 0.08` s |
 | Diálogo de constancias | Fundido del fondo y subida de la tarjeta | 320 ms y 600 ms |
