@@ -1,0 +1,179 @@
+/* Solo transform y opacity. Cada grupo gira o escala desde su propio centro. */
+.lin {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.body {
+  transform-origin: 110px 250px;
+}
+
+.eyes,
+.orb,
+.spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lin[data-mood='error'] .antenna {
+  transform: rotate(35deg);
+}
+
+/* idle vivo: respira, parpadea cada ~4 s y la antena se mece */
+.lin[data-anim='idle'] .body {
+  animation: breathe 4s ease-in-out infinite alternate;
+}
+.lin[data-anim='idle'] .eyes {
+  animation: blink 4s ease-in-out infinite;
+}
+.lin[data-anim='idle'] .antenna {
+  animation: sway 2.6s ease-in-out infinite alternate;
+}
+
+/* saludo: salto y antena que gira */
+.lin[data-anim='wave'] .body {
+  animation: hop 0.7s ease-out 3, breathe 4s ease-in-out 2.1s infinite alternate;
+}
+.lin[data-anim='wave'] .antenna {
+  animation: spin 1.4s ease-in-out 2, sway 2.6s ease-in-out 2.8s infinite alternate;
+}
+
+/* pensando: cabeza inclinada y bolita que pulsa */
+.lin[data-anim='think'] .body {
+  animation: tilt 0.5s ease-out forwards;
+}
+.lin[data-anim='think'] .orb {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* festejo: salto alto con chispas */
+.lin[data-anim='cheer'] .body {
+  animation: hop-high 0.8s ease-out 3, breathe 4s ease-in-out 2.4s infinite alternate;
+}
+.lin[data-anim='cheer'] .antenna {
+  animation: sway 0.5s ease-in-out infinite alternate;
+}
+.spark {
+  opacity: 0;
+  animation: twinkle 1.2s ease-out 2;
+}
+
+/* mareado: sacudida corta */
+.lin[data-anim='dizzy'] .body {
+  animation: shake 0.5s ease-in-out 2;
+}
+.lin[data-anim='dizzy'] .antenna {
+  animation: wobble 0.5s ease-in-out 4 alternate;
+}
+
+/* caminar: balanceo y rebote */
+.lin[data-anim='walk'] .body {
+  animation: step 0.46s ease-in-out infinite;
+}
+.lin[data-anim='walk'] .antenna {
+  animation: sway 0.46s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  to {
+    transform: scale(1.02, 1.03);
+  }
+}
+@keyframes blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+@keyframes hop {
+  40% {
+    transform: translateY(-14px) rotate(-3deg);
+  }
+}
+@keyframes hop-high {
+  40% {
+    transform: translateY(-24px) scale(1.03);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes tilt {
+  to {
+    transform: rotate(-7deg) translateY(2px);
+  }
+}
+@keyframes pulse {
+  50% {
+    transform: scale(1.4);
+  }
+}
+@keyframes twinkle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--dy)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 2), calc(var(--dy) * 2)) scale(0.4);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(-7px) rotate(-3deg);
+  }
+  75% {
+    transform: translateX(7px) rotate(3deg);
+  }
+}
+@keyframes wobble {
+  from {
+    transform: rotate(28deg);
+  }
+  to {
+    transform: rotate(42deg);
+  }
+}
+@keyframes step {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lin *,
+  .lin {
+    animation: none !important;
+  }
+  .spark {
+    display: none;
+  }
+}

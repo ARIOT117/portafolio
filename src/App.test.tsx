@@ -46,6 +46,14 @@ beforeEach(() => {
   resetIntroForTests()
 })
 
+describe('Lin', () => {
+  it('la home no monta a Lin ni su control', () => {
+    renderAt('/')
+    expect(screen.queryByText(/Lin\b/, { selector: 'button' })).not.toBeInTheDocument()
+    expect(document.querySelector('[data-testid="lin-crossing"]')).toBeNull()
+  })
+})
+
 describe('carpetas y vista de proyecto', () => {
   // Es la primera en cargar los chunks diferidos (visor y layout): bajo carga tarda más que el 1 s por defecto.
   it('un clic en una carpeta abre el diálogo con el nombre correcto', async () => {

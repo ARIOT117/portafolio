@@ -34,7 +34,7 @@ Carpetas que conviene conocer:
 | `src/components/Intro/` | La intro de plano de taller. |
 | `src/components/layouts/` | Un layout por proyecto. `CaseLayout` sirve a los cuatro casos de estudio. |
 | `src/components/case/` | Piezas de los casos: ficha, decisiones, retos, límites, diagrama, galería. |
-| `src/components/Lin/` | Lin, la mascota de Mi Linux: cruza la home una vez por visita, se oculta desde el Footer y saluda en su caso. Arte en `src/assets/lin/` (con permiso de Christian Estrada; ver `NOTICE.md`). |
+| `src/components/Lin/` | Lin, la mascota de Mi Linux, solo en su caso: figura SVG animada, saludo repetible y un cruce por sesión. Aviso de licencia en `NOTICE.md` (con permiso de Christian Estrada). |
 | `src/components/motion/` | `ScrollScene` y `Build`, las entradas al hacer scroll. |
 | `public/projects/<slug>/` | Capturas e imágenes de cada proyecto. |
 

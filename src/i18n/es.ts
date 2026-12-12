@@ -121,14 +121,15 @@ export const es = {
     built: 'Hecho con React, TypeScript y Motion',
   },
   lin: {
-    hide: 'Ocultar a Lin',
-    show: 'Mostrar a Lin',
-    toggleHint: 'Muestra u oculta a Lin, la mascota de Mi Linux',
-    button: 'Lin, la mascota de Mi Linux. Pulsa para saludar',
-    greeting: '¡Hola! Soy Lin, el asistente de Mi Linux. Me creó Christian Estrada.',
-    viewCase: 'Ver el caso',
-    close: 'Cerrar',
     say: 'Saludar a Lin',
+    pause: 'Pausar a Lin',
+    resume: 'Reanudar a Lin',
+    lines: [
+      '¡Hola! Soy Lin, el asistente de Mi Linux. Me creó Christian Estrada.',
+      'Te ayudo a elegir una distro y te guío para instalarla.',
+      'La mudanza de Diego lleva tus archivos sin tocar tu equipo.',
+      'Ojo: la mudanza todavía es una versión de prueba privada.',
+    ],
   },
   ardang: {
     name: 'ARDANG',

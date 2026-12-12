@@ -121,14 +121,15 @@ export const en: Dict = {
     built: 'Built with React, TypeScript and Motion',
   },
   lin: {
-    hide: 'Hide Lin',
-    show: 'Show Lin',
-    toggleHint: 'Show or hide Lin, the Mi Linux mascot',
-    button: 'Lin, the Mi Linux mascot. Press to say hi',
-    greeting: 'Hi! I\'m Lin, the Mi Linux assistant. Christian Estrada created me.',
-    viewCase: 'See the case',
-    close: 'Close',
     say: 'Say hi to Lin',
+    pause: 'Pause Lin',
+    resume: 'Resume Lin',
+    lines: [
+      'Hi! I\'m Lin, the Mi Linux assistant. Christian Estrada created me.',
+      'I help you pick a distro and guide you through installing it.',
+      'Diego\'s move tool carries your files without changing your machine.',
+      'Heads up: the move tool is still a private release candidate.',
+    ],
   },
   ardang: {
     name: 'ARDANG',

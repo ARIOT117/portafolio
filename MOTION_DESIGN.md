@@ -227,17 +227,19 @@ Con entrada directa, sin carpeta visible o con movimiento reducido: el diálogo 
 
 ### Lin (mascota de Mi Linux)
 
-Archivos: `src/components/Lin/`. Es la única animación que cruza la pantalla, y se limita a una vez por visita.
+Archivos: `src/components/Lin/` (`LinFigure.tsx`, `LinGreeting.tsx`). Lin vive solo en el caso `/p/milinux` (y `/en/p/milinux`), en su propio chunk con `lazy()`. La home ya no lo monta. Todo es CSS con `transform` y `opacity` sobre grupos del SVG oficial.
 
-| Dónde | Qué hace | Tiempo |
+| Animación | Qué hace | Tiempo |
 |---|---|---|
-| Home (`LinGate` y `Lin`, chunk propio con `lazy()`) | Cruza de izquierda a derecha en una franja baja de 48 a 64 px, con un paso de 2° y 4 px. Solo anima `transform` | 5 s en total; un paso de 460 ms |
-| Cuándo arranca | Con la intro en `done`, 4 s después, con el navegador ocioso, una vez por sesión (`lin-crossed` en `sessionStorage`), con Lin visible y sin proyecto abierto | |
-| Clic o Enter | Se detiene, cambia a la cara contenta y muestra el globo. Escape, «Cerrar» o un clic fuera lo cierran y sigue su camino | |
-| Pestaña oculta | Se pausa (`visibilitychange`) | |
-| Caso `/p/milinux` | Lin estático con «Saludar a Lin»: salta dos veces y muestra el saludo | 600 ms, dos veces |
+| Idle vivo | Respira (escala 1 a 1.02), parpadea y la antena se mece | 4 s y 2.6 s en bucle |
+| Saludo | Salto y antena que da una vuelta | 0.7 s por salto, 3 saltos |
+| Pensando | Cabeza inclinada 7° y la bolita de la antena pulsa | 0.5 s y 1 s en bucle |
+| Festejo | Salto alto y seis chispas cian y naranja | 0.8 s por salto, 3 saltos |
+| Mareado | Sacudida corta y antena que tambalea | 0.5 s, dos veces |
+| Caminar | Balanceo de 3° y rebote de 6 px | 0.46 s en bucle |
+| Cruce | 1.5 s después de abrir el caso, Lin cruza de izquierda a derecha la franja inferior de la vista, una vez por sesión (`lin-crossed` en `sessionStorage`). `aria-hidden`, `pointer-events: none`, por debajo del botón de cerrar | 5 s |
 
-Movimiento reducido: Lin nunca cruza solo y en el caso el saludo aparece sin salto. El control «Lin: visible / oculto» del Footer guarda la preferencia en `localStorage` (`lin-hidden`). El contenedor usa `pointer-events: none` y `z-index: var(--z-overlay)` (40), por debajo de la Nav y de la vista de proyecto.
+«Saludar a Lin» es repetible: cada pulsación pasa a la siguiente reacción (saludo, pensando, festejo, mareado) y a su frase en un `<p role="status">`. «Pausar a Lin» (`aria-pressed`) detiene todas las animaciones y cancela el cruce (WCAG 2.2.2). El cruce también se pausa con la pestaña oculta. Con movimiento reducido no hay cruce ni bucles: los botones solo cambian la expresión y la frase.
 
 ## 8. Tabla de duraciones y curvas
 

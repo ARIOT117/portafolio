@@ -35,7 +35,9 @@ describe('Intro', () => {
 })
 
 describe('Intro (decodificado)', () => {
-  it('conserva el nombre accesible real aunque los glifos cambien', () => {
+  it('conserva el nombre accesible real aunque los glifos cambien (versión completa)', () => {
+    window.scrollTo = vi.fn()
+    replayIntro()
     renderIntro()
     expect(screen.getByText('ARIOT117', { selector: '.sr-only' })).toBeInTheDocument()
     expect(screen.getByText('Diego Esparza', { selector: '.sr-only' })).toBeInTheDocument()

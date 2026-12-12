@@ -129,7 +129,7 @@ El orden sale de `src/App.tsx` (`Hero`, `FolderGrid`, `Profile`, `Method`, `Cert
 | 4 | Método | `metodo` | ¿Cómo trabaja y cómo controla la calidad? Cinco pasos: leer antes de tocar, una rama por fase, pruebas que intentan romperlo, auditoría independiente y entrega con evidencia. |
 | 5 | Constancias | `constancias` | ¿Hay validación externa? Carpetas de constancias de hackatones, cada una con su diálogo. |
 | 6 | Contacto | `contacto` | ¿Cómo se le escribe? LinkedIn, GitHub y WhatsApp. El correo solo se muestra si hay uno configurado. |
-| 7 | Footer | | Créditos, el control «Lin: visible / oculto» y el botón para ver la intro otra vez. |
+| 7 | Footer | | Créditos y el botón para ver la intro otra vez. |
 
 El perfil no usa barras de habilidades. Cada fila lleva una afirmación comprobable y enlaces a los casos.
 
@@ -233,7 +233,7 @@ La idea es un taller de noche. Fondo `#0a0a0b`, panel `#141416`, tinta `#f2f2ee`
 
 ### Mi Linux: oscuro y lavanda
 
-La idea es la identidad de Mi Linux, tomada de su kit de marca (`tokens.css` del kit): fondo `#0b0b0d`, panel `#111114`, tinta `#f5f5f7`, tinta secundaria `#929aab` y lavanda `#d3d5fd` para el botón principal y los acentos. Esquinas de 6 px. No se usan sus tipografías (el permiso no las cubre): el caso usa las del portafolio. Los colores de Lin (cian `#22d3ee` y naranja `#f97316`) viven solo dentro de su dibujo y nunca en botones ni bordes.
+La idea es la identidad de Mi Linux, tomada de su kit de marca (`tokens.css` del kit): fondo `#0b0b0d`, panel `#111114`, tinta `#f5f5f7`, tinta secundaria `#929aab` y lavanda `#d3d5fd` para el botón principal y los acentos. Esquinas de 6 px. No se usan sus tipografías (el permiso no las cubre): el caso usa las del portafolio. Los colores de Lin (cian `#22d3ee` y naranja `#f97316`) viven solo dentro de su dibujo y nunca en botones ni bordes. Lin solo aparece en este caso: tarjeta con Lin grande (9 rem en escritorio, 7 rem en móvil), botón «Saludar a Lin» que rota cuatro reacciones y frases, y «Pausar a Lin». La home ya no lo muestra.
 
 | Par | Colores | Contraste |
 |---|---|---|

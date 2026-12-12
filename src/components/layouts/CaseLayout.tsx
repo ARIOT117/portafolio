@@ -1,8 +1,11 @@
+import { lazy, Suspense } from 'react'
 import type { Project } from '../../content/projects'
 import CaseFlow from '../case/CaseFlow'
 import ProjectBasics, { ProjectClosing } from './ProjectBasics'
-import LinGreeting from '../Lin/LinGreeting'
 import styles from './CaseLayout.module.css'
+
+/** Lin va en su propio chunk: solo el caso de Mi Linux lo descarga. */
+const LinGreeting = lazy(() => import('../Lin/LinGreeting'))
 
 /** Tono de la ficha y marcas del diagrama por caso; los colores viven en CaseLayout.module.css. */
 const CASES = {
@@ -17,7 +20,11 @@ export default function CaseLayout({ project }: { project: Project }) {
   return (
     <div className={styles.root} data-case={project.slug}>
       <ProjectBasics project={project} tone={tone} className={styles.pb} />
-      {project.slug === 'milinux' && <LinGreeting />}
+      {project.slug === 'milinux' && (
+        <Suspense fallback={null}>
+          <LinGreeting />
+        </Suspense>
+      )}
       <CaseFlow slug={project.slug} marks={marks} />
       <div className={styles.closing}>
         <ProjectClosing project={project} />
