@@ -60,7 +60,7 @@ describe('Certificates', () => {
     fireEvent.click(screen.getByRole('button', { name: /Innovathon 2026/ }))
     const dialog = screen.getByRole('dialog', { name: 'Innovathon 2026', hidden: true })
     const d = within(dialog)
-    expect(d.getByText('Gangbangers')).toBeInTheDocument()
+    expect(d.queryByText('Gangbangers')).not.toBeInTheDocument()
     expect(d.getByRole('link', { name: /Ver repositorio/, hidden: true })).toHaveAttribute('href', 'https://github.com/Gangbangers-Evolution/Zumek')
     expect(d.getByRole('link', { name: /Sitio oficial/, hidden: true })).toHaveAttribute('href', 'https://innovathon.innovacuu.xyz/')
     expect(d.queryByText('1er lugar local')).not.toBeInTheDocument()

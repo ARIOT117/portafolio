@@ -107,7 +107,7 @@ export const en: Dict = {
       markLabel: 'Innovathon',
       project: 'Zumek',
       summary:
-        'A 12-hour artificial intelligence hackathon run by INNOVA during Chihuahua Tech Week, at Parque Tecnológico Orión. With team Gangbangers we built Zumek, an app that plans the week\'s meals starting from the budget: budget first, plan second.',
+        'A 12-hour artificial intelligence hackathon run by INNOVA during Chihuahua Tech Week, at Parque Tecnológico Orión. With my team we built Zumek, an app that plans the week\'s meals starting from the budget: budget first, plan second.',
       did: [
         'Came up with the idea and defined the product, with the budget as the starting point.',
         'Designed the screens and the app experience.',
@@ -208,15 +208,15 @@ export const en: Dict = {
     name: 'ApiGym',
     kicker: 'Movement library',
     summary:
-      'The exercise library behind Gym Zong, now live: 1,257 exercises with images and SVG animations, filters by muscle, equipment and family, and a documented public read API.',
+      'The exercise library behind Gym Zong: 1,257 exercises with images and SVG animations, filters by muscle, equipment and family, and a documented read API. The API is offline today; the screenshots and the sample response are from when it was published.',
     role: [
       'Programmed the exercise SVG animations',
       'Translated all of the content',
       'Helped build a large part of the API',
     ],
     highlights: [
-      'Live: 1,257 exercises with images and SVG animations.',
-      'Documented public read API, no key needed to query.',
+      '1,257 exercises with images and SVG animations.',
+      'Documented read API, no key needed to query (offline today).',
       'Filters by muscle, equipment and family.',
     ],
     ui: {
@@ -236,7 +236,7 @@ export const en: Dict = {
       factPageBody: 'limit and offset; the response carries total and nextOffset.',
       fact404: 'Clear errors',
       fact404Body: 'An unknown id returns 404 with error.code and error.message.',
-      siteTitle: 'The live site',
+      siteTitle: 'The site, when it was published',
       siteLead: 'Home, the filtered catalog and an exercise detail page.',
       shots: ['Home', 'Catalog', 'Detail'],
       shotAlts: [

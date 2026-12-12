@@ -101,10 +101,12 @@ function CertificateDialog({ cert, onClose }: { cert: Certificate; onClose: (res
                 <dt>{t.certificates.project}</dt>
                 <dd>{text.project}</dd>
               </div>
-              <div>
-                <dt>{t.certificates.team}</dt>
-                <dd>{cert.team}</dd>
-              </div>
+              {cert.team && (
+                <div>
+                  <dt>{t.certificates.team}</dt>
+                  <dd>{cert.team}</dd>
+                </div>
+              )}
             </dl>
             <ul className={styles.links}>
               {cert.links.map((l) => (

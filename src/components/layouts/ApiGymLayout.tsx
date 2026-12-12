@@ -20,7 +20,6 @@ interface ManifestExercise {
 
 type Lang = 'es' | 'en'
 
-const SITE = 'https://apigym-production-b297.up.railway.app'
 const SITE_HOST = 'apigym-production-b297.up.railway.app'
 const SHOTS = ['site-home', 'site-catalog', 'site-detail'] as const
 
@@ -261,13 +260,14 @@ function BrowserShots({ reduced }: { reduced: boolean }) {
             <i />
             <i />
           </span>
-          <a className={styles.url} href={SITE} target="_blank" rel="noopener noreferrer">
+          {/* La API está fuera de línea: la barra muestra la dirección, sin enlace. */}
+          <span className={styles.url}>
             <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
               <rect x="3" y="7" width="10" height="7" rx="1.5" />
               <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
             </svg>
             <span>{SITE_HOST}</span>
-          </a>
+          </span>
         </div>
         <div className={styles.viewport}>
           {SHOTS.map((name, k) => (
@@ -396,13 +396,6 @@ export default function ApiGymLayout({ project }: { project: Project }) {
                   </li>
                 ))}
               </ul>
-              <a className={styles.docs} href={`${SITE}/docs`} target="_blank" rel="noopener noreferrer">
-                {ui.apiDocs}
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M6 3.5h6.5V10M12.5 3.5 4 12" />
-                </svg>
-                <span className="sr-only">({t.projects.externalLink})</span>
-              </a>
             </Build>
         </div>
       </ScrollScene>

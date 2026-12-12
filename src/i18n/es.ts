@@ -107,7 +107,7 @@ export const es = {
       markLabel: 'Innovathon',
       project: 'Zumek',
       summary:
-        'Hackatón de inteligencia artificial de 12 horas, organizado por INNOVA en la Chihuahua Tech Week, en el Parque Tecnológico Orión. Con el equipo Gangbangers construimos Zumek, una app que planea las comidas de la semana a partir del presupuesto: primero el presupuesto, después el plan.',
+        'Hackatón de inteligencia artificial de 12 horas, organizado por INNOVA en la Chihuahua Tech Week, en el Parque Tecnológico Orión. Con mi equipo construimos Zumek, una app que planea las comidas de la semana a partir del presupuesto: primero el presupuesto, después el plan.',
       did: [
         'Propuse la idea y definí el producto: el presupuesto como punto de partida.',
         'Diseñé las pantallas y la experiencia de la app.',
@@ -208,15 +208,15 @@ export const es = {
     name: 'ApiGym',
     kicker: 'Biblioteca de movimiento',
     summary:
-      'La biblioteca de ejercicios detrás de Gym Zong, ya en línea: 1,257 ejercicios con imágenes y animaciones SVG, filtros por músculo, equipo y familia, y una API pública de lectura documentada.',
+      'La biblioteca de ejercicios detrás de Gym Zong: 1,257 ejercicios con imágenes y animaciones SVG, filtros por músculo, equipo y familia, y una API de lectura documentada. Hoy la API está fuera de línea; las capturas y la respuesta de ejemplo son de cuando estaba publicada.',
     role: [
       'Programé las animaciones SVG de los ejercicios',
       'Traduje todo el contenido',
       'Colaboré en gran parte de la API',
     ],
     highlights: [
-      'En línea: 1,257 ejercicios con imágenes y animaciones SVG.',
-      'API pública de lectura, documentada, sin llave para consultar.',
+      '1,257 ejercicios con imágenes y animaciones SVG.',
+      'API de lectura documentada, sin llave para consultar (hoy fuera de línea).',
       'Filtros por músculo, equipo y familia.',
     ],
     ui: {
@@ -236,7 +236,7 @@ export const es = {
       factPageBody: 'limit y offset; la respuesta trae total y nextOffset.',
       fact404: 'Errores claros',
       fact404Body: 'Un id inexistente responde 404 con error.code y error.message.',
-      siteTitle: 'El sitio, en línea',
+      siteTitle: 'El sitio, cuando estaba publicado',
       siteLead: 'Inicio, catálogo con filtros y ficha de un ejercicio.',
       shots: ['Inicio', 'Catálogo', 'Ficha'],
       shotAlts: [

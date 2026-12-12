@@ -19,7 +19,8 @@ export interface Certificate {
   image: string
   imageW: number
   imageH: number
-  team: string
+  /** Nombre del equipo; se omite si no aporta. */
+  team?: string
   /** Año del evento (igual en todos los idiomas). */
   year: string
   links: CertificateLink[]
@@ -70,7 +71,6 @@ export const certificates: Certificate[] = [
     image: '/certificates/innovathon-2026.webp',
     imageW: 1600,
     imageH: 1132,
-    team: 'Gangbangers',
     year: '2026',
     links: [
       { kind: 'repo', href: 'https://github.com/Gangbangers-Evolution/Zumek' },
