@@ -102,7 +102,9 @@ export default function Intro() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase])
 
-  const punchAt = (full ? T.punch : 300) / 1000
+  const punchAt = (full ? T.punch : 250) / 1000
+  // En la versión corta el destello y el barrido terminan antes de que se desmonte el escenario (600 ms)
+  const fxS = full ? 1 : 0.8
   const decode = full
     ? { start: T.decode, step: 120, cycle: 260 }
     : { start: 0, step: 40, cycle: 100 }
@@ -128,7 +130,7 @@ export default function Intro() {
             aria-hidden
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 0.85, 0] }}
-            transition={{ duration: 0.42, delay: punchAt, times: [0, 0.3, 1], ease: easeOutQuart }}
+            transition={{ duration: 0.42 * fxS, delay: punchAt, times: [0, 0.3, 1], ease: easeOutQuart }}
           />
           <div className={styles.sheet}>
             {full && (
@@ -163,7 +165,7 @@ export default function Intro() {
                       className={styles.sweep}
                       initial={{ x: '-130%', opacity: 0 }}
                       animate={{ x: '130%', opacity: [0, 1, 1, 0] }}
-                      transition={{ duration: 0.36, delay: punchAt, ease: easeInOutQuart }}
+                      transition={{ duration: 0.36 * fxS, delay: punchAt, ease: easeInOutQuart }}
                     />
                   </motion.div>
                 </motion.div>

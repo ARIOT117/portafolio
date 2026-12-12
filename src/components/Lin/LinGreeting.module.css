@@ -16,6 +16,8 @@
 .figure {
   flex: none;
   width: var(--lin-size);
+  /* El cuerpo de Lin es casi negro: un halo lavanda lo separa del fondo oscuro del caso. */
+  background: radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--c-accent) 60%, transparent) 0 42%, transparent 70%);
 }
 
 .body {
@@ -79,6 +81,10 @@
     padding: var(--space-4);
     gap: var(--space-3);
   }
+
+  .walker {
+    width: 4.5rem;
+  }
 }
 
 /* Cruce decorativo: franja baja de la vista, bajo el botón de cerrar (z-index 2) y sin recibir clics. */
@@ -86,7 +92,7 @@
   position: fixed;
   inset-inline: 0;
   inset-block-end: 0;
-  height: 4.5rem;
+  height: 7rem;
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
@@ -96,7 +102,8 @@
   position: absolute;
   inset-block-end: 0;
   inset-inline-start: 0;
-  width: 4rem;
+  width: 5.5rem;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c-accent) 80%, transparent));
   transform: translateX(-100%);
   animation: cross 5s linear forwards;
 }

@@ -52,8 +52,7 @@ describe('LinGreeting', () => {
     expect(pause).toHaveAttribute('aria-pressed', 'false')
     expect(container.querySelector('svg')).toHaveAttribute('data-anim', 'idle')
     fireEvent.click(pause)
-    const resume = screen.getByRole('button', { name: 'Reanudar a Lin' })
-    expect(resume).toHaveAttribute('aria-pressed', 'true')
+    expect(pause).toHaveAttribute('aria-pressed', 'true')
     expect(container.querySelector('svg')).toHaveAttribute('data-anim', 'still')
   })
 

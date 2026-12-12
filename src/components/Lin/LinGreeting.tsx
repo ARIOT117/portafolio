@@ -13,7 +13,6 @@ const COPY = {
   es: {
     say: 'Saludar a Lin',
     pause: 'Pausar a Lin',
-    resume: 'Reanudar a Lin',
     lines: [
       '¡Hola! Soy Lin, el asistente de Mi Linux. Me creó Christian Estrada.',
       'Te ayudo a elegir una distro y te guío para instalarla.',
@@ -24,7 +23,6 @@ const COPY = {
   en: {
     say: 'Say hi to Lin',
     pause: 'Pause Lin',
-    resume: 'Resume Lin',
     lines: [
       'Hi! I\'m Lin, the Mi Linux assistant. Christian Estrada created me.',
       'I help you pick a distro and guide you through installing it.',
@@ -63,7 +61,7 @@ function Crossing({ onDone }: { onDone: () => void }) {
   }, [])
   return (
     <div className={styles.lane} aria-hidden data-hidden={hidden || undefined} data-testid="lin-crossing">
-      <div className={styles.walker} onAnimationEnd={onDone}>
+      <div className={styles.walker} onAnimationEnd={(e) => e.target === e.currentTarget && onDone()}>
         <LinFigure mood="idle" anim="walk" />
       </div>
     </div>
@@ -107,7 +105,7 @@ export default function LinGreeting() {
               setCrossing(false)
             }}
           >
-            {paused ? t.resume : t.pause}
+            {t.pause}
           </button>
         </div>
       </div>
