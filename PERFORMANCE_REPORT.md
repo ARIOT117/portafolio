@@ -110,3 +110,19 @@ Los dos cambian cuándo aparece el contenido y piden otra ronda de QA, por eso n
 - Corridas de Lanza Proof: `lanza-proof/data/runs/ariot-portafolio-local/` (`45564a`, `f2d5ac`, `3af740`, `5e0857`) y `lanza-proof/data/runs/ariot-portafolio-produccion/` (`29b378`). Cada una trae `summary.json`, `incidencias.json`, los 10 JSON de Lighthouse, axe, capturas e `informe.html`.
 - Comparación visual antes y después: `lanza-proof/data/comparaciones/45564a_vs_5e0857/`.
 - Copia de todo lo anterior en `ARIOT-PORTFOLIO-REVIEW.zip`.
+
+## Producción, 12 de diciembre de 2026
+
+Medianas de 5 corridas de Lighthouse sobre `https://ariot117.vercel.app/` con Lanza Proof (proyecto `ariot-portafolio-produccion`, aislamiento bwrap).
+
+| Métrica | Sitio previo (`29b378`) | Renovación con intro de 6 s (`18373c`) | Intro de 1 s (`3cee0e`, commit `7ac401f`) |
+|---|---|---|---|
+| Rendimiento móvil | 87 | 80 | 91 |
+| LCP móvil | 2.98 s | 2.84 s | 1.93 s |
+| TBT móvil | 329 ms | 324 ms | 332 ms |
+| Rendimiento escritorio | 99 | 77 | 100 |
+| SEO | 91 | 100 | 100 |
+| Accesibilidad | 100 | 100 | 100 |
+| Incidencias (c/a/m/b) | 24 (0/0/12/12) | 14 (0/0/5/9) | 10 (0/0/1/9) |
+
+La intro completa tapaba la página unos 6 s, y en celular con CPU limitada el contenido aparecía hasta los ~13 s (Speed Index 9.5 s). Con la intro automática de 1 s se recupera y supera al sitio previo. La versión completa sigue disponible desde el botón «Ver la intro otra vez» del pie de página. La sección Método muestra estas cifras de producción.

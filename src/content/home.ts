@@ -107,14 +107,14 @@ export const method = {
   ],
   auditTitle: { es: 'Este portafolio, revisado con Lanza Proof', en: 'This portfolio, reviewed with Lanza Proof' },
   auditNote: {
-    es: 'Medianas de 5 corridas sobre el build local, en la misma máquina y con las mismas condiciones que la versión anterior. Son pruebas automáticas: no sustituyen una revisión con lector de pantalla.',
-    en: 'Medians of 5 runs on the local build, same machine and conditions as the previous version. These are automated checks: they do not replace a screen reader review.',
+    es: 'Medianas de 5 corridas sobre el sitio publicado, antes y después de la renovación, en la misma máquina y con las mismas condiciones. Son pruebas automáticas: no sustituyen una revisión con lector de pantalla.',
+    en: 'Medians of 5 runs on the published site, before and after the redesign, same machine and conditions. These are automated checks: they do not replace a screen reader review.',
   },
 } as const
 
 /**
  * Resultado real de la auditoría de este portafolio con Lanza Proof.
- * Medianas de 5 corridas de Lighthouse sobre el build local, antes (45564a) y después (5e0857).
+ * Medianas de 5 corridas de Lighthouse sobre producción (ariot117.vercel.app), antes (29b378, commit aab0f59) y después (3cee0e).
  * Mientras sea null, el bloque no se muestra.
  */
 export interface QualityAudit {
@@ -125,12 +125,12 @@ export interface QualityAudit {
 }
 
 export const qualityAudit: QualityAudit | null = {
-  runId: '5e0857',
-  date: '2026-12-10',
-  commit: 'a43963b',
+  runId: '3cee0e',
+  date: '2026-12-12',
+  commit: '7ac401f',
   facts: [
-    { value: '79 → 91', label: { es: 'Rendimiento en móvil', en: 'Mobile performance' } },
-    { value: '3.9 → 1.9 s', label: { es: 'LCP en móvil', en: 'Mobile LCP' } },
+    { value: '87 → 91', label: { es: 'Rendimiento en móvil', en: 'Mobile performance' } },
+    { value: '3.0 → 1.9 s', label: { es: 'LCP en móvil', en: 'Mobile LCP' } },
     { value: '91 → 100', label: { es: 'SEO', en: 'SEO' } },
     { value: '24 → 10', label: { es: 'Incidencias, ninguna crítica ni alta', en: 'Issues, none critical or high' } },
   ],
