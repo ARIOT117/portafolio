@@ -30,7 +30,7 @@ export interface ProjectLinksProps {
 
 /** Botones de enlaces externos (el primero es el principal). */
 export function ProjectLinks({ project, className, build }: ProjectLinksProps) {
-  const { t } = useT()
+  const { t, lang } = useT()
   const Wrap = build === undefined ? 'div' : Build
   return (
     <Wrap className={[styles.links, className].filter(Boolean).join(' ')} {...(build === undefined ? null : { i: build })}>
@@ -43,7 +43,7 @@ export function ProjectLinks({ project, className, build }: ProjectLinksProps) {
           data-kind={link.kind}
           className={i === 0 ? styles.primary : styles.secondary}
         >
-          {t.projects[linkLabelKey[link.kind]]}
+          {link.label?.[lang] ?? t.projects[linkLabelKey[link.kind]]}
           <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M6 3.5h6.5V10M12.5 3.5 4 12" />
           </svg>

@@ -181,7 +181,7 @@ export const en: Dict = {
   },
   milinux: {
     name: 'Mi Linux',
-    kicker: 'Lin helps you choose and install Linux and the move carries your files',
+    kicker: 'Mi Linux Migration: a desktop app to move your files to Linux, inside Christian Estrada\'s platform',
     summary:
       'Christian Estrada built the Mi Linux platform, Lin and the brand identity. I built sections of the landing page, changes to the profile and script flow, and Mi Linux Migration, the move: a desktop app that backs up and restores your files in a verified format. Lin appears here with Christian\'s permission.',
     role: [

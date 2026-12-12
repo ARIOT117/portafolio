@@ -14,6 +14,8 @@ export type LinkKind = 'live' | 'demo' | 'repo' | 'play' | 'showcase' | 'instagr
 export interface ProjectLink {
   kind: LinkKind
   href: string
+  /** Texto propio del botón; si falta, se usa el genérico del tipo. */
+  label?: { es: string; en: string }
 }
 
 export interface Project {
@@ -105,8 +107,8 @@ export const projects: Project[] = [
     accent2: '#8B8FE0',
     folderGradient: 'linear-gradient(160deg, #2A2A33 0%, #16161A 55%, #0B0B0D 100%)',
     // Solo se enlaza la plataforma pública: el repositorio de Migration es privado.
-    links: [{ kind: 'live', href: 'https://milinux.app' }],
-    stack: ['Next.js', 'TypeScript', 'Rust', 'Tauri 2', 'Svelte'],
+    links: [{ kind: 'live', href: 'https://milinux.app', label: { es: 'Ver la plataforma de Christian', en: 'See Christian\'s platform' } }],
+    stack: ['Rust', 'Tauri 2', 'Svelte', 'Next.js', 'TypeScript'],
     team: 'Christian Estrada',
     assets: {
       cover: '/projects/milinux/bienvenida.webp',

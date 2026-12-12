@@ -181,7 +181,7 @@ export const es = {
   },
   milinux: {
     name: 'Mi Linux',
-    kicker: 'Lin te ayuda a elegir e instalar Linux y la mudanza lleva tus archivos',
+    kicker: 'Mi Linux Migration: app de escritorio para mudar tus archivos a Linux, dentro de la plataforma de Christian Estrada',
     summary:
       'Christian Estrada hizo la plataforma Mi Linux, a Lin y la identidad de marca. Yo hice secciones de la landing, cambios en el flujo de perfil y script, y Mi Linux Migration, la mudanza: una app de escritorio que respalda y restaura tus archivos con un formato verificado. Lin aparece aquí con permiso de Christian.',
     role: [
