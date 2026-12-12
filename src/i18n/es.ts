@@ -120,17 +120,6 @@ export const es = {
     copyright: '© 2026 Diego Esparza · ARIOT117',
     built: 'Hecho con React, TypeScript y Motion',
   },
-  lin: {
-    say: 'Saludar a Lin',
-    pause: 'Pausar a Lin',
-    resume: 'Reanudar a Lin',
-    lines: [
-      '¡Hola! Soy Lin, el asistente de Mi Linux. Me creó Christian Estrada.',
-      'Te ayudo a elegir una distro y te guío para instalarla.',
-      'La mudanza de Diego lleva tus archivos sin tocar tu equipo.',
-      'Ojo: la mudanza todavía es una versión de prueba privada.',
-    ],
-  },
   ardang: {
     name: 'ARDANG',
     kicker: 'Asistente local que responde con mis notas y enseña la evidencia',

@@ -120,17 +120,6 @@ export const en: Dict = {
     copyright: '© 2026 Diego Esparza · ARIOT117',
     built: 'Built with React, TypeScript and Motion',
   },
-  lin: {
-    say: 'Say hi to Lin',
-    pause: 'Pause Lin',
-    resume: 'Resume Lin',
-    lines: [
-      'Hi! I\'m Lin, the Mi Linux assistant. Christian Estrada created me.',
-      'I help you pick a distro and guide you through installing it.',
-      'Diego\'s move tool carries your files without changing your machine.',
-      'Heads up: the move tool is still a private release candidate.',
-    ],
-  },
   ardang: {
     name: 'ARDANG',
     kicker: 'A local assistant that answers from my notes and shows the evidence',

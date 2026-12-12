@@ -8,6 +8,32 @@ const CROSSED_KEY = 'lin-crossed'
 /** Espera tras abrir el caso antes de que Lin cruce. */
 const CROSS_DELAY_MS = 1500
 
+/** Textos aquí y no en src/i18n: así viajan en el chunk de Lin y no en el de la home. */
+const COPY = {
+  es: {
+    say: 'Saludar a Lin',
+    pause: 'Pausar a Lin',
+    resume: 'Reanudar a Lin',
+    lines: [
+      '¡Hola! Soy Lin, el asistente de Mi Linux. Me creó Christian Estrada.',
+      'Te ayudo a elegir una distro y te guío para instalarla.',
+      'La mudanza de Diego lleva tus archivos sin tocar tu equipo.',
+      'Ojo: la mudanza todavía es una versión de prueba privada.',
+    ],
+  },
+  en: {
+    say: 'Say hi to Lin',
+    pause: 'Pause Lin',
+    resume: 'Resume Lin',
+    lines: [
+      'Hi! I\'m Lin, the Mi Linux assistant. Christian Estrada created me.',
+      'I help you pick a distro and guide you through installing it.',
+      'Diego\'s move tool carries your files without changing your machine.',
+      'Heads up: the move tool is still a private release candidate.',
+    ],
+  },
+}
+
 /** Reacciones en orden: cada pulsación pasa a la siguiente y a su frase. */
 const REACTIONS: { mood: LinMood; anim: LinAnim }[] = [
   { mood: 'happy', anim: 'wave' },
@@ -46,7 +72,7 @@ function Crossing({ onDone }: { onDone: () => void }) {
 
 /** Lin en el caso de Mi Linux: saluda, rota frases y cruza una vez. Solo se monta en milinux. */
 export default function LinGreeting() {
-  const { t } = useT()
+  const t = COPY[useT().lang]
   const reduced = useReducedMotionSafe()
   const [presses, setPresses] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -66,11 +92,11 @@ export default function LinGreeting() {
       <LinFigure key={presses} className={styles.figure} mood={mood} anim={reduced || paused ? 'still' : anim} />
       <div className={styles.body}>
         <p role="status" className={styles.text}>
-          {t.lin.lines[step] ?? ''}
+          {t.lines[step] ?? ''}
         </p>
         <div className={styles.actions}>
           <button type="button" className={styles.say} onClick={() => setPresses(presses + 1)}>
-            {t.lin.say}
+            {t.say}
           </button>
           <button
             type="button"
@@ -81,7 +107,7 @@ export default function LinGreeting() {
               setCrossing(false)
             }}
           >
-            {paused ? t.lin.resume : t.lin.pause}
+            {paused ? t.resume : t.pause}
           </button>
         </div>
       </div>
