@@ -120,6 +120,16 @@ export const es = {
     copyright: '© 2026 Diego Esparza · ARIOT117',
     built: 'Hecho con React, TypeScript y Motion',
   },
+  lin: {
+    on: 'Lin: visible',
+    off: 'Lin: oculto',
+    toggleHint: 'Muestra u oculta a Lin, la mascota de Mi Linux',
+    button: 'Lin, la mascota de Mi Linux. Pulsa para saludar',
+    greeting: '¡Hola! Soy Lin, el asistente de Mi Linux. Me creó Christian Estrada.',
+    viewCase: 'Ver el caso',
+    close: 'Cerrar',
+    say: 'Saludar a Lin',
+  },
   ardang: {
     name: 'ARDANG',
     kicker: 'Asistente local que responde con mis notas y enseña la evidencia',
@@ -166,6 +176,25 @@ export const es = {
       'Español e inglés con rutas, sitemap y hreflang propios.',
       'Diagnóstico de IA determinista: mismas respuestas, mismo resultado.',
       'En producción en Vercel desde el 10 de diciembre de 2026.',
+    ],
+  },
+  milinux: {
+    name: 'Mi Linux',
+    kicker: 'Lin te ayuda a elegir e instalar Linux y la mudanza lleva tus archivos',
+    summary:
+      'Christian Estrada hizo la plataforma Mi Linux, a Lin y la identidad de marca. Yo hice secciones de la landing, cambios en el flujo de perfil y script, y Mi Linux Migration, la mudanza: una app de escritorio que respalda y restaura tus archivos con un formato verificado. Lin aparece aquí con permiso de Christian.',
+    role: [
+      'Mi Linux Migration: app de escritorio en Rust y Tauri 2, con interfaz y línea de comandos',
+      'Formato de respaldo .milinux, restauración segura y pruebas en máquinas virtuales',
+      'Landing de milinux.app: hero, tarjetas con scroll y CTA final (julio de 2026)',
+      'Flujo de perfil y script: Arch Linux, filtro a equipos personales y arreglos del botón',
+    ],
+    credits:
+      'Plataforma, Lin e identidad de marca: Christian Estrada, quien después rehízo la identidad de la landing. Lin y la marca se usan con su permiso y no están bajo licencia abierta.',
+    highlights: [
+      'Lin, el asistente de IA de Christian, genera un script de postinstalación a tu medida.',
+      'La mudanza respalda y restaura archivos con un formato propio verificado por SHA-256.',
+      'Release Candidate privada, probada solo en máquinas virtuales con datos sintéticos.',
     ],
   },
   eclipseRojo: {

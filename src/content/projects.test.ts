@@ -2,11 +2,12 @@ import vercel from '../../vercel.json'
 import { projects } from './projects'
 
 describe('projects', () => {
-  it('tiene 8 proyectos ordenados por madurez y relevancia', () => {
+  it('tiene 9 proyectos ordenados por madurez y relevancia', () => {
     expect(projects.map((p) => p.slug)).toEqual([
       'ardang',
       'lanza-proof',
       'lanza',
+      'milinux',
       'eclipse-rojo',
       'gym-zong',
       'imoney',

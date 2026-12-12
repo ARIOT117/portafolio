@@ -126,6 +126,63 @@
   border-color: #d4f77a;
 }
 
+/* Mi Linux: oscuro del kit de marca y lavanda. Los colores de Lin (cian y naranja) no se usan aquí. */
+.root[data-case='milinux'] {
+  --ml-bg: #0b0b0d;
+  --ml-panel: #111114;
+  --ml-line: #34343e;
+  --ml-ink: #f5f5f7;
+  --ml-ink-2: #929aab;
+  --ml-lav: #d3d5fd;
+  --ml-lav-2: #8b8fe0;
+
+  --c-ink: var(--ml-ink);
+  --c-ink-2: var(--ml-ink-2);
+  --c-ink-3: var(--ml-ink-2);
+  --c-line: var(--ml-line);
+  --c-panel: var(--ml-panel);
+  --c-accent: var(--ml-lav);
+  --c-core: var(--ml-lav);
+  --c-core-bg: rgb(211 213 253 / 0.08);
+  --c-amber: var(--ml-lav);
+  --c-demo: var(--ml-lav-2);
+  --c-bar: #16161a;
+  --c-phone: var(--ml-ink-2);
+  --pc-ink: var(--ml-ink);
+  --pc-ink-2: var(--ml-ink-2);
+  --pc-line: var(--ml-line);
+  --pc-card: var(--ml-panel);
+  --pc-accent: var(--ml-lav);
+  --pc-radius: 6px;
+
+  background: var(--ml-bg);
+  color: var(--ml-ink);
+}
+
+.root[data-case='milinux'],
+.root[data-case='milinux'] .pb {
+  --pb-ink: var(--ml-ink);
+  --pb-ink-2: var(--ml-ink-2);
+  --pb-ink-3: var(--ml-ink-2);
+  --pb-line: var(--ml-line);
+  --pb-bg: var(--ml-bg);
+  --pb-chip: var(--ml-panel);
+  --pb-accent: var(--ml-lav);
+}
+
+.root[data-case='milinux'] .pb a[data-kind]:first-child,
+.root[data-case='milinux'] .closing a[data-kind]:first-child {
+  background: var(--ml-lav);
+  border-color: var(--ml-lav);
+  color: var(--ml-bg);
+}
+
+.root[data-case='milinux'] .pb a[data-kind]:first-child:hover,
+.root[data-case='milinux'] .closing a[data-kind]:first-child:hover {
+  background: #e3e4ff;
+  border-color: #e3e4ff;
+}
+
 /* Lanza Proof: papel del portafolio, tinta, un solo trazo lima como marcatextos. */
 .root[data-case='lanza-proof'] {
   --lp-lime: #c4f24a;

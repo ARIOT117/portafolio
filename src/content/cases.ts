@@ -464,10 +464,133 @@ const lanza: CaseStudy = {
   },
 }
 
+// ───────────────────────────────────────────────────────────── MI LINUX
+
+const milinux: CaseStudy = {
+  slug: 'milinux',
+  status: {
+    kind: 'development',
+    label: { es: 'Vista previa · Migration en RC privada', en: 'Preview · Migration in private RC' },
+    detail: {
+      es: 'milinux.app está en vista previa con lista de espera. Migration es una Release Candidate privada (0.9.0-rc.2), sin publicar, sin usuarios y probada solo en máquinas virtuales.',
+      en: 'milinux.app is a preview with a waitlist. Migration is a private Release Candidate (0.9.0-rc.2), unpublished, with no users and tested only in virtual machines.',
+    },
+  },
+  type: { es: 'Plataforma de Christian Estrada · Migration es mío', en: 'Christian Estrada\'s platform · Migration is mine' },
+  year: '2026',
+  code: { es: 'Repositorio privado', en: 'Private repository' },
+  problem: {
+    es: 'Pasarse a Linux da miedo por tres cosas: perder archivos, no saber qué será de los programas y que una herramienta rompa el equipo. Además, muchas personas abandonan justo después de instalar, sin saber qué hacer. Mi Linux, la plataforma de Christian, ataca esa segunda parte con Lin. Faltaba la primera: llevar lo que ya tienes.',
+    en: 'Moving to Linux is scary for three reasons: losing files, not knowing what happens to your programs, and a tool breaking the machine. Many people also give up right after installing, unsure what to do next. Mi Linux, Christian\'s platform, tackles that second part with Lin. The first one was missing: carrying over what you already have.',
+  },
+  goal: {
+    es: 'Un solo camino: Lin te ayuda a elegir e instalar Linux y la mudanza lleva tus archivos. La mudanza analiza el equipo sin tocarlo, explica qué pasa con cada programa y guarda lo que elijas en un respaldo verificado.',
+    en: 'One path: Lin helps you choose and install Linux, and the move carries your files. The move reads the machine without changing it, explains what happens to each program, and saves what you pick in a verified backup.',
+  },
+  participation: {
+    es: 'Christian Estrada hizo la plataforma Mi Linux, a Lin y la identidad de marca. Yo hice tres cosas dentro de su proyecto: secciones de la landing (hero, tarjetas apiladas con scroll y CTA final, en julio de 2026; Christian después rehízo su identidad), cambios en el flujo de perfil y script (Arch Linux como distro soportada, filtro de alcance a equipos personales y arreglos del botón del script) y Mi Linux Migration, la mudanza, completa. Migration la desarrollé con un equipo de modelos de IA coordinados (uno planifica, otro implementa y otro revisa); yo diseñé la arquitectura y el modelo de amenazas, y decidí qué entraba.',
+    en: 'Christian Estrada built the Mi Linux platform, Lin and the brand identity. I did three things inside his project: sections of the landing page (hero, scroll-stacked cards and the final CTA, in July 2026; Christian later redid its identity), changes to the profile and script flow (Arch Linux as a supported distro, a scope filter for personal machines and fixes to the script button) and Mi Linux Migration, the move, end to end. I built Migration with a team of coordinated AI models (one plans, one implements, one reviews); I designed the architecture and the threat model, and decided what went in.',
+  },
+  decisions: {
+    es: [
+      { title: 'El respaldo es una entrada hostil', why: 'Puede venir dañado o manipulado, aunque lo haya hecho el mismo usuario. El formato no admite enlaces ni tar, y la restauración usa descriptores de directorio (openat con O_NOFOLLOW) y nunca sobrescribe.' },
+      { title: 'Formato propio en lugar de restic', why: 'Para poder garantizar la restauración frente a un respaldo hostil, ofrecer cifrado opcional con age y no depender de un proceso externo.' },
+      { title: 'El respaldo aporta datos, nunca comandos', why: 'Las acciones salen de una lista cerrada dentro del programa: copiar un archivo, instalar un paquete del catálogo, cargar un ajuste permitido. Sin shell y sin comandos escritos por una IA.' },
+      { title: 'Catálogo con evidencia', why: 'Un nombre parecido no es una equivalencia. Cada una de las 50 apps lleva su fuente oficial, su fecha y su nivel de confianza.' },
+    ],
+    en: [
+      { title: 'The backup is hostile input', why: 'It can arrive damaged or tampered with, even if the user made it. The format allows no links or tar, and restore uses directory descriptors (openat with O_NOFOLLOW) and never overwrites.' },
+      { title: 'Own format instead of restic', why: 'To guarantee restore against a hostile backup, offer optional age encryption and not depend on an outside process.' },
+      { title: 'The backup brings data, never commands', why: 'Actions come from a closed list inside the program: copy a file, install a catalog package, load an allowed setting. No shell and no AI-written commands.' },
+      { title: 'A catalog with evidence', why: 'A similar name is not an equivalence. Each of the 50 apps carries its official source, its date and its confidence level.' },
+    ],
+  },
+  architecture: {
+    title: { es: 'Dos partes del mismo camino', en: 'Two parts of the same path' },
+    caption: {
+      es: 'Lin y la plataforma son de Christian; la mudanza es mía. Todo lo de Migration corre en el equipo y no hay telemetría.',
+      en: 'Lin and the platform are Christian\'s; the move is mine. Everything in Migration runs on the machine and there is no telemetry.',
+    },
+    layers: [
+      [{ id: 'person', label: { es: 'Persona', en: 'Person' }, note: { es: 'Windows 11 · Ubuntu · Fedora', en: 'Windows 11 · Ubuntu · Fedora' } }],
+      [
+        { id: 'lin', label: { es: 'Lin · milinux.app', en: 'Lin · milinux.app' }, note: { es: 'de Christian: elige e instala', en: 'Christian\'s: choose and install' } },
+        { id: 'migration', label: { es: 'Mi Linux Migration', en: 'Mi Linux Migration' }, note: { es: 'mío: GUI Tauri 2 y CLI', en: 'mine: Tauri 2 GUI and CLI' }, core: true },
+      ],
+      [{ id: 'engine', label: { es: 'Motor en Rust', en: 'Rust engine' }, note: { es: 'ocho crates · el mismo para GUI y CLI', en: 'eight crates · same for GUI and CLI' }, core: true }],
+      [{ id: 'backup', label: { es: 'Respaldo .milinux', en: '.milinux backup' }, note: { es: 'manifiesto · packs zstd · SHA-256 · age opcional', en: 'manifest · zstd packs · SHA-256 · optional age' } }],
+      [{ id: 'restore', label: { es: 'Restauración', en: 'Restore' }, note: { es: 'openat + O_NOFOLLOW · nunca sobrescribe', en: 'openat + O_NOFOLLOW · never overwrites' } }],
+    ],
+  },
+  challenges: {
+    es: [
+      { challenge: 'Un respaldo dañado o manipulado no debe escribir fuera del destino ni ejecutar nada.', solution: 'Formato sin enlaces, topes antes de construir (64 MiB y 500,000 entradas en el manifiesto), pruebas adversariales, fuzzing y varias rondas de revisión, cada hallazgo con su prueba de regresión.' },
+      { challenge: 'Las pruebas unitarias y los contenedores no encontraban lo que un escritorio real sí.', solution: 'Máquinas virtuales desechables con QEMU/KVM. Las corridas sacaron bugs reales (archivos dispersos, copias duplicadas con rename, htop mal clasificado, un pánico por tubería rota) y se corrigieron y volvieron a verificar.' },
+      { challenge: 'Los ajustes de VS Code y los alias de git podían ejecutar programas al restaurarse.', solution: 'Lista positiva para VS Code y extensiones una por una. Con git, tras cinco revisiones se vio que filtrar alias no converge: ya no se aplican nunca y se muestran como paso manual.' },
+    ],
+    en: [
+      { challenge: 'A damaged or tampered backup must not write outside the destination or run anything.', solution: 'A format with no links, caps applied before building (64 MiB and 500,000 entries in the manifest), adversarial tests, fuzzing and several review rounds, each finding with its regression test.' },
+      { challenge: 'Unit tests and containers did not find what a real desktop does.', solution: 'Disposable QEMU/KVM virtual machines. The runs surfaced real bugs (sparse files, rename-made duplicate copies, htop misclassified, a broken-pipe panic) that were fixed and re-verified.' },
+      { challenge: 'VS Code settings and git aliases could run programs when restored.', solution: 'An allow list for VS Code and extensions one by one. For git, after five reviews filtering aliases did not converge: they are never applied now and show as a manual step.' },
+    ],
+  },
+  stack: {
+    es: [
+      { name: 'Rust (workspace de 8 crates)', why: 'Un motor que funciona sin interfaz y que la GUI y la CLI comparten.' },
+      { name: 'Tauri 2 + Svelte', why: 'Una GUI delgada que solo llama comandos tipados, en español de México e inglés.' },
+      { name: 'zstd, SHA-256 y age', why: 'Compresión, verificación por bloque, archivo y pack, y cifrado opcional con frase.' },
+      { name: 'QEMU/KVM y Docker', why: 'Máquinas virtuales desechables para probar las rutas y compilación reproducible en contenedor.' },
+    ],
+    en: [
+      { name: 'Rust (8-crate workspace)', why: 'An engine that works without a UI, shared by the GUI and the CLI.' },
+      { name: 'Tauri 2 + Svelte', why: 'A thin GUI that only calls typed commands, in Mexican Spanish and English.' },
+      { name: 'zstd, SHA-256 and age', why: 'Compression, per-block, per-file and per-pack verification, and optional passphrase encryption.' },
+      { name: 'QEMU/KVM and Docker', why: 'Disposable virtual machines to test the routes and reproducible builds in a container.' },
+    ],
+  },
+  facts: [
+    { value: '289 / 289', label: { es: 'archivos idénticos por hash, Ubuntu ↔ Fedora', en: 'files identical by hash, Ubuntu ↔ Fedora' }, source: { es: 'Rutas R1 y R2 con los paquetes de rc.2, VMs QEMU/KVM, datos sintéticos, 10 dic 2026; una corrida por ruta', en: 'Routes R1 and R2 with the rc.2 packages, QEMU/KVM VMs, synthetic data, Dec 10, 2026; one run per route' } },
+    { value: '187 / 187', label: { es: 'archivos idénticos por hash, Windows 11 → Ubuntu y Fedora', en: 'files identical by hash, Windows 11 → Ubuntu and Fedora' }, source: { es: 'Rutas W1 y W2 con rc.2, respaldo hecho con el instalador de Windows como usuario estándar, VMs, datos sintéticos, 10 dic 2026; una corrida por ruta', en: 'Routes W1 and W2 with rc.2, backup made with the Windows installer as a standard user, VMs, synthetic data, Dec 10, 2026; one run per route' } },
+    { value: '4.97 M', label: { es: 'ejecuciones de fuzzing del lector del manifiesto, sin fallos', en: 'fuzzing executions of the manifest reader, no failures' }, source: { es: 'cargo-fuzz, 5 minutos, 10 dic 2026 (corrida de rc.1). Es una prueba corta, no una campaña', en: 'cargo-fuzz, 5 minutes, Dec 10, 2026 (an rc.1 run). A short test, not a campaign' } },
+    { value: '50', label: { es: 'apps en el catálogo, cada una con fuente y fecha', en: 'apps in the catalog, each with a source and a date' }, source: { es: 'Validador del catálogo de Migration (README de rc.2)', en: 'Migration catalog validator (rc.2 README)' } },
+  ],
+  testing: {
+    es: 'Pruebas automáticas del motor y de la interfaz, pruebas adversariales y fuzzing del manifiesto. Las rutas completas se corrieron en máquinas virtuales con Ubuntu 26.04, Fedora 45 y Windows 11, con datos sintéticos que incluyen nombres difíciles (acentos, emoji, rutas largas), enlaces y secretos falsos. También se instalaron y desinstalaron el .deb, el .rpm y el instalador de Windows en máquinas limpias. Ningún dato real de nadie entró a las pruebas.',
+    en: 'Automated tests of the engine and the interface, adversarial tests and manifest fuzzing. The full routes were run in virtual machines with Ubuntu 26.04, Fedora 45 and Windows 11, using synthetic data that includes tricky names (accents, emoji, long paths), links and fake secrets. The .deb, the .rpm and the Windows installer were also installed and uninstalled on clean machines. No real person\'s data went into the tests.',
+  },
+  media: [
+    { src: '/projects/milinux/bienvenida.webp', width: 930, height: 563, kind: 'screenshot', frame: 'desktop', alt: { es: 'Pantalla de bienvenida de Mi Linux Migration con tres cajas: lo que hace, lo que nunca hace y lo que te toca a ti.', en: 'Welcome screen of Mi Linux Migration with three boxes: what it does, what it never does and what is up to you.' }, caption: { es: 'Bienvenida de Migration en Ubuntu 26.04, datos sintéticos. La app está en español de México.', en: 'Migration\'s welcome screen on Ubuntu 26.04, synthetic data. The app is in Mexican Spanish.' } },
+    { src: '/projects/milinux/archivos.webp', width: 930, height: 563, kind: 'screenshot', frame: 'desktop', alt: { es: 'Paso 5 de 11: carpetas y ajustes que se van a respaldar, con interruptores y el tamaño de cada una.', en: 'Step 5 of 11: folders and settings to back up, with switches and the size of each.' }, caption: { es: 'Qué se va a copiar. Lo que no se puede o no se debe copiar se dice, por ejemplo un archivo de sesión del navegador.', en: 'What will be copied. What cannot or should not be copied is stated, for example a browser session file.' } },
+    { src: '/projects/milinux/plan-restauracion.webp', width: 930, height: 563, kind: 'screenshot', frame: 'desktop', alt: { es: 'Plan de restauración: qué se crea, qué ya existe y qué se omite, con la opción de omitir o guardar con otro nombre.', en: 'Restore plan: what is created, what already exists and what is skipped, with the option to skip or save under another name.' }, caption: { es: 'El plan antes de tocar nada. Los archivos que ya existen no se sobrescriben.', en: 'The plan before anything is touched. Files that already exist are not overwritten.' } },
+    { src: '/projects/milinux/verificacion.webp', width: 930, height: 300, kind: 'screenshot', alt: { es: 'Verificación final: «Todo coincide con el respaldo».', en: 'Final verification: "Todo coincide con el respaldo" (everything matches the backup).' }, caption: { es: 'Verificación final: cada archivo restaurado se compara con el respaldo.', en: 'Final verification: every restored file is compared with the backup.' } },
+  ],
+  limitations: {
+    es: [
+      'Migration es una Release Candidate privada: sin publicar, sin usuarios, sin descargas ni testimonios.',
+      'Solo se probó en máquinas virtuales con datos sintéticos. No está lista para personas todavía; el siguiente paso sería una beta con personas reales.',
+      'Los instaladores de Windows no están firmados: Windows los muestra de «Editor desconocido».',
+      'No hay revisión de seguridad externa; las revisiones fueron internas, hechas por modelos de IA.',
+      'No existe una medición de cuánto tiempo ahorra frente a migrar a mano, así que no lo afirmo.',
+      'OneDrive con archivos solo en la nube, los juegos de Steam y el lector de pantalla siguen como experimentales. Ubuntu 24.04 y Fedora 44 como origen no se probaron.',
+      'milinux.app está en vista previa con lista de espera. La plataforma y Lin son de Christian, y publicar Migration requiere el visto bueno de los dos.',
+    ],
+    en: [
+      'Migration is a private Release Candidate: unpublished, with no users, downloads or testimonials.',
+      'It was only tested in virtual machines with synthetic data. It is not ready for people yet; the next step would be a beta with real people.',
+      'The Windows installers are unsigned: Windows shows them as from an "Unknown publisher".',
+      'There is no external security review; the reviews were internal, done by AI models.',
+      'There is no measurement of how much time it saves compared with moving by hand, so I do not claim it.',
+      'OneDrive with cloud-only files, Steam games and screen-reader use are still experimental. Ubuntu 24.04 and Fedora 44 as a source were not tested.',
+      'milinux.app is a preview with a waitlist. The platform and Lin are Christian\'s, and publishing Migration needs both of our approval.',
+    ],
+  },
+}
+
 export const caseStudies: Partial<Record<ProjectSlug, CaseStudy>> = {
   ardang,
   'lanza-proof': lanzaProof,
   lanza,
+  milinux,
 }
 
 // ─────────────────────────────────────── Notas de los proyectos existentes

@@ -1036,3 +1036,82 @@
   font-weight: 800;
   white-space: nowrap;
 }
+
+/* ---------- Mi Linux: oscuro, lavanda y Lin (sus cian y naranja viven solo en el dibujo) ---------- */
+.cover[data-cover='milinux'] {
+  background: #0b0b0d;
+  color: #f5f5f7;
+  font-family: 'Manrope Cover', sans-serif;
+}
+
+.mlRoot {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.mlBrand {
+  position: absolute;
+  inset-inline-start: 7cqw;
+  inset-block-start: 8cqh;
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  font-size: 3.2cqw;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: #d3d5fd;
+}
+
+.mlBrand img {
+  width: 4.4cqw;
+  height: auto;
+}
+
+.mlHead {
+  position: absolute;
+  inset-inline: 7cqw 34cqw;
+  inset-block-start: 21cqh;
+  font-size: 5.8cqw;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.mlPill {
+  position: absolute;
+  inset-inline-start: 7cqw;
+  inset-block-start: 74cqh;
+  padding: 1.5cqw 3.2cqw;
+  border-radius: 99cqw;
+  border: 0.4cqw solid #8b8fe0;
+  color: #d3d5fd;
+  font-size: 3cqw;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mlLin {
+  position: absolute;
+  inset-inline-end: 7cqw;
+  inset-block-end: 6cqh;
+  box-sizing: content-box;
+  width: 22cqw;
+  height: auto;
+  padding: 1.6cqw;
+  background: #1b1b22;
+  border-radius: 3cqw;
+  transform-origin: 50% 100%;
+  animation: mlBob 3.2s var(--ease) infinite;
+}
+
+@keyframes mlBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-2cqw) rotate(1.5deg);
+  }
+}

@@ -2,6 +2,7 @@ export type ProjectSlug =
   | 'ardang'
   | 'lanza-proof'
   | 'lanza'
+  | 'milinux'
   | 'eclipse-rojo'
   | 'gym-zong'
   | 'apigym'
@@ -97,6 +98,27 @@ export const projects: Project[] = [
       ],
     },
     i18nKey: 'lanza',
+  },
+  {
+    slug: 'milinux',
+    accent: '#D3D5FD',
+    accent2: '#8B8FE0',
+    folderGradient: 'linear-gradient(160deg, #2A2A33 0%, #16161A 55%, #0B0B0D 100%)',
+    // Solo se enlaza la plataforma pública: el repositorio de Migration es privado.
+    links: [{ kind: 'live', href: 'https://milinux.app' }],
+    stack: ['Next.js', 'TypeScript', 'Rust', 'Tauri 2', 'Svelte'],
+    team: 'Christian Estrada',
+    assets: {
+      cover: '/projects/milinux/bienvenida.webp',
+      images: [
+        '/projects/milinux/bienvenida.webp',
+        '/projects/milinux/archivos.webp',
+        '/projects/milinux/plan-restauracion.webp',
+        '/projects/milinux/verificacion.webp',
+      ],
+      logo: '/projects/milinux/logo.svg',
+    },
+    i18nKey: 'milinux',
   },
   {
     slug: 'eclipse-rojo',

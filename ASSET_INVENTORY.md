@@ -46,6 +46,9 @@ Las imágenes se generaron con la cuenta de pago de Diego. Las condiciones de us
 | `public/projects/lanza/{en-movil,diagnostico-movil}.webp` | Captura propia del sitio publicado, 390×844 a 2x | Públicos | |
 | `public/projects/lanza/antes-despues.webp` | Montaje del paquete de revisión de Lanza (`lanza-release-review/antes-despues/`), 2880×970 | Públicos | Mismo tamaño de ventana antes y después |
 | `public/projects/lanza-proof/{informe-lanza,lighthouse-lanza}.webp` | Ya publicadas por Lanza en su sitio (`/casos/`) | Informe de un build local, sin datos personales | 880 px de ancho |
+| `public/projects/milinux/{bienvenida,archivos,plan-restauracion,verificacion}.webp` | Capturas reales de Mi Linux Migration (`design/app-renders/real/` de milinux-migration: 01, 07, 14 y 16), recortadas el borde negro de la ventana (930×563; la última 930×300) | Sintéticos (carpetas Documents y Pictures de prueba, destino `root`); sin rutas ni nombres personales | Se ve `logins.json` como ejemplo de archivo que no se copia |
+| `public/projects/milinux/logo.svg` | Logo de Mi Linux en lavanda, del kit de marca (`assets/logo/mi-linux-logo-lavanda.svg`) | Arte de Christian Estrada | Se usa con su permiso; no está bajo licencia abierta |
+| `src/assets/lin/{idle,happy,thinking,success,error}.svg` y `NOTICE.md` | Lin, la mascota de Mi Linux, del kit de marca (copiados tal cual) | Arte de Christian Estrada | Se usa con su permiso por escrito (11 dic 2026). No está bajo MPL-2.0 ni CC0; no se reutiliza fuera de Mi Linux. Solo `idle` y `happy` se muestran hoy. Las tipografías de Mi Linux no se usan ni se copian |
 
 Los activos de los cinco proyectos anteriores (Eclipse Rojo, Gym Zong, ApiGym, iMoney, CATSTORE) no cambiaron.
 

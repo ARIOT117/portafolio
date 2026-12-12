@@ -1,6 +1,6 @@
 # Portafolio de Diego Esparza (ARIOT117)
 
-Sitio personal publicado en https://ariot117.vercel.app. Muestra ocho proyectos como carpetas sobre una mesa de trabajo. Tres de ellos (ARDANG, Lanza Proof y Lanza) tienen caso de estudio completo. Está en español y en inglés, con el inglés en `/en`.
+Sitio personal publicado en https://ariot117.vercel.app. Muestra nueve proyectos como carpetas sobre una mesa de trabajo. Cuatro de ellos (ARDANG, Lanza Proof, Lanza y Mi Linux) tienen caso de estudio completo. Está en español y en inglés, con el inglés en `/en`.
 
 ## Correr el proyecto
 
@@ -32,14 +32,15 @@ Carpetas que conviene conocer:
 | `src/content/` | Textos y datos: proyectos, casos de estudio (`cases.ts`), perfil y método (`home.ts`), constancias y contacto. Todo texto visible está aquí en ES y EN. |
 | `src/i18n/` | Idioma según la URL (`/en` o sin prefijo) y textos de la interfaz. |
 | `src/components/Intro/` | La intro de plano de taller. |
-| `src/components/layouts/` | Un layout por proyecto. `CaseLayout` sirve a los tres casos de estudio. |
+| `src/components/layouts/` | Un layout por proyecto. `CaseLayout` sirve a los cuatro casos de estudio. |
 | `src/components/case/` | Piezas de los casos: ficha, decisiones, retos, límites, diagrama, galería. |
+| `src/components/Lin/` | Lin, la mascota de Mi Linux: cruza la home una vez por visita, se oculta desde el Footer y saluda en su caso. Arte en `src/assets/lin/` (con permiso de Christian Estrada; ver `NOTICE.md`). |
 | `src/components/motion/` | `ScrollScene` y `Build`, las entradas al hacer scroll. |
 | `public/projects/<slug>/` | Capturas e imágenes de cada proyecto. |
 
 ## Rutas y SEO
 
-Hay 18 rutas con HTML propio: la home y los ocho proyectos (`/p/<slug>`), en español y en inglés. El plugin `seoPages` de `vite.config.ts` escribe un `index.html` por ruta al terminar el build, con título, descripción, canonical, hreflang y Open Graph, y genera `sitemap.xml`. La home lleva además JSON-LD de tipo Person.
+Hay 20 rutas con HTML propio: la home y los nueve proyectos (`/p/<slug>`), en español y en inglés. El plugin `seoPages` de `vite.config.ts` escribe un `index.html` por ruta al terminar el build, con título, descripción, canonical, hreflang y Open Graph, y genera `sitemap.xml`. La home lleva además JSON-LD de tipo Person.
 
 `vercel.json` reescribe esas rutas a su HTML. Si agregas un proyecto, súmalo a la lista de slugs de `vercel.json`; una prueba falla si la lista no coincide con `src/content/projects.ts`.
 

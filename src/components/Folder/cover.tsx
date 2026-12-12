@@ -4,6 +4,7 @@ import { gymZongKit, type Project } from '../../content/projects'
 import { useT } from '../../i18n/context'
 import styles from './covers.module.css'
 import Picture from '../Picture'
+import linIdle from '../../assets/lin/idle.svg'
 
 let framesPromise: Promise<string[]> | null = null
 let framesCache: string[] | null = null
@@ -47,6 +48,8 @@ const L = {
   axe: { es: 'axe · 0 violaciones', en: 'axe · 0 violations' } satisfies Bi,
   headline: { es: 'Software entregado con comprobante.', en: 'Software delivered with proof.' } satisfies Bi,
   assess: { es: 'Diagnóstico de IA', en: 'AI assessment' } satisfies Bi,
+  mlHead: { es: 'Lin te ayuda a elegir Linux. La mudanza lleva tus archivos.', en: 'Lin helps you pick Linux. The move carries your files.' } satisfies Bi,
+  mlPill: { es: 'Migration · RC privada', en: 'Migration · private RC' } satisfies Bi,
 }
 
 type Props = { project: Project; srcs: string[]; eager?: boolean }
@@ -306,6 +309,21 @@ function LanzaCover() {
   )
 }
 
+function MiLinuxCover({ logo }: { logo?: string }) {
+  const { lang } = useT()
+  return (
+    <span className={styles.mlRoot}>
+      <span className={styles.mlBrand}>
+        {logo && <img src={logo} alt="" width={309} height={363} loading="lazy" decoding="async" draggable={false} />}
+        MI LINUX
+      </span>
+      <span className={styles.mlHead}>{L.mlHead[lang]}</span>
+      <span className={styles.mlPill}>{L.mlPill[lang]}</span>
+      <img className={styles.mlLin} src={linIdle} alt="" width={220} height={250} draggable={false} />
+    </span>
+  )
+}
+
 /**
  * Contenido de la hoja: lo usan la hoja de la carpeta y la hoja que vuela, para que
  * sean idénticas. Todo se mide en cqw/cqh del contenedor, así escala sin deformarse.
@@ -317,6 +335,7 @@ export function CoverArt({ project, srcs, eager }: Props) {
       {project.slug === 'ardang' && <ArdangCover />}
       {project.slug === 'lanza-proof' && <LanzaProofCover />}
       {project.slug === 'lanza' && <LanzaCover />}
+      {project.slug === 'milinux' && <MiLinuxCover logo={project.assets.logo} />}
       {project.slug === 'eclipse-rojo' && <EclipseCover eager={eager} />}
       {project.slug === 'gym-zong' && <GymZongCover eager={eager} />}
       {project.slug === 'apigym' && <ApiGymCover srcs={srcs} eager={eager} />}

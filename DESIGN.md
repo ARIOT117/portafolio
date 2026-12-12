@@ -16,7 +16,7 @@ La renovación es una evolución, no un rediseño. Se conservó lo que ya identi
 | Un solo acento, ultramar `#2a479a` | Un acento único mantiene la jerarquía clara. Sobre el papel da 7.88:1. Cada proyecto aporta su color solo dentro de su vista. |
 | Geist Variable y Geist Mono | Ya estaban optimizadas y cargadas en subconjunto latino. La mono sirve para anotaciones, que el lenguaje nuevo necesita. |
 | Intro de ARIOT117 con decodificación y vuelo de la marca a la Nav (`layoutId="brand"`) | Es la firma del sitio. Se rehizo por dentro, pero la idea es la misma. |
-| Carrusel de carpetas tipo macOS con portada de marca por proyecto | Es la forma de presentar proyectos que ya tenía el sitio. Ahora son 8 carpetas. |
+| Carrusel de carpetas tipo macOS con portada de marca por proyecto | Es la forma de presentar proyectos que ya tenía el sitio. Ahora son 9 carpetas. |
 | `ScrollScene` y `Build`: los elementos se arman al entrar | Es el ritmo de lectura del sitio. Ahora se arman en la franja inferior del visor y ya no se borran al salir. |
 
 ## 2. Dirección "Plano de taller"
@@ -124,12 +124,12 @@ El orden sale de `src/App.tsx` (`Hero`, `FolderGrid`, `Profile`, `Method`, `Cert
 | # | Sección | Id | Pregunta que responde |
 |---|---|---|---|
 | 1 | Hero | `inicio` | ¿Quién es y qué hace? Nombre, rol, ubicación, una línea sobre su trabajo, el premio local de NASA Space Apps 2026, los dos proyectos en los que trabaja ahora (ARDANG 2.0 y Lanza Proof) y dos botones: ver proyectos o contactar. |
-| 2 | Proyectos | `proyectos` | ¿Qué ha construido y en qué estado real está cada cosa? Carrusel de 8 carpetas, controles, chips de acceso directo e índice con estado, tipo y año. |
+| 2 | Proyectos | `proyectos` | ¿Qué ha construido y en qué estado real está cada cosa? Carrusel de 9 carpetas, controles, chips de acceso directo e índice con estado, tipo y año. |
 | 3 | Perfil | `perfil` | ¿Qué sabe hacer y dónde se ve? Cada competencia lleva una línea de evidencia y enlaces a los proyectos que la demuestran. |
 | 4 | Método | `metodo` | ¿Cómo trabaja y cómo controla la calidad? Cinco pasos: leer antes de tocar, una rama por fase, pruebas que intentan romperlo, auditoría independiente y entrega con evidencia. |
 | 5 | Constancias | `constancias` | ¿Hay validación externa? Carpetas de constancias de hackatones, cada una con su diálogo. |
 | 6 | Contacto | `contacto` | ¿Cómo se le escribe? LinkedIn, GitHub y WhatsApp. El correo solo se muestra si hay uno configurado. |
-| 7 | Footer | | Créditos y botón para ver la intro otra vez. |
+| 7 | Footer | | Créditos, el control «Lin: visible / oculto» y el botón para ver la intro otra vez. |
 
 El perfil no usa barras de habilidades. Cada fila lleva una afirmación comprobable y enlaces a los casos.
 
@@ -137,18 +137,19 @@ La Nav marca la sección activa con `aria-current="location"`. Usa un observador
 
 ## 5. Sistema de carpetas y portadas
 
-Hay 8 proyectos en `src/content/projects.ts`. El orden del arreglo es el orden del carrusel, del índice y del botón "Siguiente proyecto". El índice lo rotula "Ordenados por relevancia".
+Hay 9 proyectos en `src/content/projects.ts`. El orden del arreglo es el orden del carrusel, del índice y del botón "Siguiente proyecto". El índice lo rotula "Ordenados por relevancia".
 
 | # | Proyecto | Acento | Estado en el sitio | Evidencia |
 |---|---|---|---|---|
 | 1 | ARDANG | `#D9A441` | En desarrollo, v2.0 | Caso de estudio completo, capturas con bóveda ficticia |
 | 2 | Lanza Proof | `#3F4A12` (con `#C4F24A`) | Herramienta interna, v0.1 | Caso de estudio completo, informe real |
 | 3 | Lanza | `#C4F24A` | En producción | Caso de estudio completo, sitio publicado |
-| 4 | Eclipse Rojo | `#C1440E` | Publicado, premiado | Juego en línea, publicación del premio, constancia |
-| 5 | Gym Zong | `#3DD9B8` | En desarrollo | Vitrina pública, flujos Maestro en emulador |
-| 6 | iMoney | `#FF8A3D` | Demo pública | Demo en Vercel, capturas |
-| 7 | ApiGym | `#3DD9B8` | API fuera de línea | Repositorio público, catálogo de 1,257 ejercicios |
-| 8 | CATSTORE | `#C98A4B` | Proyecto escolar en línea | Sitio y repositorio públicos |
+| 4 | Mi Linux | `#D3D5FD` (con `#8B8FE0`) | Vista previa; Migration en RC privada | Caso de estudio completo, capturas reales con datos sintéticos, plataforma de Christian Estrada |
+| 5 | Eclipse Rojo | `#C1440E` | Publicado, premiado | Juego en línea, publicación del premio, constancia |
+| 6 | Gym Zong | `#3DD9B8` | En desarrollo | Vitrina pública, flujos Maestro en emulador |
+| 7 | iMoney | `#FF8A3D` | Demo pública | Demo en Vercel, capturas |
+| 8 | ApiGym | `#3DD9B8` | API fuera de línea | Repositorio público, catálogo de 1,257 ejercicios |
+| 9 | CATSTORE | `#C98A4B` | Proyecto escolar en línea | Sitio y repositorio públicos |
 
 Criterio: primero los tres que tienen caso de estudio completo, porque son los que tienen más evidencia verificable (pruebas, cifras con su condición de medida, límites por escrito). Después, los que se pueden abrir en línea, ordenados por lo que hay para comprobar. El estado de cada uno se dice con palabras y con un punto de color; el color solo acompaña (`StatusLabel` en `src/components/ProjectIndex/index.tsx`).
 
@@ -158,7 +159,7 @@ El enlace de ApiGym a su API en Railway se quitó porque responde 404. Solo se e
 
 ## 6. Plantilla de caso de estudio
 
-Los tres casos nuevos usan una plantilla de 14 partes. El texto está en `src/content/cases.ts` (`caseStudies`), en español e inglés. Los cinco proyectos anteriores usan `caseNotes`, una versión corta con estado, decisiones, evidencia y límites.
+Los cuatro casos nuevos usan una plantilla de 14 partes. El texto está en `src/content/cases.ts` (`caseStudies`), en español e inglés. Los cinco proyectos anteriores usan `caseNotes`, una versión corta con estado, decisiones, evidencia y límites.
 
 El componente `CaseFlow` (`src/components/case/CaseFlow.tsx`) arma el cuerpo en este orden. `CaseLayout` pone encima `ProjectBasics` y debajo `ProjectClosing`.
 
@@ -230,7 +231,22 @@ La idea es un taller de noche. Fondo `#0a0a0b`, panel `#141416`, tinta `#f2f2ee`
 | Texto del botón sobre lima | `#0a0a0b` sobre `#c4f24a` | 15.22:1 |
 | Azul de apoyo ("demo") sobre fondo | `#7f9bf0` sobre `#0a0a0b` | 7.40:1 |
 
-Todos los pares de texto de los tres casos superan 4.5:1. Estas cifras son un cálculo sobre los valores del CSS, no una auditoría del sitio completo.
+### Mi Linux: oscuro y lavanda
+
+La idea es la identidad de Mi Linux, tomada de su kit de marca (`tokens.css` del kit): fondo `#0b0b0d`, panel `#111114`, tinta `#f5f5f7`, tinta secundaria `#929aab` y lavanda `#d3d5fd` para el botón principal y los acentos. Esquinas de 6 px. No se usan sus tipografías (el permiso no las cubre): el caso usa las del portafolio. Los colores de Lin (cian `#22d3ee` y naranja `#f97316`) viven solo dentro de su dibujo y nunca en botones ni bordes.
+
+| Par | Colores | Contraste |
+|---|---|---|
+| Tinta sobre fondo | `#f5f5f7` sobre `#0b0b0d` | 18.06:1 |
+| Tinta secundaria sobre fondo | `#929aab` sobre `#0b0b0d` | 6.96:1 |
+| Tinta secundaria sobre panel | `#929aab` sobre `#111114` | 6.67:1 |
+| Lavanda sobre fondo | `#d3d5fd` sobre `#0b0b0d` | 13.77:1 |
+| Lavanda 2 sobre fondo | `#8b8fe0` sobre `#0b0b0d` | 6.65:1 |
+| Texto del botón sobre lavanda | `#0b0b0d` sobre `#d3d5fd` | 13.77:1 |
+
+La línea `#34343e` es decorativa, no lleva texto. `DARK_SLUGS` incluye `milinux`.
+
+Todos los pares de texto de los tres primeros casos superan 4.5:1. Estas cifras son un cálculo sobre los valores del CSS, no una auditoría del sitio completo.
 
 La vista de proyecto sabe qué fondos son oscuros: `DARK_SLUGS` en `ProjectView/index.tsx` (`eclipse-rojo`, `apigym`, `imoney`, `ardang`, `lanza`) cambia la barra superior y el botón Volver para que tomen el fondo y la tinta del layout.
 

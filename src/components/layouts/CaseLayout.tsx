@@ -8,6 +8,7 @@ const CASES = {
   ardang: { tone: 'dark', marks: false },
   'lanza-proof': { tone: 'light', marks: true },
   lanza: { tone: 'dark', marks: false },
+  milinux: { tone: 'dark', marks: false },
 } as const
 
 export default function CaseLayout({ project }: { project: Project }) {

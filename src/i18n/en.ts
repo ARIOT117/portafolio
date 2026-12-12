@@ -120,6 +120,16 @@ export const en: Dict = {
     copyright: '© 2026 Diego Esparza · ARIOT117',
     built: 'Built with React, TypeScript and Motion',
   },
+  lin: {
+    on: 'Lin: visible',
+    off: 'Lin: hidden',
+    toggleHint: 'Show or hide Lin, the Mi Linux mascot',
+    button: 'Lin, the Mi Linux mascot. Press to say hi',
+    greeting: 'Hi! I\'m Lin, the Mi Linux assistant. Christian Estrada created me.',
+    viewCase: 'See the case',
+    close: 'Close',
+    say: 'Say hi to Lin',
+  },
   ardang: {
     name: 'ARDANG',
     kicker: 'A local assistant that answers from my notes and shows the evidence',
@@ -166,6 +176,25 @@ export const en: Dict = {
       'Spanish and English with their own routes, sitemap and hreflang.',
       'Deterministic AI assessment: same answers, same result.',
       'In production on Vercel since December 10, 2026.',
+    ],
+  },
+  milinux: {
+    name: 'Mi Linux',
+    kicker: 'Lin helps you choose and install Linux and the move carries your files',
+    summary:
+      'Christian Estrada built the Mi Linux platform, Lin and the brand identity. I built sections of the landing page, changes to the profile and script flow, and Mi Linux Migration, the move: a desktop app that backs up and restores your files in a verified format. Lin appears here with Christian\'s permission.',
+    role: [
+      'Mi Linux Migration: a desktop app in Rust and Tauri 2, with a GUI and a command line',
+      '.milinux backup format, safe restore and tests in virtual machines',
+      'milinux.app landing: hero, scroll cards and the final CTA (July 2026)',
+      'Profile and script flow: Arch Linux, a personal-machine filter and button fixes',
+    ],
+    credits:
+      'Platform, Lin and brand identity: Christian Estrada, who later redid the landing\'s identity. Lin and the brand are used with his permission and are not under an open license.',
+    highlights: [
+      'Lin, Christian\'s AI assistant, generates a post-install script made for you.',
+      'The move backs up and restores files in its own SHA-256 verified format.',
+      'A private Release Candidate, tested only in virtual machines with synthetic data.',
     ],
   },
   eclipseRojo: {

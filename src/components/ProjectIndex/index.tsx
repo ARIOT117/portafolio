@@ -18,6 +18,7 @@ export const chipNames: Record<string, { es: string; en: string }> = {
   ardang: { es: 'ARDANG', en: 'ARDANG' },
   'lanza-proof': { es: 'Lanza Proof', en: 'Lanza Proof' },
   lanza: { es: 'Lanza', en: 'Lanza' },
+  milinux: { es: 'Mi Linux', en: 'Mi Linux' },
   'eclipse-rojo': { es: 'Eclipse Rojo', en: 'Red Eclipse' },
   'gym-zong': { es: 'Gym Zong', en: 'Gym Zong' },
   apigym: { es: 'ApiGym', en: 'ApiGym' },

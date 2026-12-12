@@ -14,6 +14,7 @@ const layoutOf: Record<string, ComponentType<{ project: Project }>> = {
   ardang: CaseLayout,
   'lanza-proof': CaseLayout,
   lanza: CaseLayout,
+  milinux: CaseLayout,
 }
 
 function renderIn(node: React.ReactNode) {

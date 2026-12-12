@@ -52,8 +52,8 @@ export const skills: Skill[] = [
   },
   {
     name: { es: 'Seguridad', en: 'Security' },
-    proof: { es: 'Bloqueo de SSRF y DNS rebinding, filtro de secretos y política de contenido con nonce.', en: 'SSRF and DNS-rebinding blocking, a secret filter and a nonce-based content policy.' },
-    projects: ['lanza-proof', 'ardang', 'lanza'],
+    proof: { es: 'Bloqueo de SSRF y DNS rebinding, filtro de secretos, política de contenido con nonce y restauración por descriptores.', en: 'SSRF and DNS-rebinding blocking, a secret filter, a nonce-based content policy and descriptor-based restore.' },
+    projects: ['lanza-proof', 'ardang', 'lanza', 'milinux'],
   },
   {
     name: { es: 'Apps móviles y de escritorio', en: 'Mobile and desktop apps' },
@@ -62,8 +62,8 @@ export const skills: Skill[] = [
   },
   {
     name: { es: 'Linux y automatización', en: 'Linux and automation' },
-    proof: { es: 'Aislamiento con bubblewrap y systemd, scripts de demo y de auditoría reproducibles.', en: 'Isolation with bubblewrap and systemd, reproducible demo and audit scripts.' },
-    projects: ['lanza-proof', 'ardang'],
+    proof: { es: 'Aislamiento con bubblewrap y systemd, scripts de auditoría reproducibles y una mudanza a Linux probada en máquinas virtuales.', en: 'Isolation with bubblewrap and systemd, reproducible audit scripts and a move-to-Linux tool tested in virtual machines.' },
+    projects: ['lanza-proof', 'ardang', 'milinux'],
   },
   {
     name: { es: 'Diseño de producto e interfaz', en: 'Product and interface design' },
