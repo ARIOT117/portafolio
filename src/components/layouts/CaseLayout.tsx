@@ -1,6 +1,7 @@
 import type { Project } from '../../content/projects'
 import CaseFlow from '../case/CaseFlow'
 import ProjectBasics, { ProjectClosing } from './ProjectBasics'
+import LinGreeting from '../Lin/LinGreeting'
 import styles from './CaseLayout.module.css'
 
 /** Tono de la ficha y marcas del diagrama por caso; los colores viven en CaseLayout.module.css. */
@@ -16,6 +17,7 @@ export default function CaseLayout({ project }: { project: Project }) {
   return (
     <div className={styles.root} data-case={project.slug}>
       <ProjectBasics project={project} tone={tone} className={styles.pb} />
+      {project.slug === 'milinux' && <LinGreeting />}
       <CaseFlow slug={project.slug} marks={marks} />
       <div className={styles.closing}>
         <ProjectClosing project={project} />

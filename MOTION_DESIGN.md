@@ -231,6 +231,20 @@ Con entrada directa, sin carpeta visible o con movimiento reducido: el diálogo 
 | Carpeta (hover o foco) | Se abre con `--k` | 320 ms la carpeta, 850 ms la solapa |
 | Vaivén de la portada al frente | `bob` y `floor` | 3.6 s en bucle |
 
+### Lin (mascota de Mi Linux)
+
+Archivos: `src/components/Lin/`. Es la única animación que cruza la pantalla, y se limita a una vez por visita.
+
+| Dónde | Qué hace | Tiempo |
+|---|---|---|
+| Home (`LinGate` y `Lin`, chunk propio con `lazy()`) | Cruza de izquierda a derecha en una franja baja de 48 a 64 px, con un paso de 2° y 4 px. Solo anima `transform` | 5 s en total; un paso de 460 ms |
+| Cuándo arranca | Con la intro en `done`, 4 s después, con el navegador ocioso, una vez por sesión (`lin-crossed` en `sessionStorage`), con Lin visible y sin proyecto abierto | |
+| Clic o Enter | Se detiene, cambia a la cara contenta y muestra el globo. Escape, «Cerrar» o un clic fuera lo cierran y sigue su camino | |
+| Pestaña oculta | Se pausa (`visibilitychange`) | |
+| Caso `/p/milinux` | Lin estático con «Saludar a Lin»: salta dos veces y muestra el saludo | 600 ms, dos veces |
+
+Movimiento reducido: Lin nunca cruza solo y en el caso el saludo aparece sin salto. El control «Lin: visible / oculto» del Footer guarda la preferencia en `localStorage` (`lin-hidden`). El contenedor usa `pointer-events: none` y `z-index: var(--z-overlay)` (40), por debajo de la Nav y de la vista de proyecto.
+
 ## 8. Tabla de duraciones y curvas
 
 Duraciones (`tokens.css` y `motion.ts`):

@@ -1,0 +1,119 @@
+/* Franja baja fija: no recibe clics salvo Lin y el globo. Bajo la Nav (102) y la vista de proyecto (120). */
+.lane {
+  --lin-h: clamp(48px, 7vw, 64px);
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: var(--lin-h);
+  z-index: var(--z-overlay);
+  pointer-events: none;
+}
+
+.walker {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  transform: translateX(-120%);
+  will-change: transform;
+}
+
+.lin {
+  display: block;
+  height: var(--lin-h);
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: 50% 100%;
+  animation: linStep 0.46s ease-in-out infinite;
+}
+
+.walker[data-paused] .lin {
+  animation-play-state: paused;
+}
+
+.lin:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.lin img {
+  display: block;
+  height: 100%;
+  width: auto;
+  margin-inline: auto;
+}
+
+@keyframes linStep {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+.bubble {
+  position: absolute;
+  inset-block-end: calc(var(--lin-h) + 8px);
+  width: min(260px, calc(100vw - 16px));
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  pointer-events: auto;
+}
+
+.bubble p {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.actions a,
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.actions button {
+  color: var(--color-ink-2);
+}
+
+.bubble:focus-visible,
+.actions a:focus-visible,
+.actions button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lin {
+    animation: none;
+  }
+}

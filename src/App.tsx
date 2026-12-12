@@ -9,6 +9,7 @@ import Hero from './components/Hero'
 import Intro from './components/Intro'
 import { useIntroPhase } from './components/Intro/introStore'
 import { preloadAllLayouts } from './components/layouts'
+import LinGate from './components/Lin/LinGate'
 import Method from './components/Method'
 import Nav from './components/Nav'
 import Profile from './components/Profile'
@@ -81,6 +82,7 @@ export default function App() {
     <OpenProjectContext.Provider value={slug}>
       <Intro />
       <PreloadLayouts />
+      <LinGate projectOpen={slug !== null} />
       <a href="#contenido" className="skip-link" onClick={skipToMain}>
         {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
       </a>

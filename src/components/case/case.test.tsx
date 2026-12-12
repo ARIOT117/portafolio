@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import type { ComponentType } from 'react'
 import { MemoryRouter } from 'react-router'
 import { caseNotes, caseStudies } from '../../content/cases'
@@ -50,6 +50,15 @@ describe.each(Object.entries(caseStudies))('caso %s', (slug, study) => {
       expect(m.width).toBeGreaterThan(0)
       expect(m.height).toBeGreaterThan(0)
     }
+  })
+})
+
+describe('caso milinux', () => {
+  it('pone los créditos de Christian al principio y el saludo de Lin', () => {
+    renderIn(<CaseLayout project={getProject('milinux')!} />)
+    expect(screen.getAllByText(/Christian Estrada/).length).toBeGreaterThan(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Saludar a Lin' }))
+    expect(screen.getByRole('status')).toHaveTextContent('Me creó Christian Estrada.')
   })
 })
 
