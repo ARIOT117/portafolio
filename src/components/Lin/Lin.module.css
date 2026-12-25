@@ -1,0 +1,40 @@
+/* Cuadros de 192x176 (asomada 120x120), 8 por tira. Escala solo entera. */
+.lin {
+  --w: 192px;
+  --h: 176px;
+  --x: 1;
+  flex: none;
+  width: calc(var(--w) * var(--x));
+  height: calc(var(--h) * var(--x));
+  background-repeat: no-repeat;
+  background-size: calc(var(--w) * 8 * var(--x)) calc(var(--h) * var(--x));
+  image-rendering: pixelated;
+  animation: lin 1.6s steps(8) infinite paused;
+}
+
+.lin[data-visible='true'] {
+  animation-play-state: running;
+}
+
+.lin[data-pose='mudanza'] { background-image: url('/projects/milinux/lin/mudanza.png'); }
+.lin[data-pose='error'] { background-image: url('/projects/milinux/lin/error.png'); }
+.lin[data-pose='hola'] { background-image: url('/projects/milinux/lin/hola.png'); animation-duration: 1.2s; }
+.lin[data-pose='codeando'] { background-image: url('/projects/milinux/lin/codeando.png'); animation-duration: 1.2s; }
+.lin[data-pose='asomada'] {
+  --w: 120px;
+  --h: 120px;
+  background-image: url('/projects/milinux/lin/asomada.png');
+  animation-duration: 2.4s;
+}
+
+@keyframes lin {
+  to {
+    background-position: calc(var(--w) * -8 * var(--x)) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lin {
+    animation: none;
+  }
+}

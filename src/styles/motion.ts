@@ -17,7 +17,7 @@ export const duration = {
 export const spring = {
   /** Sensación táctil por defecto: sin rebote visible. */
   soft: { type: 'spring', stiffness: 260, damping: 32, mass: 1 },
-  /** Transformaciones de layout compartido (carpeta a vista). */
+  /** Transformaciones de layout compartido (pantalla a vista). */
   layout: { type: 'spring', stiffness: 220, damping: 30, mass: 1 },
   /** Respuesta rápida para hover y pulsaciones. */
   snappy: { type: 'spring', stiffness: 420, damping: 34, mass: 0.8 },

@@ -1,0 +1,209 @@
+.root {
+  --w: clamp(336px, 40vw, 600px);
+  --pad: clamp(20px, 4.5vw, 64px);
+  --stage-bg: #0a0a0b;
+  background: var(--stage-bg);
+  color: #f2f2f3;
+  padding: 88px var(--pad) 96px;
+  scroll-margin-top: 2.5rem;
+  overflow: clip;
+}
+
+.title {
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.stage {
+  position: relative;
+  height: calc(var(--w) * 0.86);
+  margin: 24px calc(var(--pad) * -1) 0;
+  perspective: calc(var(--w) * 4.3);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage:active {
+  cursor: grabbing;
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: calc(var(--w) * 0.625);
+  margin: calc(var(--w) * -0.42) 0 0 calc(var(--w) * -0.5);
+  transform-style: preserve-3d;
+  /* El plano del anillo no debe tapar el clic de las pantallas */
+  pointer-events: none;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 4px;
+  border-radius: 12px;
+  background: #c9cacf;
+  pointer-events: auto;
+}
+.face:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.sheet,
+.flip {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #111113;
+}
+
+/* La vista de proyecto la oculta mientras la pantalla vuela */
+.face[data-hide] .sheet {
+  visibility: hidden;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+.video[data-on] {
+  opacity: 1;
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+/* El pie saliente y el entrante comparten celda: se cruzan sin mover nada */
+.caption {
+  display: grid;
+  min-width: 0;
+  min-height: 200px;
+  align-content: start;
+}
+.capInner {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.name {
+  font-size: clamp(32px, 4.6vw, 68px);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+.kicker {
+  margin-top: 12px;
+  max-width: 56ch;
+  color: #a6a6ad;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+}
+.open {
+  display: inline-block;
+  margin-top: 16px;
+  padding-block: 4px;
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-decoration-color: #6a6a72;
+  text-underline-offset: 6px;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  flex: none;
+  align-self: center;
+}
+.btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #45454c;
+  border-radius: 50%;
+  transition: background-color var(--duration-fast) var(--ease-out-quart);
+}
+.btn:hover {
+  background: #1f1f23;
+}
+.btn:focus-visible,
+.open:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Móvil: sin anillo; fila con scroll-snap nativo, centrada y con las vecinas asomando */
+.row {
+  display: flex;
+  gap: 10px;
+  margin: 28px calc(var(--pad) * -1) 0;
+  padding: 4px 8vw;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.row::-webkit-scrollbar {
+  display: none;
+}
+.rowItem {
+  flex: 0 0 84vw;
+  scroll-snap-align: center;
+}
+.rowItem .face {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+@media (max-width: 767px) {
+  .root {
+    padding-top: 56px;
+    padding-bottom: 64px;
+  }
+  .foot {
+    margin-top: 20px;
+    margin-bottom: -24px;
+  }
+  .caption {
+    min-height: 196px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video {
+    transition: none;
+  }
+}

@@ -24,7 +24,6 @@ export const en: Dict = {
     skipLabel: 'Skip the intro animation',
   },
   hero: {
-    greeting: "Hi, I'm",
     name: 'Diego Esparza',
     role: 'Software Engineering student. I build complete products: local AI, quality tooling and apps.',
     about: 'Open to full-time roles and freelance projects.',
@@ -34,7 +33,8 @@ export const en: Dict = {
   },
   projects: {
     title: 'Projects',
-    intro: "A selection of things I've built, from games to APIs.",
+    open: 'View project',
+    list: 'All projects',
     close: 'Close',
     back: 'Back',
     backLabel: 'Back to projects',
@@ -326,12 +326,12 @@ export const en: Dict = {
     name: 'CATSTORE · Snacks and Cats',
     kicker: 'A cat cafe website in Chihuahua',
     summary:
-      'A PHP website for a cat cafe in Chihuahua. It has a menu, a location page and a demo shop with accounts, a persistent cart and orders. Each account can upload a private profile photo. It is live on Railway.',
+      'A PHP website for a cat cafe in Chihuahua. It has a menu, a location page and a demo shop. I built accounts, a persistent cart, orders and a private profile photo in PHP and MySQL. The online demo has no server, so those features are not active there.',
     role: ['Software development', 'Database'],
     highlights: [
       'Menu, location and a demo shop.',
-      'Accounts, persistent cart and orders.',
-      'Private profile photo. PHP and MySQL, live on Railway.',
+      'Accounts, persistent cart and orders: in the code, not in the online demo.',
+      'Private profile photo. PHP and MySQL; the online demo is static.',
     ],
   },
 }

@@ -1,5 +1,5 @@
 .root {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 6rem;
   padding-block: 0 var(--space-section);
 }
 
@@ -13,12 +13,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  margin-block-end: var(--space-8);
+  margin-block-end: var(--space-7);
 }
 
 .heading {
   font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
 }
@@ -26,22 +26,83 @@
 .intro {
   font-size: var(--text-lg);
   color: var(--color-ink-2);
-  max-width: 40ch;
+  max-width: 44ch;
 }
 
-/* Dos carpetas lado a lado; en móvil, una bajo otra */
-.row {
+.list {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-ink);
+}
+
+/* Fila grande: texto a la izquierda, la constancia a la derecha */
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(13rem, 34vw, 26rem);
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
+  min-height: 11rem;
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--color-line-strong);
+  text-align: start;
+}
+
+.event {
+  display: block;
+  font-size: clamp(1.75rem, 0.9rem + 3.6vw, 3.75rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.data {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-8) clamp(var(--space-6), 6vw, var(--space-9));
+  gap: var(--space-1) var(--space-6);
+  margin-block-start: var(--space-3);
+  color: var(--color-ink-2);
 }
 
-.item {
-  width: min(100%, 26rem);
+.data > :first-child {
+  color: var(--color-ink);
+  font-weight: var(--weight-medium);
+}
+
+.peek {
+  display: block;
+  transition: transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.peek img {
+  width: 100%;
+  height: auto;
+}
+
+@media (hover: hover) {
+  .row:hover .peek,
+  .row:focus-visible .peek {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 639px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .peek {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) and (hover: none) {
+  .peek {
+    display: block;
+    width: 9rem;
+  }
 }
 
 /* ---------- Diálogo ---------- */

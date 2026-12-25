@@ -1,27 +1,27 @@
 /*
- * Tokens del portafolio. Minimalista premium: papel cálido, tinta casi negra,
- * un solo acento sobrio (ultramar profundo). Cada proyecto aporta su propio
+ * Tokens del portafolio: blanco neutro, tinta casi negra y un solo acento
+ * (ultramar) reservado para foco y enlaces; los botones van en tinta. Cada proyecto aporta su propio
  * color en su vista; aquí solo vive el sistema base.
  */
 :root {
   color-scheme: light;
 
-  /* Color: superficies (neutros teñidos hacia el cálido, sin blanco ni negro puros) */
-  --color-bg: #f8f6f1;
-  --color-surface: #fdfcf9;
-  --color-surface-sunken: #f0ede6;
-  --color-line: #e3dfd5;
-  --color-line-strong: #cfcabd;
+  /* Color: superficies neutras */
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f1f1f2;
+  --color-line: #e4e4e7;
+  --color-line-strong: #cbcbd0;
 
   /* Color: tinta */
-  --color-ink: #16150f;
-  --color-ink-2: #4f4c44;
-  --color-ink-3: #6f6b62; /* >= 4.5:1 sobre --color-bg */
+  --color-ink: #0e0e10;
+  --color-ink-2: #4a4b50;
+  --color-ink-3: #66676d; /* >= 4.5:1 sobre --color-bg */
 
   /* Color: acento único */
   --color-accent: #2a479a;
   --color-accent-hover: #213a82;
-  --color-accent-ink: #fdfcf9; /* texto sobre el acento */
+  --color-accent-ink: #ffffff; /* texto sobre el acento */
   --color-accent-soft: #e6eaf6;
 
   --color-focus: var(--color-accent);
@@ -76,9 +76,9 @@
   --radius-full: 999px;
 
   /* Sombras suaves: offset y desenfoque, teñidas con la tinta */
-  --shadow-sm: 0 1px 2px rgb(22 21 15 / 0.05), 0 2px 6px -2px rgb(22 21 15 / 0.06);
-  --shadow-md: 0 2px 4px rgb(22 21 15 / 0.04), 0 10px 24px -8px rgb(22 21 15 / 0.1);
-  --shadow-lg: 0 4px 8px rgb(22 21 15 / 0.04), 0 24px 48px -16px rgb(22 21 15 / 0.16);
+  --shadow-sm: 0 1px 2px rgb(14 14 16 / 0.05), 0 2px 6px -2px rgb(14 14 16 / 0.06);
+  --shadow-md: 0 2px 4px rgb(14 14 16 / 0.04), 0 10px 24px -8px rgb(14 14 16 / 0.1);
+  --shadow-lg: 0 4px 8px rgb(14 14 16 / 0.04), 0 24px 48px -16px rgb(14 14 16 / 0.16);
 
   /* Movimiento: curvas (espejo de src/styles/motion.ts) */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);

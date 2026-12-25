@@ -8,7 +8,7 @@ import { useT } from '../../i18n/context'
 import { easeOutExpo, useReducedMotionSafe } from '../../styles/motion'
 import { Build, ScrollScene } from '../motion/ScrollScene'
 import CaseNotes from '../case/CaseNotes'
-import ProjectBasics, { ProjectClosing } from './ProjectBasics'
+import { ProjectClosing, ProjectLinks, projectTitleId } from './ProjectBasics'
 import styles from './GymZongLayout.module.css'
 import Picture from '../Picture'
 
@@ -45,7 +45,7 @@ const captions: Bi[] = [
   { es: 'Récords', en: 'Records' },
 ]
 
-const features: { title: Bi; text: Bi; detail?: boolean }[] = [
+const features: { title: Bi; text: Bi }[] = [
   {
     title: { es: 'Sin conexión, con SQLite', en: 'Offline, with SQLite' },
     text: { es: 'Tus datos viven en el teléfono.', en: 'Your data lives on the phone.' },
@@ -57,7 +57,6 @@ const features: { title: Bi; text: Bi; detail?: boolean }[] = [
   {
     title: { es: 'Estadísticas y récords', en: 'Stats and records' },
     text: { es: 'Tu semana y tus mejores marcas.', en: 'Your week and your best marks.' },
-    detail: true,
   },
   {
     title: { es: 'Español y Android primero', en: 'Spanish and Android first' },
@@ -155,10 +154,7 @@ function Screens({ images }: { images: string[] }) {
                     <Picture src={src} sizes="(max-width: 700px) 62vw, 256px" width={1080} height={2400} alt={alt(i)} loading={i < 3 ? 'eager' : 'lazy'} draggable={false} />
                   </div>
                 </div>
-                <figcaption className={styles.caption}>
-                  <span className={styles.num}>{i + 1}</span>
-                  {captions[i]?.[lang]}
-                </figcaption>
+                <figcaption className={styles.caption}>{captions[i]?.[lang]}</figcaption>
               </figure>
             </li>
           ))}
@@ -293,66 +289,49 @@ export default function GymZongLayout({ project }: { project: Project }) {
   const text = useProjectText(project)
   return (
     <div className={styles.page}>
-      {/* ProjectBasics usa display: contents; su CSS reparte cabecera, enlaces y datos en la rejilla */}
-      <ProjectBasics project={project} className={styles.pb} inlineCredits={false} />
-
-      <img
-        className={styles.logo}
-        src="/projects/gym-zong/logo-horizontal.svg"
-        width={400}
-        height={100}
-        alt="Gym Zong"
-      />
-
-      <p className={styles.note}>
-        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <rect x="3.5" y="7" width="9" height="6.5" rx="1.5" />
-          <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
-        </svg>
-        {t.projects.privateRepo} · {L.privateNote[lang]}
-      </p>
-
-      {/* Escritorio: la demo (sticky) queda anclada junto al contenido y sigue reproduciéndose mientras se baja.
-          Ningún ancestro de la columna fija lleva transform ni overflow. */}
-      <div className={styles.demo}>
+      <header role="none" className={styles.hero}>
+        <div className={styles.heroText}>
+          <img className={styles.logo} src="/projects/gym-zong/logo-horizontal.svg" width={400} height={100} alt="Gym Zong" />
+          <h1 id={projectTitleId(project.slug)} tabIndex={-1} className={styles.title}>{text.name}</h1>
+          <p className={styles.kicker}>{text.kicker}</p>
+          <ProjectLinks project={project} className={styles.links} />
+          <p className={styles.note}>
+            {t.projects.privateRepo} · {L.privateNote[lang]}
+          </p>
+        </div>
         <section className={styles.band} aria-label={text.name}>
           <Screens images={project.assets.images} />
         </section>
+      </header>
 
-        <ScrollScene as="section" className={styles.features} aria-labelledby="gz-features">
-          <Build as="h2" id="gz-features" className={styles.featuresTitle}>{L.features[lang]}</Build>
-          <div className={styles.featuresBody}>
-            <ol className={styles.featureList}>
-              {features.map((f, i) => (
-                <Build as="li" key={f.title.en} i={i % 2} className={styles.feature}>
-                  <span className={styles.featureNum} aria-hidden>{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className={styles.featureTitle}>{f.title[lang]}</h3>
-                  <p className={styles.featureText}>{f.text[lang]}</p>
-                </Build>
-              ))}
-            </ol>
-            <Build as="figure" i={1} className={styles.details}>
-              <div className={styles.crops}>
-                <div className={styles.crop} data-shot="stats">
-                  <Picture src="/projects/gym-zong/screen-05.webp" sizes="(min-width: 700px) 400px, 90vw" width={1080} height={2400} alt={L.statsAlt[lang]} loading="lazy" decoding="async" />
-                </div>
-                <div className={styles.crop} data-shot="records">
-                  <Picture src="/projects/gym-zong/screen-06.webp" sizes="(min-width: 700px) 400px, 90vw" width={1080} height={2400} alt={L.recordsAlt[lang]} loading="lazy" decoding="async" />
-                </div>
+      <ScrollScene as="section" className={styles.features} aria-labelledby="gz-features">
+        <Build as="h2" id="gz-features" className={styles.featuresTitle}>{L.features[lang]}</Build>
+        <Build as="p" i={1} className={styles.summary}>{text.summary}</Build>
+        <div className={styles.featuresBody}>
+          <ul className={styles.featureList}>
+            {features.map((f, i) => (
+              <Build as="li" key={f.title.en} i={i % 2} className={styles.feature}>
+                <h3 className={styles.featureTitle}>{f.title[lang]}</h3>
+                <p className={styles.featureText}>{f.text[lang]}</p>
+              </Build>
+            ))}
+          </ul>
+          <Build as="figure" i={1} className={styles.details}>
+            <div className={styles.crops}>
+              <div className={styles.crop} data-shot="stats">
+                <Picture src="/projects/gym-zong/screen-05.webp" sizes="(min-width: 700px) 280px, 45vw" width={1080} height={2400} alt={L.statsAlt[lang]} loading="lazy" decoding="async" />
               </div>
-              <figcaption className={styles.detailCap}>
-                <span className={styles.featureNum} aria-hidden>03</span>
-                {L.detailCaption[lang]}
-              </figcaption>
-            </Build>
-          </div>
-        </ScrollScene>
-      </div>
+              <div className={styles.crop} data-shot="records">
+                <Picture src="/projects/gym-zong/screen-06.webp" sizes="(min-width: 700px) 280px, 45vw" width={1080} height={2400} alt={L.recordsAlt[lang]} loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <figcaption className={styles.detailCap}>{L.detailCaption[lang]}</figcaption>
+          </Build>
+        </div>
+      </ScrollScene>
 
-<CaseNotes slug="gym-zong" tone="light" />
+      <CaseNotes slug="gym-zong" tone="light" />
       <ProjectClosing project={project} className={styles.closing} />
-
-      {text.credits && <p className={styles.credits}>{text.credits}</p>}
     </div>
   )
 }

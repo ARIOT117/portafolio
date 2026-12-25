@@ -1,172 +1,89 @@
+/* Deja asomar Proyectos al final de la primera pantalla */
 .hero {
-  min-height: 100dvh;
   display: flex;
-  padding-block: 5.5rem var(--space-6);
+  min-height: calc(100svh - 9.5rem);
+  padding: 5.5rem clamp(20px, 4.5vw, 64px) var(--space-6);
 }
 
 .inner {
-  width: 100%;
-  max-width: var(--content-max);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-8);
-}
-
-.head {
-  margin-block: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-}
-
-.greeting {
-  font-size: var(--text-xl);
-  color: var(--color-ink-3);
-  margin-block-end: var(--space-3);
+  justify-content: center;
+  width: 100%;
+  container-type: inline-size;
 }
 
 .name {
-  font-size: var(--text-display);
-  font-weight: var(--weight-medium);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-display);
-  max-width: 11ch;
+  margin-inline-start: -0.04em;
+  font-size: clamp(2.5rem, 7cqi, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .role {
+  max-width: 44ch;
   margin-block-start: var(--space-6);
-  max-width: 28ch;
   font-size: var(--text-xl);
   line-height: var(--leading-snug);
   color: var(--color-ink-2);
 }
 
-/* padding y margen negativo: área táctil ≥ 24 px sin mover el diseño */
-.proof {
-  margin-block: calc(var(--space-4) - 0.25rem) -0.25rem;
+.award {
+  margin-block-start: var(--space-4);
   padding-block: 0.25rem;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--color-accent);
-  text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-out-quart);
-}
-
-.proof:hover {
-  color: var(--color-accent-hover);
-}
-
-.proofArrow {
-  transition: transform var(--duration-fast) var(--ease-out-quart);
-}
-
-.proof:hover .proofArrow {
-  transform: translateX(3px);
+  font-weight: var(--weight-medium);
+  text-underline-offset: 6px;
 }
 
 .actions {
-  margin-block-start: var(--space-6);
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   gap: var(--space-3);
+  margin-block-start: var(--space-6);
 }
 
 .primary,
 .secondary {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  height: 3rem;
-  padding-inline: var(--space-5);
-  border-radius: var(--radius-full);
-  font-size: var(--text-base);
+  height: 3.25rem;
+  padding-inline: 1.75rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 6px;
   font-weight: var(--weight-medium);
   text-decoration: none;
-  transition:
-    background-color var(--duration-fast) var(--ease-out-quart),
-    border-color var(--duration-fast) var(--ease-out-quart),
-    transform var(--duration-fast) var(--ease-out-quart);
+  transition: background-color var(--duration-fast) var(--ease-out-quart);
 }
 
 .primary {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  background: var(--color-ink);
+  color: var(--color-bg);
 }
-
 .primary:hover {
-  background: var(--color-accent-hover);
+  background: #2c2c31;
 }
-
-.secondary {
-  border: 1px solid var(--color-line-strong);
-  color: var(--color-ink);
-}
-
 .secondary:hover {
-  border-color: var(--color-ink-3);
+  background: var(--color-surface-sunken);
 }
 
-.primary:active,
-.secondary:active {
-  transform: scale(0.98);
-}
-
-.foot {
-  display: grid;
-  gap: var(--space-3);
-  padding-block-start: var(--space-5);
-  border-top: 1px solid var(--color-line);
-}
-
-.location {
+.where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin-block-start: var(--space-6);
   font-size: var(--text-sm);
   color: var(--color-ink-3);
 }
 
-.about {
-  max-width: 44ch;
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
-}
-
-.now {
-  font-size: var(--text-sm);
-  color: var(--color-ink-2);
-}
-
-.nowLabel {
-  margin-inline-end: var(--space-2);
-  font-size: var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-ink-3);
-}
-
-.now a {
-  display: inline-block;
-  padding-block: 0.25rem;
-  color: var(--color-accent);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
-  text-underline-offset: 0.25em;
-}
-
-.now a:hover {
-  text-decoration-color: currentColor;
-}
-
-@media (min-width: 48rem) {
-  .foot {
-    grid-template-columns: 1fr 1fr;
-    align-items: baseline;
+@media (max-width: 767px) {
+  .hero {
+    min-height: calc(100svh - 8rem);
+    padding-block-start: 4.5rem;
   }
-  .now {
-    grid-column: 1 / -1;
+  .name {
+    font-size: 13cqi;
   }
 }

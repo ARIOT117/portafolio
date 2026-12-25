@@ -20,12 +20,10 @@ export interface ProjectLink {
 
 export interface Project {
   slug: ProjectSlug
-  /** Color principal del proyecto (acento de su carpeta y su vista). */
+  /** Color principal del proyecto (acento de su vista). */
   accent: string
   /** Segundo color opcional (p. ej. el cian de Eclipse Rojo). */
   accent2?: string
-  /** Gradiente sutil de la carpeta. */
-  folderGradient: string
   links: ProjectLink[]
   stack: string[]
   team?: string
@@ -54,7 +52,6 @@ export const projects: Project[] = [
     slug: 'ardang',
     accent: '#D9A441',
     accent2: '#16151A',
-    folderGradient: 'linear-gradient(160deg, #4A463C 0%, #26252B 55%, #16151A 100%)',
     // Repositorio privado: el caso usa capturas con una bóveda ficticia.
     links: [],
     stack: ['Python', 'SQLite FTS5', 'Ollama', 'PySide6', 'whisper.cpp'],
@@ -73,7 +70,6 @@ export const projects: Project[] = [
     slug: 'lanza-proof',
     accent: '#3F4A12',
     accent2: '#C4F24A',
-    folderGradient: 'linear-gradient(160deg, #E4E0D5 0%, #C9C4B6 55%, #A39E90 100%)',
     // Herramienta interna con repositorio privado: sin enlaces públicos.
     links: [],
     stack: ['Node.js', 'TypeScript', 'Playwright', 'Lighthouse', 'axe-core'],
@@ -87,7 +83,6 @@ export const projects: Project[] = [
     slug: 'lanza',
     accent: '#C4F24A',
     accent2: '#0A0A0B',
-    folderGradient: 'linear-gradient(160deg, #34362A 0%, #18190F 55%, #0A0A0B 100%)',
     links: [{ kind: 'live', href: 'https://www.lanzaiacuu.com/' }],
     stack: ['Next.js', 'React', 'TypeScript', 'Zod', 'Playwright'],
     assets: {
@@ -105,7 +100,6 @@ export const projects: Project[] = [
     slug: 'milinux',
     accent: '#D3D5FD',
     accent2: '#8B8FE0',
-    folderGradient: 'linear-gradient(160deg, #2A2A33 0%, #16161A 55%, #0B0B0D 100%)',
     // Solo se enlaza la plataforma pública: el repositorio de Migration es privado.
     links: [{ kind: 'live', href: 'https://milinux.app', label: { es: 'Ver la plataforma de Christian', en: 'See Christian\'s platform' } }],
     stack: ['Rust', 'Tauri 2', 'Svelte', 'Next.js', 'TypeScript'],
@@ -126,7 +120,6 @@ export const projects: Project[] = [
     slug: 'eclipse-rojo',
     accent: '#C1440E',
     accent2: '#2FB8D6',
-    folderGradient: 'linear-gradient(160deg, #E0875A 0%, #C1440E 55%, #8E2F08 100%)',
     links: [
       { kind: 'play', href: 'https://pholis07.github.io/OperacionEclipseRojo/' },
       { kind: 'repo', href: 'https://github.com/Pholis07/OperacionEclipseRojo' },
@@ -144,7 +137,6 @@ export const projects: Project[] = [
     slug: 'gym-zong',
     accent: '#3DD9B8',
     accent2: '#F2A65A',
-    folderGradient: 'linear-gradient(160deg, #8FEAD3 0%, #3DD9B8 55%, #1FA98C 100%)',
     links: [{ kind: 'showcase', href: 'https://github.com/ARIOT117/Gym-Zong-showcase' }],
     stack: ['Expo', 'React Native', 'TypeScript', 'SQLite'],
     assets: {
@@ -158,7 +150,6 @@ export const projects: Project[] = [
     slug: 'imoney',
     accent: '#FF8A3D',
     accent2: '#111112',
-    folderGradient: 'linear-gradient(160deg, #4A3223 0%, #231B16 55%, #111112 100%)',
     // El repositorio es privado: solo se enlaza la demo web pública.
     links: [{ kind: 'demo', href: 'https://imoney-demo.vercel.app' }],
     stack: ['React Native', 'Expo', 'Node.js', 'Express', 'Firestore'],
@@ -173,7 +164,6 @@ export const projects: Project[] = [
     slug: 'apigym',
     accent: '#3DD9B8',
     accent2: '#0B1B20',
-    folderGradient: 'linear-gradient(160deg, #2A4750 0%, #12272D 55%, #0B1B20 100%)',
     // La API en Railway dejó de responder (404) en diciembre de 2026: solo se enlaza el repo.
     links: [{ kind: 'repo', href: 'https://github.com/5-5DE/ApiGym' }],
     stack: ['Node.js', 'JavaScript', 'SVG'],
@@ -189,9 +179,8 @@ export const projects: Project[] = [
   {
     slug: 'catstore',
     accent: '#C98A4B',
-    folderGradient: 'linear-gradient(160deg, #EBC48F 0%, #C98A4B 55%, #9A6530 100%)',
     links: [
-      { kind: 'live', href: 'https://web-production-1899fab5.up.railway.app/' },
+      { kind: 'demo', href: 'https://catstore-puce.vercel.app' },
       { kind: 'repo', href: 'https://github.com/ARIOT117/CATSTORE' },
     ],
     stack: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],

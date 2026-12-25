@@ -1,48 +1,29 @@
 # Diseño de movimiento
 
-Corte: 10 de diciembre de 2026. Rama `renovacion-integral`.
+Corte: 25 de diciembre de 2026. Rama `renovacion-integral`.
 
-Todo lo de este documento sale del código. Archivos principales: `src/styles/motion.ts`, `src/styles/tokens.css`, `src/components/Intro/`, `src/components/motion/ScrollScene.tsx`, `src/components/FolderGrid/`, `src/components/Folder/`, `src/components/case/` y `src/components/ProjectView/`. La librería es `motion/react` (v14); no se añadió ninguna dependencia de animación.
+Todo lo de este documento sale del código. Archivos principales: `src/styles/motion.ts`, `src/styles/tokens.css`, `src/components/Intro/`, `src/components/motion/ScrollScene.tsx`, `src/components/Ring/`, `src/components/case/` y `src/components/ProjectView/`. La librería es `motion/react` (v14); no se añadió ninguna dependencia de animación.
 
 ## 1. Principios
 
-1. Movimiento con propósito. Cada animación hace una de tres cosas: orienta (la marca vuela a la Nav, la hoja sale de su carpeta), construye (los elementos se arman al entrar) o muestra estado (el carrusel avanza, el caption cambia). No hay movimiento decorativo continuo fuera de la portada de la carpeta que está al frente.
+1. Movimiento con propósito. Cada animación hace una de tres cosas: orienta (la marca vuela a la Nav, la pantalla crece hasta ser la página), construye (el anillo se ensambla al llegar) o muestra estado (el carrusel avanza, el caption cambia). El único movimiento continuo es la deriva del anillo, con botón de pausa. En la home solo Hero y Proyectos tienen entrada.
 2. Nunca bloquea. La intro se salta con cualquier gesto, el scroll nunca se desactiva, el carrusel se detiene si el usuario lo toca y ninguna animación espera a que termine otra para dejar leer.
 3. Todo tiene un estado reducido. Con `prefers-reduced-motion: reduce` el contenido aparece ya armado, sin intro, sin carrusel animado y sin vuelos. Ver la sección 9.
-4. Barato en equipos modestos. La intro automática es corta (1 s), se evita el desenfoque en móvil, se pausan las animaciones fuera de pantalla y solo una carpeta usa 3D real.
+4. Barato en equipos modestos. La intro automática es corta (1 s), se evita el desenfoque en móvil, se pausan las animaciones fuera de pantalla y como mucho hay un video montado.
 5. Una sola fuente de tiempos. La línea de tiempo de la intro vive en `INTRO_TIMELINE` y se comparte con el CSS por variables `--t-*`. Las curvas y duraciones viven en `tokens.css` y se espejan en `motion.ts`.
 
 ## 2. Intro
 
 Archivos: `src/components/Intro/index.tsx`, `introStore.ts`, `Scramble.tsx`, `Intro.module.css`.
 
-### Línea de tiempo (modo completo)
+### Modos
 
-Los milisegundos son los de `INTRO_TIMELINE` y se cuentan desde que arranca la intro. Las duraciones salen de `Intro.module.css` y `index.tsx`.
-
-| ms | Qué pasa | Duración |
+| Modo | Qué pasa | Total |
 |---|---|---|
-| 0 | Marcas de registro: las cuatro esquinas se dibujan (`draw`, trazo con `pathLength`) | 900 |
-| 200 | Guías horizontales crecen (`grow`) | 700 |
-| 300 | Rótulos mono de la hoja aparecen (`ARIOT117 · HOJA 01` y coordenadas) | 500 |
-| 900 | ARIOT117 empieza a decodificarse, letra por letra de izquierda a derecha. Cada letra bloquea 120 ms después de la anterior y cicla glifos 260 ms antes de fijarse. La última queda fija a los 2000 ms | hasta 2000 |
-| 1300 | La línea de cota bajo la palabra se dibuja; sus terminales aparecen a los 1900 | 900 |
-| 1900 | La anotación sobre la cota (`8 caracteres · Geist 600`) | 400 |
-| 2200 | Golpe: destello de la capa (`flash`, hasta 0.85 de opacidad), la palabra escala 1 a 1.04 a 1 y un barrido de luz cruza la palabra | 420, 270 y 360 |
-| 2600 | El tracking de la palabra se cierra, de 0.04em a `--tracking-display` | 1000 |
-| 2700 | Primera fila del cajetín; cada fila siguiente llega 300 ms después (2700, 3000, 3300, 3600). Cada texto se decodifica con paso de 18 ms y ciclo de 90 ms | 200 por fila |
-| 3100 | Subrayado azul bajo "Diego Esparza" | 400 |
-| 4400 | Entra el nombre; la cota, sus terminales, las guías y la anotación se retraen | 600 el nombre, 700 las líneas, 400 la anotación |
-| 4800 | Las marcas de registro y los rótulos se desvanecen | 1000 |
-| 5400 | Todo, menos la palabra, se desvanece | 400 |
-| 5800 | Termina la fase `type` (`TYPE_MS`) y empieza el vuelo | |
-| 6200 | La palabra llega a la Nav; la intro termina (`FLY_MS` 400) | 400 |
+| Completo (botón del Footer) | ARIOT117 se decodifica (200 a 1300 ms), se cierra el tracking, entra "Diego Esparza" (1700 ms), se desvanece (2800 ms) y la marca vuela | 3.3 s más 400 ms de vuelo |
+| Corto (primera visita) | Solo decodificación y vuelo | 1 s |
 
-Total de la versión completa: 6.2 s, de los cuales 5.8 s son la fase `type` y 0.4 s el vuelo. Solo se ve al pulsar el botón del Footer.
-
-### Modo corto
-
-`TYPE_MS_SHORT` es 600 ms, más 400 ms de vuelo: 1 s en total. Es la intro automática de la primera visita. En este modo no se dibujan marcas, guías, cota, nombre ni cajetín. La palabra se decodifica desde el primer cuadro (inicio 0, paso 40 ms, ciclo 100 ms) y el golpe cae a los 300 ms. El tracking no se anima.
+Los tiempos viven en `INTRO_TIMELINE`.
 
 ### Cuándo se elige cada modo
 
@@ -86,6 +67,8 @@ El Footer tiene "Ver la intro otra vez" (`Replay intro` en inglés). Llama a `re
 
 ## 3. ScrollScene y Build
 
+Desde diciembre de 2026 solo lo usan las vistas de proyecto; la home no.
+
 Archivo: `src/components/motion/ScrollScene.tsx`.
 
 Cada `<Build>` sigue su propia posición en el visor, no la del bloque. Todo es función del scroll, por lo tanto es reversible, y sale de `MotionValue`s: no hay re-render por fotograma. El scroll de cada contenedor se comparte (un solo listener por contenedor, con conteo de usuarios). El visor puede ser la ventana o un contenedor con `overflow` (la vista de proyecto).
@@ -104,7 +87,7 @@ Reglas:
 - Con un elemento más alto que 0.22 del visor no se aplica desenfoque (rasterizar un desenfoque grande es caro); solo opacidad y movimiento.
 - Lo que ya está a la vista con scroll 0 nace construido.
 - Si la página no llega a tener scroll suficiente para construir lo de abajo, la construcción se comprime al scroll disponible.
-- La variante `line` se dibuja con `scaleX` de 0 a 1 desde la izquierda. La usa la línea de plano del Método.
+- La variante `line` se dibuja con `scaleX` de 0 a 1 desde la izquierda.
 - Se vuelve a medir con `ResizeObserver`, al cambiar el tamaño de la ventana, al cargar y cuando las fuentes están listas.
 
 Por qué no hay salida: la primera versión borraba los elementos al irse por arriba (opacidad, escala y desenfoque). En la revisión se vio que el texto quieto cerca de los bordes se quedaba borroso o a media opacidad mientras nadie hacía scroll, y que axe lo marcaba como falta de contraste. Se quitó el borrado y se comprimió la entrada.
@@ -119,56 +102,23 @@ Modos (`useSceneMode`):
 
 ### Opciones de `Build`
 
-- `blur={false}`: se apaga el desenfoque sobre contenido pesado (el carrusel y las filas del Perfil y del Método).
+- `blur={false}`: se apaga el desenfoque sobre contenido pesado.
 - `line`: variante de línea con `scaleX`.
 
-## 4. Carrusel de carpetas
+## 4. Anillo de proyectos
 
-Archivos: `src/components/FolderGrid/index.tsx`, `src/components/Folder/Folder.module.css`.
+`src/components/Ring/`. Anillo 3D real: radio 1.6 anchos de pantalla, cámara a 4.3 anchos, inclinado 8° para que las traseras asomen. Solo cambian el `transform` del anillo y la opacidad de una capa oscura por cara.
 
-### Geometría
-
-Ocho carpetas en un anillo de 360°, un paso de 45° (`STEP = 360 / N`). El anillo se dibuja en 2D. Cada carpeta recibe un `translate` y un `scale` calculados por JavaScript; la profundidad se emula con escala (la perspectiva de 1500 px del anillo 3D original se pliega en la fórmula) y con opacidad (`0.15 + 0.85 × k^1.6`). Las carpetas del fondo (`cos < -0.3`) pasan a `visibility: hidden` para no pintarse ni componerse. No se usa `rotateY` en el anillo.
-
-### Solo la carpeta del frente usa 3D
-
-La solapa de una carpeta se abre con `rotateX` y `perspective`. Esa composición es cara sin GPU. Por eso, mientras el anillo gira o la carpeta no es la del frente, los atributos `data-moving` y `data-still` aplanan la solapa a `scaleY(0.9659)` (el coseno de 15°), sin perspectiva ni transición. Solo la carpeta exactamente al frente y quieta conserva el 3D real, con su apertura (`rotateX(-15deg - 30deg × k)`, 850 ms). Durante el vuelo a la vista de proyecto (`data-flying`) la carpeta conserva su 3D.
-
-### Rendimiento sin GPU
-
-Medido con Chromium `--disable-gpu` durante la renovación (no hay script de medición en el repo):
-
-| Ancho | Cuadros por segundo |
+| Qué | Cómo |
 |---|---|
-| 1440 px | 56.5 fps |
-| 390 px | 59.7 fps |
-
-Lo que lo hace posible:
-
-- El bucle `requestAnimationFrame` solo corre con la sección en pantalla y la pestaña visible.
-- Fuera de pantalla, `data-offscreen` pausa todas las animaciones CSS de la sección.
-- Las carpetas que no están al frente, o con el anillo en giro, pausan el vaivén y la sombra (`data-still`, `data-moving`).
-- El estado vive en una referencia mutable: no hay re-render por fotograma.
-
-### Tiempos y gestos
-
-| Parámetro | Valor |
-|---|---|
-| Reposo de cada carpeta antes de avanzar | 3500 ms (`DWELL_MS`) |
-| Reposo tras una interacción del usuario | 5500 ms (`USER_DWELL_MS`) |
-| Espera antes de reanudar | 1400 ms (`RESUME_DELAY`) |
-| Giro entre carpetas | Resorte `stiffness 140`, `damping 24`, `mass 1`, sin rebote |
-| Arrastre | 0.32° por píxel, umbral de 6 px, inercia con proyección de 0.22 s y ajuste al paso más cercano |
-| Entrada de las carpetas | Escalonada de 0.09 s; cada una sube 24 px en 0.8 s con `easeOutExpo` |
-| Cambio del pie (nombre y estado) | 0.22 s `easeOutExpo`, 6 px de desplazamiento, sale antes de que entre el siguiente |
-
-El carrusel se detiene con hover del ratón, foco de teclado (`:focus-visible`), arrastre, sección fuera de pantalla, pestaña oculta, el botón de pausa o un proyecto abierto. Un clic en una carpeta lateral la trae al frente; un clic en la del frente abre el proyecto. Un arrastre nunca navega. El anuncio al lector de pantalla (`aria-live`) se activa solo tras una interacción, no con el avance automático.
-
-Hay flechas, un botón de pausa y chips por proyecto como alternativas al arrastre.
-
-### Portadas
-
-Cada portada tiene animaciones propias en `covers.module.css` (bucles de 1.8 s a 70 s). `data-still` y `data-offscreen` las pausan. Con movimiento reducido se apagan.
+| Entrada | Una vez: giro de 110° que desacelera en 1.7 s, con escala de 0.86 a 1 y fundido |
+| Reposo | Deriva lineal de 3.5° a cada lado del frente durante 3.8 s |
+| Avance | 1.35 s con curva de quinto grado que empalma con la velocidad de la deriva (`cyclePose`) |
+| Clic, flechas y arrastre | Salida inmediata y freno suave (0.45 a 1.2 s); el arrastre es 1:1 con inercia |
+| Pausa | Hover sobre una pantalla, foco o botón frenan la deriva poco a poco; un avance empezado termina. Sección fuera de vista, pestaña oculta o diálogo abierto detienen el bucle |
+| Video | Entra a menos de 6.5° del frente y sale a media vuelta |
+| Pie | Cruce de opacidad y desplazamiento; `aria-live` solo tras interactuar |
+| Móvil | Fila con `scroll-snap`, sin anillo |
 
 ## 5. Diagramas y galería
 
@@ -196,23 +146,13 @@ Se dispara con 15 % visible. El marco se revela con `clip-path`, de `inset(0 0 1
 
 Archivo: `src/components/ProjectView/index.tsx`. La home sigue montada debajo del diálogo y queda `inert`. El scroll del documento se bloquea mientras el diálogo está abierto (con compensación del ancho de la barra de scroll) y el visor tiene su propio scroll. El foco pasa al título al abrir; Escape cierra; Tab queda atrapado dentro.
 
-### Vuelo desde la carpeta
+### Vuelo desde el anillo
 
-Solo si el diálogo se abre desde la home (hay `backgroundLocation`) y no hay movimiento reducido. Se mide la hoja de la carpeta y se anima una copia (`flyer`):
-
-1. La carpeta se congela con su pose actual (`data-flying`). La hoja de la carpeta solo se oculta cuando las imágenes de la copia ya están decodificadas.
-2. La copia vuela hasta ocupar la pantalla: 780 ms, curva `cubic-bezier(0.32, 0.72, 0, 1)`.
-3. A la vez sale del panel frontal: `clip-path` en 340 ms con `easeOutExpo`.
-4. A los 440 ms el fondo de la vista aparece por fundido (320 ms).
-5. Al terminar el vuelo, la copia se desvanece (280 ms) y el contenido aparece en 350 ms, con un retraso de 160 ms.
-
-### Salida
-
-El contenido se apaga en 120 ms. La copia reaparece (160 ms), vuelve a la carpeta en 620 ms con la misma curva y se recorta con `clip-path` (300 ms, `easeIn`). El foco regresa a la carpeta (con anillo de foco solo si se cerró con teclado). Hay un límite de seguridad de 1600 ms. Si la ventana o la carpeta cambiaron de tamaño desde que se abrió, la salida es un fundido de 200 ms.
+Solo si se abre desde la pantalla al frente y a la vista, sin movimiento reducido. Una copia de la imagen (o el cuadro actual del video) crece a pantalla completa en 780 ms, `cubic-bezier(0.32, 0.72, 0, 1)`; el fondo aparece a los 440 ms y después el contenido. Al cerrar vuelve a su pantalla en 620 ms y el foco regresa a ella.
 
 ### Sin vuelo
 
-Con entrada directa, sin carpeta visible o con movimiento reducido: el diálogo entra con opacidad de 0 a 1 y escala de 0.985 a 1 en 320 ms (`--duration-base`). Con movimiento reducido, 150 ms y sin escala.
+Entrada directa, enlaces de la lista u otras secciones, o movimiento reducido: fundido con escala de 0.985 a 1 en 320 ms (150 ms y sin escala con movimiento reducido).
 
 ## 7. Otros movimientos
 
@@ -220,26 +160,13 @@ Con entrada directa, sin carpeta visible o con movimiento reducido: el diálogo 
 |---|---|---|
 | Nav | La marca llega volando (`layoutId`); el grupo derecho aparece con fundido | 400 ms y 600 ms (retraso 0.3 s) |
 | Nav, sección activa | Cambio de color del enlace con `aria-current` | 180 ms |
-| Hero | Los elementos suben 14 px | 800 ms, retraso `0.1 + i × 0.08` s |
+| Hero | El bloque sube 18 px una vez | 800 ms |
+| Video de la portada de Lanza | En bucle y sin sonido; se pausa fuera de vista y tiene botón. Con movimiento reducido no arranca solo | |
 | Diálogo de constancias | Fundido del fondo y subida de la tarjeta | 320 ms y 600 ms |
-| Carpeta (hover o foco) | Se abre con `--k` | 320 ms la carpeta, 850 ms la solapa |
-| Vaivén de la portada al frente | `bob` y `floor` | 3.6 s en bucle |
 
 ### Lin (mascota de Mi Linux)
 
-Archivos: `src/components/Lin/` (`LinFigure.tsx`, `LinGreeting.tsx`). Lin vive solo en el caso `/p/milinux` (y `/en/p/milinux`), en su propio chunk con `lazy()`. La home ya no lo monta. Todo es CSS con `transform` y `opacity` sobre grupos del SVG oficial.
-
-| Animación | Qué hace | Tiempo |
-|---|---|---|
-| Idle vivo | Respira (escala 1 a 1.02), parpadea y la antena se mece | 4 s y 2.6 s en bucle |
-| Saludo | Salto y antena que da una vuelta | 0.7 s por salto, 3 saltos |
-| Pensando | Cabeza inclinada 7° y la bolita de la antena pulsa | 0.5 s y 1 s en bucle |
-| Festejo | Salto alto y seis chispas cian y naranja | 0.8 s por salto, 3 saltos |
-| Mareado | Sacudida corta y antena que tambalea | 0.5 s, dos veces |
-| Caminar | Balanceo de 3° y rebote de 6 px | 0.46 s en bucle |
-| Cruce | 1.5 s después de abrir el caso, Lin cruza de izquierda a derecha la franja inferior de la vista, una vez por sesión (`lin-crossed` en `sessionStorage`). `aria-hidden`, `pointer-events: none`, por debajo del botón de cerrar | 5 s |
-
-«Saludar a Lin» es repetible: cada pulsación pasa a la siguiente reacción (saludo, pensando, festejo, mareado) y a su frase en un `<p role="status">`. «Pausar a Lin» (`aria-pressed`) detiene todas las animaciones y cancela el cruce (WCAG 2.2.2). El cruce también se pausa con la pestaña oculta. Con movimiento reducido no hay cruce ni bucles: los botones solo cambian la expresión y la frase.
+Archivos: `src/components/Lin/` y `MilinuxLayout.tsx`. Sprites en pixel art de 8 cuadros animados con `steps(8)`, sin `requestAnimationFrame`: mudanza y error 1.6 s, hola y codeando 1.2 s, asomada 2.4 s. Cada Lin solo se anima mientras está en pantalla (`IntersectionObserver`). «Saludar a Lin» cambia a hola 5 s con una frase en un `<p role="status">`. «Pausar a Lin» (`aria-pressed`) detiene todas (WCAG 2.2.2). Con movimiento reducido queda el primer cuadro. Solo existen en `/p/milinux` y `/en/p/milinux`.
 
 ## 8. Tabla de duraciones y curvas
 
@@ -261,9 +188,8 @@ Curvas:
 | `easeOutQuart` | `(0.25, 1, 0.5, 1)` | Hover, color, dibujo de la intro, destello |
 | `easeInOutQuart` | `(0.76, 0, 0.24, 1)` | Vuelo de la marca, salida del overlay, barrido |
 | Vuelo de la hoja | `(0.32, 0.72, 0, 1)` | Entrada y salida del diálogo de proyecto |
-| Solapa | `(0.3, 1.3, 0.6, 1)` | Apertura de la carpeta (con un rebote leve) |
 
-Resortes definidos en `motion.ts`: `soft` (260, 32, 1), `layout` (220, 30, 1) y `snappy` (420, 34, 0.8). El carrusel usa su propio resorte (140, 24, 1).
+Resortes definidos en `motion.ts`: `soft` (260, 32, 1), `layout` (220, 30, 1) y `snappy` (420, 34, 0.8). El anillo usa su propio bucle (sección 4).
 
 ## 9. Movimiento reducido por componente
 
@@ -271,11 +197,9 @@ Resortes definidos en `motion.ts`: `soft` (260, 32, 1), `layout` (220, 30, 1) y 
 |---|---|
 | Regla global (`global.css`) | `animation-duration` y `transition-duration` a 0.01 ms, una sola iteración y `scroll-behavior: auto` |
 | Intro | No se muestra. El botón de repetir tampoco |
-| Hero | Los elementos no se desplazan (`y: 0`) y usan `reducedTransition` |
+| Hero | El bloque no se desplaza (`y: 0`) y usan `reducedTransition` |
 | `ScrollScene` y `Build` | Modo `static`: sin estilos, el contenido siempre está armado |
-| Carrusel | No se monta. Las carpetas van en una fila estática (`<ul>`), sin giro, sin pausa ni flechas |
-| Carpeta | No se abre en hover ni en foco; sin vaivén ni sombra animada |
-| Portadas | Animaciones apagadas (`animation: none`) |
+| Anillo | Quieto: sin entrada, deriva, giro, video ni botón de pausa. Flechas y clics cambian al instante |
 | Diagrama y galería | Las reglas de movimiento están dentro de `@media (prefers-reduced-motion: no-preference)`: se ve el estado final desde el principio |
 | Diálogo de proyecto | Sin vuelo. Aparece con fundido de 150 ms, sin escala |
 | Diálogo de constancias | Sin animación |
@@ -285,7 +209,7 @@ Resortes definidos en `motion.ts`: `soft` (260, 32, 1), `layout` (220, 30, 1) y 
 | Opción | Decisión | Por qué |
 |---|---|---|
 | GSAP | Descartada | `motion` ya estaba instalada y cubre resortes, `layoutId` y animación imperativa. Sumar otra librería de animación duplicaría peso. |
-| Canvas o WebGL | Descartado | Un lienzo para la intro o el fondo costaría rendimiento en equipos sin GPU. La intro se resolvió con SVG y CSS. El carrusel tuvo anillo 3D y se pasó a 2D por esa razón. |
+| Canvas o WebGL | Descartado | Un lienzo para la intro o el fondo costaría rendimiento en equipos sin GPU. La intro se resolvió con SVG y CSS. El anillo de proyectos usa solo CSS 3D. |
 | Video de fondo o loops | Descartado | Rompería la identidad de papel y costaría rendimiento en equipos sin GPU (`ASSET_INVENTORY.md`). |
 | Partículas | Descartadas | Decoración sin función, con costo continuo de pintura. No dicen nada del trabajo. |
 | Sonido en la intro | Descartado | Obligaba a añadir un control más y peso a la primera carga, para una intro que se ve una vez por sesión (`ASSET_INVENTORY.md`). |

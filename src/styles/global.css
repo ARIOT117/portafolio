@@ -208,3 +208,11 @@ textarea {
 main:focus {
   outline: none;
 }
+
+/* La home y la Nav comparten el margen lateral del hero y del escenario de proyectos */
+#root > header,
+#contenido,
+#contenido + footer {
+  --content-max: none;
+  --gutter: clamp(20px, 4.5vw, 64px);
+}

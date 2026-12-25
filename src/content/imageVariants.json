@@ -508,34 +508,6 @@
       930
     ]
   },
-  "/certificates/eclipse-rojo-mini.webp": {
-    "width": 88,
-    "webp": [],
-    "avif": [
-      88
-    ]
-  },
-  "/certificates/eclipse-rojo-tile.webp": {
-    "width": 404,
-    "webp": [],
-    "avif": [
-      404
-    ]
-  },
-  "/certificates/innova-logo-mini.webp": {
-    "width": 88,
-    "webp": [],
-    "avif": [
-      88
-    ]
-  },
-  "/certificates/innova-logo.webp": {
-    "width": 404,
-    "webp": [],
-    "avif": [
-      404
-    ]
-  },
   "/certificates/innovathon-2026.webp": {
     "width": 1600,
     "webp": [
@@ -548,13 +520,6 @@
       1600
     ]
   },
-  "/certificates/innovathon-cert-mini.webp": {
-    "width": 88,
-    "webp": [],
-    "avif": [
-      88
-    ]
-  },
   "/certificates/space-apps-2026.webp": {
     "width": 1056,
     "webp": [
@@ -565,41 +530,6 @@
       640,
       800,
       1056
-    ]
-  },
-  "/certificates/space-apps-cert-mini.webp": {
-    "width": 88,
-    "webp": [],
-    "avif": [
-      88
-    ]
-  },
-  "/certificates/space-apps-logo-mini.webp": {
-    "width": 88,
-    "webp": [],
-    "avif": [
-      88
-    ]
-  },
-  "/certificates/space-apps-logo.webp": {
-    "width": 404,
-    "webp": [],
-    "avif": [
-      404
-    ]
-  },
-  "/certificates/zumek-icon.webp": {
-    "width": 404,
-    "webp": [],
-    "avif": [
-      404
-    ]
-  },
-  "/certificates/zumek-mini.webp": {
-    "width": 88,
-    "webp": [],
-    "avif": [
-      88
     ]
   }
 }

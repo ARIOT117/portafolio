@@ -17,7 +17,7 @@ export default function Facts({ facts, testing }: { facts: CaseStudy['facts']; t
         ))}
       </ul>
       <Build as="div" i={facts.length}>
-        <h3 className={s.label}>{l.tested}</h3>
+        <h3 className={s.h3}>{l.tested}</h3>
         <p className={s.p}>{testing[lang]}</p>
       </Build>
     </Section>

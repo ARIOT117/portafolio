@@ -8,10 +8,10 @@ import { useIntroPhase } from '../Intro/introStore'
 import styles from './Nav.module.css'
 
 const LABELS = {
-  es: { profile: 'Perfil', method: 'Método' },
-  en: { profile: 'Profile', method: 'Method' },
+  es: { profile: 'Quién soy', method: 'Cómo trabajo' },
+  en: { profile: 'Who I am', method: 'How I work' },
 }
-const SECTIONS = ['proyectos', 'perfil', 'metodo', 'constancias', 'contacto']
+const SECTIONS = ['proyectos', 'perfil', 'constancias', 'metodo', 'contacto']
 
 export default function Nav() {
   const { t, lang, setLang } = useT()
@@ -115,8 +115,8 @@ export default function Nav() {
             {[
               ['proyectos', t.nav.projects, ''],
               ['perfil', LABELS[lang].profile, styles.linkHide],
-              ['metodo', LABELS[lang].method, styles.linkHide],
               ['constancias', t.nav.certificates, ''],
+              ['metodo', LABELS[lang].method, styles.linkHide],
               ['contacto', t.nav.contact, ''],
             ].map(([id, label, cls]) => (
               <Link

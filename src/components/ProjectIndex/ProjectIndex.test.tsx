@@ -26,11 +26,10 @@ beforeEach(() => window.localStorage.setItem('lang', 'es'))
 describe('ProjectIndex', () => {
   it('lista los proyectos en orden con enlace a /p/<slug>', () => {
     renderIndex()
-    const rows = within(screen.getByRole('list', { name: 'Índice' })).getAllByRole('link')
+    const rows = within(screen.getByRole('list', { name: 'Todos los proyectos' })).getAllByRole('link')
     expect(rows).toHaveLength(projects.length)
     rows.forEach((a, i) => {
       expect(a).toHaveAttribute('href', `/p/${projects[i]!.slug}`)
-      expect(a).toHaveTextContent(String(i + 1).padStart(2, '0'))
     })
   })
 
@@ -39,6 +38,6 @@ describe('ProjectIndex', () => {
     expect(screen.getByText('En desarrollo · v2.0')).toBeInTheDocument()
     fireEvent.click(screen.getByText('en'))
     expect(screen.getByText('In development · v2.0')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Index' })).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: 'All projects' })).toBeInTheDocument()
   })
 })

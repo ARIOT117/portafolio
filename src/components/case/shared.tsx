@@ -7,22 +7,22 @@ export const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).jo
 
 const L = {
   es: {
-    status: 'Estado', type: 'Tipo', year: 'Año', code: 'Código',
+    status: 'Estado', type: 'Tipo', year: 'Año', code: 'Código', credits: 'Créditos',
     problem: 'El problema', goal: 'El objetivo', part: 'Mi participación',
     decisions: 'Decisiones', architecture: 'Arquitectura', layer: 'Capa',
-    challenges: 'Desafíos y soluciones', challenge: 'Desafío', solution: 'Solución',
+    challenges: 'Desafíos y soluciones', details: 'Detalles técnicos',
     stack: 'Stack y por qué', facts: 'Resultados verificables', tested: 'Cómo se probó',
     gallery: 'Galería', limits: 'Límites conocidos', sheet: 'Ficha técnica', evidence: 'Evidencia',
-    ai: 'Ilustración generada con IA', enlarge: 'Ampliar imagen', close: 'Cerrar',
+    enlarge: 'Ampliar imagen', close: 'Cerrar', videoPause: 'Pausar video', videoPlay: 'Reproducir video',
   },
   en: {
-    status: 'Status', type: 'Type', year: 'Year', code: 'Code',
+    status: 'Status', type: 'Type', year: 'Year', code: 'Code', credits: 'Credits',
     problem: 'The problem', goal: 'The goal', part: 'My part',
     decisions: 'Decisions', architecture: 'Architecture', layer: 'Layer',
-    challenges: 'Challenges and solutions', challenge: 'Challenge', solution: 'Solution',
+    challenges: 'Challenges and solutions', details: 'Technical details',
     stack: 'Stack and why', facts: 'Verifiable results', tested: 'How it was tested',
     gallery: 'Gallery', limits: 'Known limits', sheet: 'Technical sheet', evidence: 'Evidence',
-    ai: 'AI-generated illustration', enlarge: 'Enlarge image', close: 'Close',
+    enlarge: 'Enlarge image', close: 'Close', videoPause: 'Pause video', videoPlay: 'Play video',
   },
 }
 

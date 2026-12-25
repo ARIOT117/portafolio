@@ -4,7 +4,6 @@ import { getProject, type ProjectSlug } from '../../content/projects'
 import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
 import { localePath } from '../../i18n/localePath'
-import { Build, ScrollScene } from '../motion/ScrollScene'
 import styles from './Profile.module.css'
 
 function ProjectLink({ slug }: { slug: ProjectSlug }) {
@@ -21,41 +20,31 @@ function ProjectLink({ slug }: { slug: ProjectSlug }) {
 export default function Profile() {
   const { lang } = useT()
   return (
-    <ScrollScene as="section" id="perfil" className={styles.root} aria-labelledby="perfil-titulo">
+    <section id="perfil" className={styles.root} aria-labelledby="perfil-titulo">
       <div className={styles.inner}>
+        <h2 id="perfil-titulo" className={styles.title}>
+          {profile.title[lang]}
+        </h2>
         <div className={styles.intro}>
-          <Build as="h2" id="perfil-titulo" className={styles.title}>
-            {profile.title[lang]}
-          </Build>
-          <Build as="p" i={1} className={styles.lead}>
-            {profile.lead[lang]}
-          </Build>
-          <Build as="p" i={2} className={styles.body}>
-            {profile.body[lang]}
-          </Build>
+          <p className={styles.lead}>{profile.lead[lang]}</p>
+          <p className={styles.body}>{profile.body[lang]}</p>
         </div>
-        <div className={styles.skills}>
-          <Build as="header" className={styles.skillsHead}>
-            <h3 className={`mono ${styles.label}`}>{profile.skillsTitle[lang]}</h3>
-            <p className={styles.skillsLead}>{profile.skillsLead[lang]}</p>
-          </Build>
-          <ul className={styles.list}>
-            {skills.map((s, i) => (
-              <Build as="li" key={s.name.es} i={Math.min(i, 5)} blur={false} className={styles.row}>
-                <p className={styles.name}>{s.name[lang]}</p>
-                <p className={styles.proof}>{s.proof[lang]}</p>
-                <ul className={styles.projects}>
-                  {s.projects.map((slug) => (
-                    <li key={slug}>
-                      <ProjectLink slug={slug} />
-                    </li>
-                  ))}
-                </ul>
-              </Build>
-            ))}
-          </ul>
-        </div>
+        <ul className={styles.list}>
+          {skills.map((s) => (
+            <li key={s.name.es} className={styles.row}>
+              <h3 className={styles.name}>{s.name[lang]}</h3>
+              <p className={styles.proof}>{s.proof[lang]}</p>
+              <ul className={styles.projects}>
+                {s.projects.map((slug) => (
+                  <li key={slug}>
+                    <ProjectLink slug={slug} />
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
       </div>
-    </ScrollScene>
+    </section>
   )
 }

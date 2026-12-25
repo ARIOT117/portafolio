@@ -54,10 +54,20 @@ describe('Lin', () => {
   })
 })
 
-describe('carpetas y vista de proyecto', () => {
+const isFront = (slug: string) => folder(slug).hasAttribute('data-front')
+/** La primera pulsación en una pantalla lateral la trae al frente; la segunda abre. */
+function openFromRing(slug: string) {
+  if (!isFront(slug)) fireEvent.click(folder(slug))
+  fireEvent.click(folder(slug))
+}
+
+describe('carrusel y vista de proyecto', () => {
   // Es la primera en cargar los chunks diferidos (visor y layout): bajo carga tarda más que el 1 s por defecto.
-  it('un clic en una carpeta abre el diálogo con el nombre correcto', async () => {
+  it('un clic en la pantalla lateral la trae al frente; otro abre su diálogo', async () => {
     renderAt('/')
+    fireEvent.click(folder('gym-zong'))
+    expect(isFront('gym-zong')).toBe(true)
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     fireEvent.click(folder('gym-zong'))
     const dialog = await screen.findByRole('dialog', { name: 'Gym Zong' }, { timeout: 8000 })
     expect(dialog).toHaveAttribute('aria-modal', 'true')
@@ -65,15 +75,33 @@ describe('carpetas y vista de proyecto', () => {
 
   it('Escape cierra la vista', async () => {
     renderAt('/')
-    fireEvent.click(folder('catstore'))
+    openFromRing('catstore')
     await screen.findByRole('dialog')
     fireEvent.keyDown(window, { key: 'Escape' })
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   })
 
+  it('al cerrar queda el mismo proyecto al frente, con el foco en él', async () => {
+    renderAt('/')
+    openFromRing('imoney')
+    await screen.findByRole('dialog')
+    fireEvent.keyDown(window, { key: 'Escape' })
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    expect(isFront('imoney')).toBe(true)
+    expect(folder('imoney')).toHaveFocus()
+  })
+
+  it('las flechas del carrusel cambian el pie y «Ver proyecto» abre ese proyecto', async () => {
+    renderAt('/')
+    fireEvent.click(screen.getByRole('button', { name: 'Proyecto siguiente' }))
+    expect(isFront('lanza-proof')).toBe(true)
+    fireEvent.click(await screen.findByRole('link', { name: 'Ver proyecto' }))
+    expect(await screen.findByRole('dialog', { name: 'Lanza Proof' })).toBeInTheDocument()
+  })
+
   it('Escape con un visor de imagen abierto no cierra el proyecto', async () => {
     renderAt('/')
-    fireEvent.click(folder('catstore'))
+    openFromRing('catstore')
     const dialog = await screen.findByRole('dialog')
     const lightbox = document.createElement('dialog')
     lightbox.setAttribute('open', '')

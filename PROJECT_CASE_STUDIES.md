@@ -330,11 +330,11 @@ Estos proyectos tienen su propia vista con diseño propio. Su ficha común usa `
 
 ### CATSTORE
 
-- Estado: proyecto escolar en línea. Entrega universitaria en Railway. La tienda es de demostración: no cobra ni envía pedidos reales.
+- Estado: muestra sin servidor en https://catstore-puce.vercel.app. Railway dejó de responder; cuentas, carrito y pedidos están en el código (PHP y MySQL), no en la muestra.
 - Tipo: proyecto escolar. Código: repositorio público.
-- Enlaces: sitio en línea y repositorio.
+- Enlaces: muestra en línea y repositorio.
 - Decisión: el carrito persiste. Se guarda con la cuenta: quien vuelve a iniciar sesión lo encuentra como lo dejó.
-- Evidencia: sitio en línea y repositorio con el código en PHP.
+- Evidencia: muestra en línea y repositorio con el código en PHP.
 - Límite: es una entrega escolar; sirve para demostrar cuentas, carrito y pedidos, no para vender.
 
 ## 5. Criterio de orden

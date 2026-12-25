@@ -40,7 +40,7 @@ describe('Intro (decodificado)', () => {
     replayIntro()
     renderIntro()
     expect(screen.getByText('ARIOT117', { selector: '.sr-only' })).toBeInTheDocument()
-    expect(screen.getByText('Diego Esparza', { selector: '.sr-only' })).toBeInTheDocument()
+    expect(screen.getByText('Diego Esparza')).toBeInTheDocument()
   })
 
   it('al saltar con Escape pasa a done y desmonta la intro', async () => {

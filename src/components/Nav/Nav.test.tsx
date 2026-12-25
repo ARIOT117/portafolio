@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { LangProvider } from '../../i18n/LangProvider'
 import Nav from './index'
@@ -12,7 +12,7 @@ afterEach(() => {
 })
 
 describe('Nav', () => {
-  it('enlaza Perfil y Método', () => {
+  it('enlaza las secciones en el orden de la home', () => {
     render(
       <MemoryRouter>
         <LangProvider>
@@ -20,8 +20,9 @@ describe('Nav', () => {
         </LangProvider>
       </MemoryRouter>,
     )
-    expect(screen.getByText('Perfil').closest('a')).toHaveAttribute('href', '/#perfil')
-    expect(screen.getByText('Método').closest('a')).toHaveAttribute('href', '/#metodo')
+    expect(within(screen.getByRole('navigation', { hidden: true })).getAllByRole('link', { hidden: true }).map((a) => a.getAttribute('href'))).toEqual(
+      ['proyectos', 'perfil', 'constancias', 'metodo', 'contacto'].map((id) => `/#${id}`),
+    )
   })
 
   it('aria-current sigue a la sección activa y se limpia al salir de todas', () => {
@@ -43,7 +44,7 @@ describe('Nav', () => {
         </LangProvider>
       </MemoryRouter>,
     )
-    const link = screen.getByText('Perfil').closest('a')!
+    const link = screen.getByText('Quién soy').closest('a')!
     const entry = (isIntersecting: boolean) => [{ isIntersecting, target: sec }] as unknown as IntersectionObserverEntry[]
     act(() => cb(entry(true), {} as IntersectionObserver))
     expect(link).toHaveAttribute('aria-current', 'location')

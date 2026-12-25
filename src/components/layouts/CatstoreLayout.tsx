@@ -1,8 +1,7 @@
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
-import '../../styles/fonts/fraunces.css'
-import '../../styles/fonts/fraunces-italic.css'
+import '../../styles/fonts/bricolage.css'
 import '../../styles/fonts/inter.css'
 import type { Project } from '../../content/projects'
 import { useProjectText } from '../../content/useProjectText'
@@ -20,23 +19,25 @@ const pick = (lang: Lang, v: { es: string; en: string }) => v[lang]
 /* Textos propios de esta vista (no existen en i18n). */
 const local = {
   featuresTitle: { es: 'Qué tiene', en: 'What it has' },
+  inDemo: { es: 'Funciona en la muestra', en: 'Works in the demo' },
+  needsServer: { es: 'Necesita servidor', en: 'Needs a server' },
   featuresLead: {
-    es: 'Un sitio completo de principio a fin: lo que ve quien visita la cafetería y lo que pasa detrás de una cuenta.',
-    en: 'A site that works end to end: what a visitor to the cafe sees, and what happens behind an account.',
+    es: 'Programado en PHP y MySQL; el código está en el repositorio. La muestra en línea no tiene servidor: cuentas, carrito, pedidos y foto de perfil no están activos.',
+    en: 'Built in PHP and MySQL; the code is in the repository. The online demo has no server: accounts, cart, orders and profile photo are not active.',
   },
   shots: [
     {
       tab: { es: 'Inicio', en: 'Home' },
       alt: {
-        es: 'Inicio de snacks & cats: "Un cafecito. Un antojo. Muchos michis." con un gato negro con moño rosa',
-        en: 'snacks & cats home page: "Un cafecito. Un antojo. Muchos michis." with a black cat wearing a pink bow tie',
+        es: 'Inicio de Snacks & Cats: "Café con gatos en el centro de Chihuahua." con un gato negro con moño rosa sobre fondo terracota',
+        en: 'Snacks & Cats home page: "Café con gatos en el centro de Chihuahua." with a black cat wearing a pink bow tie on a terracotta background',
       },
     },
     {
       tab: { es: 'El menú', en: 'Menu' },
       alt: {
-        es: 'Página El menú: bebidas con café, como latte y capuchino, con precios en pesos mexicanos y categorías a la izquierda',
-        en: 'Menu page: coffee drinks such as latte and cappuccino with prices in Mexican pesos and categories on the left',
+        es: 'Página Menú: categorías arriba y bebidas con café, como latte y capuchino, con precios en pesos mexicanos',
+        en: 'Menu page: categories on top and coffee drinks such as latte and cappuccino with prices in Mexican pesos',
       },
     },
     {
@@ -48,8 +49,8 @@ const local = {
     },
   ],
   mobile: {
-    es: 'Inicio de snacks & cats en un teléfono',
-    en: 'snacks & cats home page on a phone',
+    es: 'Inicio de Snacks & Cats en un teléfono',
+    en: 'Snacks & Cats home page on a phone',
   },
   tablist: { es: 'Páginas del sitio', en: 'Site pages' },
   stageLabel: {
@@ -60,8 +61,8 @@ const local = {
     {
       t: { es: 'El menú', en: 'The menu' },
       d: {
-        es: 'Bebidas con café, sin café, limonadas y antojos, con precios en pesos.',
-        en: 'Coffee drinks, non-coffee drinks, lemonades and treats, priced in pesos.',
+        es: 'Bebidas con café, sin café, frappés, refreshers y limonadas, con precios en pesos.',
+        en: 'Coffee and non-coffee drinks, frappés, refreshers and lemonades, priced in pesos.',
       },
     },
     {
@@ -74,33 +75,33 @@ const local = {
     {
       t: { es: 'Tiendita', en: 'Shop' },
       d: {
-        es: 'Productos para tu gato: alimento, juguetes y premios, con buscador.',
-        en: 'Products for your cat: food, toys and treats, with a search bar.',
+        es: 'Productos para tu gato: alimento, juguetes y premios, con buscador y filtros.',
+        en: 'Products for your cat: food, toys and treats, with search and filters.',
       },
     },
     {
       t: { es: 'Cuentas', en: 'Accounts' },
-      d: { es: 'Registro e inicio de sesión desde Acceder.', en: 'Sign up and sign in from Acceder.' },
+      d: { es: 'Registro e inicio de sesión.', en: 'Sign up and sign in.' },
     },
     {
       t: { es: 'Carrito persistente', en: 'Persistent cart' },
-      d: { es: 'El carrito se guarda al iniciar sesión.', en: 'The cart is saved once you sign in.' },
+      d: { es: 'Se guarda con la cuenta.', en: 'Saved with the account.' },
     },
     {
       t: { es: 'Mis pedidos', en: 'My orders' },
-      d: { es: 'Cada compra queda guardada en la cuenta.', en: 'Each purchase is saved to the account.' },
+      d: { es: 'Historial de compras de prueba.', en: 'History of test purchases.' },
     },
     {
       t: { es: 'Foto de perfil privada', en: 'Private profile photo' },
-      d: { es: 'Cada cuenta sube la suya y solo se ve desde ella.', en: 'Each account uploads its own and it stays private.' },
+      d: { es: 'Solo se ve desde la cuenta que la sube.', en: 'Visible only to the account that uploads it.' },
     },
   ],
 } as const
 
-const URL_TEXT = 'web-production-1899fab5.up.railway.app'
+const URL_TEXT = 'catstore-puce.vercel.app'
 
 export default function CatstoreLayout({ project }: { project: Project }) {
-  const { t, lang } = useT()
+  const { lang } = useT()
   const text = useProjectText(project)
   const [brand, ...rest] = text.name.split('·')
   const sub = rest.join('·').trim()
@@ -121,13 +122,12 @@ export default function CatstoreLayout({ project }: { project: Project }) {
   return (
     <div
       className={styles.page}
-      style={{ '--pb-ink': '#322f25', '--pb-ink-2': '#55513f', '--pb-ink-3': '#6b6753', '--pb-line': '#ddd3c0', '--pb-bg': '#f8f3e9', '--pb-accent': '#b04a2c' } as CSSProperties}
+      style={{ '--pb-ink': '#231d19', '--pb-ink-2': '#55513f', '--pb-ink-3': '#6b6753', '--pb-line': '#ddd3c0', '--pb-bg': '#faf8f4', '--pb-accent': '#a93f2a' } as CSSProperties}
     >
       <ScrollScene as="section" className={styles.hero}>
         <div className={styles.heroText}>
-          <Build as="p" className={styles.kicker}>{text.kicker}</Build>
           <Build as="h1" i={1} id={projectTitleId(project.slug)} tabIndex={-1} className={styles.title}>
-            <span className={styles.brand}>{brand?.trim()}</span>
+            {brand?.trim()}
             {sub && (
               <>
                 {/* Espacios como nodos de texto (el título es flex, no se ven) para que el nombre accesible sea "CATSTORE · Snacks and Cats" */}
@@ -137,8 +137,11 @@ export default function CatstoreLayout({ project }: { project: Project }) {
               </>
             )}
           </Build>
-          <Build as="p" i={2} className={styles.summary}>{text.summary}</Build>
-          <ProjectLinks project={project} build={3} />
+          <div className={styles.intro}>
+            <Build as="p" i={2} className={styles.kicker}>{text.kicker}</Build>
+            <Build as="p" i={2} className={styles.summary}>{text.summary}</Build>
+            <ProjectLinks project={project} build={3} />
+          </div>
         </div>
 
         <Build i={2}>
@@ -168,11 +171,6 @@ export default function CatstoreLayout({ project }: { project: Project }) {
           </div>
           <figure className={styles.browser}>
             <div className={styles.bar} aria-hidden>
-              <span className={styles.dots}>
-                <i />
-                <i />
-                <i />
-              </span>
               <span className={styles.url}>
                 <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="2.5" y="5.5" width="7" height="5" rx="1" />
@@ -186,7 +184,7 @@ export default function CatstoreLayout({ project }: { project: Project }) {
                 <Picture
                   key={src}
                   className={styles.screen}
-                  sizes="(min-width: 62rem) 640px, 100vw"
+                  sizes="(min-width: 62rem) 76rem, 100vw"
                   data-active={active === i}
                   src={src}
                   alt={pick(lang, local.shots[i]!.alt)}
@@ -212,44 +210,29 @@ export default function CatstoreLayout({ project }: { project: Project }) {
             <h2 id="catstore-features" className={styles.h2}>{pick(lang, local.featuresTitle)}</h2>
             <p className={styles.lead}>{pick(lang, local.featuresLead)}</p>
           </Build>
-          <ol className={styles.featureList}>
-            {local.features.map((f, i) => (
-              <ScrollScene as="li" key={f.t.es}>
-                <Build className={styles.feature}>
-                  <span className={styles.num} aria-hidden>{String(i + 1).padStart(2, '0')}</span>
-                  <span className={styles.fTitle}>{pick(lang, f.t)}</span>
-                  <span className={styles.fDesc}>{pick(lang, f.d)}</span>
-                </Build>
-              </ScrollScene>
-            ))}
-          </ol>
+          {[
+            { title: local.inDemo, items: local.features.slice(0, 3) },
+            { title: local.needsServer, items: local.features.slice(3) },
+          ].map((g, i) => (
+            <Build key={g.title.es} i={i}>
+              <h3 className={styles.h3}>{pick(lang, g.title)}</h3>
+              <dl className={styles.featureList}>
+                {g.items.map((f) => (
+                  <div key={f.t.es}>
+                    <dt>{pick(lang, f.t)}</dt>
+                    <dd>{pick(lang, f.d)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Build>
+          ))}
         </div>
       </ScrollScene>
 
-      <ScrollScene as="section" className={styles.basics}>
-        <div className={styles.basicsInner}>
-          <Build>
-            <h2 className={styles.label}>{t.projects.role}</h2>
-            <ul className={styles.roles}>
-              {text.role.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-          </Build>
-          <Build i={1}>
-            <h2 className={styles.label}>{t.projects.stack}</h2>
-            <ul className={styles.chips}>
-              {project.stack.map((s) => (
-                <li key={s} className={styles.chip}>{s}</li>
-              ))}
-            </ul>
-          </Build>
-        </div>
-<CaseNotes slug="catstore" tone="light" />
-        <div className={styles.closingWrap}>
-          <ProjectClosing project={project} />
-        </div>
-      </ScrollScene>
+      <CaseNotes slug="catstore" tone="light" />
+      <div className={styles.closingWrap}>
+        <ProjectClosing project={project} />
+      </div>
     </div>
   )
 }

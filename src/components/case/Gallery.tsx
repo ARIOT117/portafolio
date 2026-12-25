@@ -3,7 +3,7 @@ import type { CaseMedia } from '../../content/cases'
 import { Build } from '../motion/ScrollScene'
 import Picture from '../Picture'
 import s from './case.module.css'
-import { Section, cx, useL, useSeen } from './shared'
+import { Section, useL, useSeen } from './shared'
 
 const isWide = (m: CaseMedia) => m.width / m.height > 2.5
 
@@ -33,7 +33,7 @@ interface MediaFigureProps {
 }
 
 /** Una imagen del caso en su marco, con pie y visor a tamaño completo. */
-function MediaFigure({ media, sizes, eager, marks, i = 0 }: MediaFigureProps) {
+export function MediaFigure({ media, sizes, eager, marks, i = 0 }: MediaFigureProps) {
   const { lang, l } = useL()
   const stageRef = useRef<HTMLDivElement>(null)
   const dlg = useRef<HTMLDialogElement>(null)
@@ -67,7 +67,6 @@ function MediaFigure({ media, sizes, eager, marks, i = 0 }: MediaFigureProps) {
             />
             <span className="sr-only">({l.enlarge})</span>
           </button>
-          {media.kind === 'illustration' && <span className={s.ai}>{l.ai}</span>}
         </div>
       </div>
       <figcaption className={s.figcap}>{media.caption[lang]}</figcaption>
@@ -86,15 +85,6 @@ function MediaFigure({ media, sizes, eager, marks, i = 0 }: MediaFigureProps) {
         )}
       </dialog>
     </Build>
-  )
-}
-
-/** Imagen principal del caso, grande. */
-export function HeroMedia({ media, marks }: { media: CaseMedia; marks?: boolean }) {
-  return (
-    <div className={cx(s.sec, s.wide)}>
-      <MediaFigure media={media} marks={marks} eager sizes="(min-width: 768px) min(92vw, 76rem), 100vw" />
-    </div>
   )
 }
 

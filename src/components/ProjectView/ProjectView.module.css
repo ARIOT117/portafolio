@@ -11,16 +11,20 @@
   inset: 0;
 }
 
-/* La hoja que vuela: lleva la portada con object-fit, sin deformarse al crecer */
+/* La pantalla que vuela: la imagen va con object-fit, sin deformarse al crecer */
 .flyer {
   position: fixed;
   overflow: hidden;
-  box-shadow: 0 1px 3px rgb(22 21 15 / 0.12);
+  background: #111113;
+  box-shadow: 0 1px 3px rgb(14 14 16 / 0.12);
   will-change: left, top, width, height;
 }
 
-.flyerLight {
-  background: var(--color-surface-sunken);
+.frame {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 
 .content {
@@ -105,13 +109,21 @@
 }
 
 .lang button {
-  min-width: 2rem;
+  position: relative;
+  min-width: 2.5rem;
   min-height: 1.75rem;
   padding-inline: var(--space-2);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: inherit;
+}
+
+/* Área táctil de 44 px de alto sin agrandar la marca */
+.lang button::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem 0;
 }
 
 .lang button:hover,
@@ -165,13 +177,11 @@
 
   .close {
     inset-block-start: var(--space-3);
-    min-height: 2.5rem;
     padding-inline: var(--space-3) var(--space-4);
   }
 
   .lang {
     inset-block-start: var(--space-3);
-    min-height: 2.5rem;
   }
 }
 

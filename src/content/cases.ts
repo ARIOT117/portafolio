@@ -51,8 +51,7 @@ export interface CaseMedia {
   height: number
   alt: Bi<string>
   caption: Bi<string>
-  /** `illustration` = imagen generada con IA, siempre rotulada como tal. */
-  kind: 'screenshot' | 'illustration' | 'report'
+  kind: 'screenshot' | 'report'
   /** Encuadre de teléfono para capturas verticales. */
   frame?: 'desktop' | 'phone'
 }
@@ -189,7 +188,6 @@ const ardang: CaseStudy = {
     { src: '/projects/ardang/codigo.webp', width: 1440, height: 900, kind: 'screenshot', frame: 'desktop', alt: { es: 'ARDANG citando líneas de su propio código fuente como evidencia.', en: 'ARDANG citing lines of its own source code as evidence.' }, caption: { es: 'Las fichas también citan código, con archivo y rango de líneas.', en: 'Cards cite code too, with file and line range.' } },
     { src: '/projects/ardang/memoria.webp', width: 1440, height: 900, kind: 'screenshot', frame: 'desktop', alt: { es: 'Vista de memoria de ARDANG con una nota guardada a pedido.', en: 'ARDANG memory view with one note saved on request.' }, caption: { es: 'Memoria: solo lo que pedí recordar.', en: 'Memory: only what I asked it to remember.' } },
     { src: '/projects/ardang/estado.webp', width: 1440, height: 900, kind: 'screenshot', frame: 'desktop', alt: { es: 'Vista de estado: modelo local, host en loopback e índice.', en: 'Status view: local model, loopback host and index.' }, caption: { es: 'Estado: el modelo responde en 127.0.0.1, con 87 notas y 1,148 fragmentos indexados.', en: 'Status: the model answers on 127.0.0.1, with 87 notes and 1,148 chunks indexed.' } },
-    { src: '/projects/ardang/ambiente.webp', width: 1280, height: 720, kind: 'illustration', alt: { es: 'Ilustración: fichas de papel y un cuaderno bajo una lámpara de lectura.', en: 'Illustration: paper index cards and a notebook under a reading lamp.' }, caption: { es: 'Imagen ilustrativa generada con IA. No es una captura del producto.', en: 'Illustrative image generated with AI. Not a product screenshot.' } },
   ],
   limitations: {
     es: [
@@ -311,7 +309,6 @@ const lanzaProof: CaseStudy = {
   media: [
     { src: '/projects/lanza-proof/informe-lanza.webp', width: 880, height: 720, kind: 'report', alt: { es: 'Informe de revisión de Lanza Proof: resumen, enlaces verificados y tabla de Lighthouse.', en: 'Lanza Proof review report: summary, verified links and Lighthouse table.' }, caption: { es: 'Informe real de la candidata de Lanza (build local). Avisa que la revisión manual queda fuera.', en: 'Real report for the Lanza candidate (local build). It states that manual review is out of scope.' } },
     { src: '/projects/lanza-proof/lighthouse-lanza.webp', width: 880, height: 416, kind: 'report', alt: { es: 'Tabla de Lighthouse de una corrida de Lanza Proof.', en: 'Lighthouse table from a Lanza Proof run.' }, caption: { es: 'Una de esas auditorías, sobre el build local: mediana de 5 corridas. La hoja de entrega cita otra del mismo código (99 y 123 ms).', en: 'One of those audits, on the local build: median of 5 runs. The delivery sheet cites another one of the same code (99 and 123 ms).' } },
-    { src: '/projects/lanza-proof/ambiente.webp', width: 1280, height: 720, kind: 'illustration', alt: { es: 'Ilustración: pruebas de imprenta con marcas de registro y una lupa sobre una mesa de luz.', en: 'Illustration: printed proofs with registration marks and a loupe on a light table.' }, caption: { es: 'Imagen ilustrativa generada con IA. No es una captura del producto.', en: 'Illustrative image generated with AI. Not a product screenshot.' } },
   ],
   limitations: {
     es: [
@@ -664,12 +661,12 @@ export const caseNotes: Partial<Record<ProjectSlug, CaseNotes>> = {
       ],
     },
     evidence: {
-      es: ['Sitio en línea.', 'Repositorio público con el código en PHP.'],
-      en: ['Live site.', 'Public repository with the PHP code.'],
+      es: ['Muestra estática en línea, sin servidor: menú, catálogo, buscador y filtros.', 'Repositorio público con el código en PHP.'],
+      en: ['Static demo online, without a server: menu, catalog, search and filters.', 'Public repository with the PHP code.'],
     },
     limitations: {
-      es: ['Es una entrega escolar: la tienda sirve para demostrar cuentas, carrito y pedidos, no para vender.'],
-      en: ['It is a school assignment: the shop demonstrates accounts, cart and orders; it does not sell anything.'],
+      es: ['Es una entrega escolar: la tienda es de demostración, no vende.', 'En la muestra pública no hay servidor: cuentas, carrito y pedidos no están activos.'],
+      en: ['It is a school assignment: the shop is a demo and does not sell anything.', 'The public demo has no server: accounts, cart and orders are not active.'],
     },
   },
 }

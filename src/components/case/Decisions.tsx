@@ -5,20 +5,18 @@ import { Section, useL } from './shared'
 
 export type DecisionItem = { title: string; why: string }
 
-/** Lista numerada editorial; también la usa CaseNotes. */
-export function DecisionList({ items }: { items: DecisionItem[] }) {
+/** Lista editorial; también la usa CaseNotes. */
+export function DecisionList({ items, level = 3 }: { items: DecisionItem[]; level?: 3 | 4 }) {
+  const H = level === 3 ? 'h3' : 'h4'
   return (
-    <ol className={s.decisions}>
+    <ul className={s.decisions}>
       {items.map((d, i) => (
         <Build as="li" i={i} key={d.title}>
-          <span className={s.num}>{String(i + 1).padStart(2, '0')}</span>
-          <div>
-            <h3 className={s.h3}>{d.title}</h3>
-            <p className={s.p}>{d.why}</p>
-          </div>
+          <H className={s.h3}>{d.title}</H>
+          <p className={s.p}>{d.why}</p>
         </Build>
       ))}
-    </ol>
+    </ul>
   )
 }
 

@@ -190,7 +190,6 @@ export default function ImoneyLayout({ project }: { project: Project }) {
                   <figure>
                     <Phone src={src} alt={ui.shotAlts[i] ?? ''} eager={i < 2} width={585} height={1266} />
                     <figcaption className={styles.caption}>
-                      <span className={styles.num} aria-hidden>{String(i + 1).padStart(2, '0')}</span>
                       {ui.shots[i]}
                     </figcaption>
                   </figure>
@@ -207,7 +206,6 @@ export default function ImoneyLayout({ project }: { project: Project }) {
         <ol className={styles.steps}>
           {ui.ticketSteps.map((s, i) => (
             <Build as="li" key={s} i={i} className={styles.step}>
-              <span className={styles.num} aria-hidden>{String(i + 1).padStart(2, '0')}</span>
               {s}
             </Build>
           ))}
@@ -224,7 +222,6 @@ export default function ImoneyLayout({ project }: { project: Project }) {
         <ol className={styles.features}>
           {ui.features.map((f, i) => (
             <Build as="li" key={f.title} i={i % 2} className={styles.feature}>
-              <span className={styles.featureNum} aria-hidden>{String(i + 1).padStart(2, '0')}</span>
               <h3 className={styles.featureTitle}>{f.title}</h3>
               <p className={styles.featureText}>{f.text}</p>
             </Build>
@@ -232,29 +229,7 @@ export default function ImoneyLayout({ project }: { project: Project }) {
         </ol>
       </ScrollScene>
 
-      <ScrollScene as="section" className={styles.block} aria-labelledby={`${project.slug}-role`}>
-        <div className={styles.cols}>
-          <Build>
-            <h2 id={`${project.slug}-role`} className={styles.label}>{t.projects.role}</h2>
-            <ul className={styles.list}>
-              {text.role.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-          </Build>
-          <Build i={1}>
-            <h2 id={`${project.slug}-stack`} className={styles.label}>{t.projects.stack}</h2>
-            <ul className={styles.stack}>
-              {project.stack.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </Build>
-        </div>
-        {text.credits && <Build as="p" i={2} className={styles.credits}>{text.credits}</Build>}
-      </ScrollScene>
-
-<CaseNotes slug="imoney" tone="dark" />
+      <CaseNotes slug="imoney" tone="dark" />
       <section className={styles.block}>
         <ProjectClosing project={project} linksClassName={styles.links} />
       </section>

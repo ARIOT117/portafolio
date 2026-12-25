@@ -6,9 +6,9 @@ import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
 import { localePath } from '../../i18n/localePath'
 import { duration, easeOutExpo, useReducedMotionSafe } from '../../styles/motion'
-import { CoverArt, useCover } from '../Folder/cover'
 import { layouts } from '../layouts'
 import { projectTitleId } from '../layouts/ProjectBasics'
+import Screen from '../Ring/Screen'
 import LayoutErrorBoundary from './LayoutErrorBoundary'
 import styles from './ProjectView.module.css'
 
@@ -49,15 +49,15 @@ interface Rect {
 
 interface Flight {
   from: Rect
-  /** Píxeles de la hoja que tapa el panel frontal de la carpeta */
-  covered: number
-  lift: boolean
-  /** Tamaño de la ventana y de la carpeta al medir: si cambian, el vuelo de vuelta ya no aterriza. */
+  /** Cuadro actual del video de la pantalla, si lo había: el vuelo sale de lo que se veía. */
+  frame?: string
+  /** Tamaño de la ventana y de la pantalla al medir: si cambian, el vuelo de vuelta ya no aterriza. */
   vw: number
   vh: number
   fw: number
 }
 
+/** Pantalla del proyecto en el carrusel. */
 const folderEl = (slug: string) =>
   document.querySelector<HTMLElement>(`[data-folder-slug="${slug}"]`)
 
@@ -66,18 +66,25 @@ const sheetRect = (el: HTMLElement | null): Rect | null => {
   return r ? { left: r.left, top: r.top, width: r.width, height: r.height } : null
 }
 
-/** Mide la hoja de la carpeta y cuánto tapa el panel frontal. Null si no hay carpeta visible. */
+/** Mide la pantalla frontal. Null si no está al frente o a la vista (p. ej. al abrir desde la lista). */
 function measureFlight(slug: string): Flight | null {
   const card = folderEl(slug)
   const from = sheetRect(card)
-  if (!card || !from || from.width === 0) return null
-  const front = card.querySelector('[data-folder-front]')?.getBoundingClientRect()
-  const covered = front ? Math.max(0, Math.min(from.height, from.top + from.height - front.top)) : 0
-  return { from, covered, lift: card.matches(':hover, :focus-visible'), vw: window.innerWidth, vh: window.innerHeight, fw: card.getBoundingClientRect().width }
+  if (!card?.hasAttribute('data-front') || !from || from.width === 0) return null
+  if (from.top >= window.innerHeight || from.top + from.height <= 0) return null
+  const video = card.querySelector('video')
+  let frame: string | undefined
+  if (video?.videoWidth && video.currentTime > 0) {
+    const canvas = document.createElement('canvas')
+    canvas.width = video.videoWidth
+    canvas.height = video.videoHeight
+    canvas.getContext('2d')?.drawImage(video, 0, 0)
+    frame = canvas.toDataURL('image/jpeg', 0.9)
+  }
+  return { from, frame, vw: window.innerWidth, vh: window.innerHeight, fw: card.getBoundingClientRect().width }
 }
 
 const rectStyle = (r: Rect) => ({ left: r.left, top: r.top, width: r.width, height: r.height })
-const insetBottom = (px: number) => `inset(0px 0px ${Math.round(px)}px 0px)`
 
 /** Avisa cuando el layout diferido ya está montado (sus hermanos en Suspense no montan antes). */
 function LayoutMounted({ onMount }: { onMount: (ready: boolean) => void }) {
@@ -104,7 +111,6 @@ function ProjectDialog({ project }: { project: Project }) {
   const text = useProjectText(project)
   const tone = DARK_SLUGS.includes(slug) ? 'dark' : 'light'
   const Layout = layouts[slug]
-  const srcs = useCover(project)
 
   // Se decide al montar: con la home debajo y movimiento normal hay vuelo; si no, un fade corto.
   const [fromHome] = useState(() => Boolean((location.state as { backgroundLocation?: unknown } | null)?.backgroundLocation))
@@ -127,23 +133,13 @@ function ProjectDialog({ project }: { project: Project }) {
     [fromHome, openLang, lang, navigate],
   )
 
-  // La carpeta se congela con su pose actual mientras la hoja vuela. La hoja de la
-  // carpeta solo se oculta cuando las imágenes de la que vuela ya están pintables
+  // La pantalla del carrusel solo se oculta cuando la imagen de la que vuela ya está pintable
   // (si no, habría un hueco de un frame).
   useLayoutEffect(() => {
     if (!flight) return
     const card = folderEl(slug)
     const flyer = flyerRef.current
-    // Congela la pose a mitad de transición (hover recién hecho) para que `transition: none` no la salte.
-    const parts = Array.from(card?.querySelectorAll<HTMLElement>('[data-folder-part]') ?? [])
-    const prevTransforms = parts.map((el) => el.style.transform)
-    parts.forEach((el) => {
-      el.style.transform = getComputedStyle(el).transform
-    })
     card?.setAttribute('data-flying', '')
-    if (flight.lift) card?.setAttribute('data-lift', '')
-    // Se muestra la hoja que vuela cuando sus imágenes ya están decodificadas; solo
-    // entonces (y un par de frames después) se oculta la hoja de la carpeta.
     let alive = true
     const imgs = Array.from(flyer?.querySelectorAll('img') ?? [])
     Promise.all(imgs.map((i) => i.decode().catch(() => undefined))).then(() => {
@@ -154,11 +150,7 @@ function ProjectDialog({ project }: { project: Project }) {
     return () => {
       alive = false
       card?.removeAttribute('data-flying')
-      card?.removeAttribute('data-lift')
       card?.removeAttribute('data-hide')
-      parts.forEach((el, i) => {
-        el.style.transform = prevTransforms[i] ?? ''
-      })
     }
   }, [flight, slug])
 
@@ -224,16 +216,14 @@ function ProjectDialog({ project }: { project: Project }) {
     return () => cancelAnimationFrame(id)
   }, [slug])
 
-  // Entrada: la hoja sale de la carpeta y crece hasta ser la página
+  // Entrada: la pantalla frontal crece hasta ser la página
   useEffect(() => {
     const flyer = flyerRef.current
     const bg = bgRef.current
     if (!flight || !flyer || !bg) return
     const full = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight }
     const fly = animate(flyer, { ...full, borderRadius: 0 }, { duration: FLIGHT_S, ease: FLIGHT_EASE })
-    // La hoja termina de salir del panel mientras empieza a crecer
-    const reveal = animate(flyer, { clipPath: insetBottom(0) }, { duration: 0.34, ease: easeOutExpo })
-    enter.current = [fly, reveal]
+    enter.current = [fly]
     // Crossfade al fondo de la vista cuando la imagen ya casi cubre la pantalla
     bgTimer.current = window.setTimeout(() => {
       enter.current.push(animate(bg, { opacity: 1 }, { duration: 0.32, ease: 'easeOut' }))
@@ -250,10 +240,10 @@ function ProjectDialog({ project }: { project: Project }) {
     }
   }, [flight])
 
-  // Salida: el contenido se apaga, la hoja se encoge a la carpeta y el dibujo reaparece
+  // Salida: el contenido se apaga y la imagen se encoge hasta la pantalla del carrusel
   useEffect(() => {
     if (isPresent) return
-    // Foco de vuelta a la carpeta. Con ratón no se dibuja el anillo; con teclado sí.
+    // Foco de vuelta al proyecto en el carrusel. Con ratón no se dibuja el anillo; con teclado sí.
     const card = folderEl(slug)
     if (card) {
       card.focus(
@@ -266,7 +256,7 @@ function ProjectDialog({ project }: { project: Project }) {
     const flyer = flyerRef.current
     const bg = bgRef.current
     const root = dialogRef.current
-    // Si la ventana o la carpeta cambiaron de tamaño, el destino medido ya no vale: salida con fundido.
+    // Si la ventana o la pantalla cambiaron de tamaño, el destino medido ya no vale: salida con fundido.
     const resized =
       !!flight &&
       !!card &&
@@ -286,10 +276,7 @@ function ProjectDialog({ project }: { project: Project }) {
       await animate(flyer, { opacity: 1 }, { duration: 0.16, ease: 'easeOut' })
       if (!alive) return
       animate(bg, { opacity: 0 }, { duration: 0 })
-      await Promise.all([
-        animate(flyer, { ...rectStyle(target), borderRadius: 8 }, { duration: LAND_S, ease: FLIGHT_EASE }),
-        animate(flyer, { clipPath: insetBottom(flight.covered) }, { duration: 0.3, delay: LAND_S - 0.3, ease: 'easeIn' }),
-      ])
+      await animate(flyer, { ...rectStyle(target), borderRadius: 8 }, { duration: LAND_S, ease: FLIGHT_EASE })
       if (alive) safeToRemove?.()
     }
     run()
@@ -349,16 +336,14 @@ function ProjectDialog({ project }: { project: Project }) {
         <div
           ref={flyerRef}
           aria-hidden
-          className={`${styles.flyer} ${styles.flyerLight}`}
+          className={styles.flyer}
           style={{
             ...rectStyle(flight.from),
             borderRadius: 8,
             visibility: 'hidden',
-            clipPath: insetBottom(flight.covered),
-            ['--accent' as string]: project.accent,
           }}
         >
-          <CoverArt project={project} srcs={srcs} eager />
+          {flight.frame ? <img className={styles.frame} src={flight.frame} alt="" /> : <Screen slug={project.slug} eager />}
         </div>
       )}
       <motion.div

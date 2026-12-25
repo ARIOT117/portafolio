@@ -69,17 +69,8 @@ function Explorer({ exercises, lang, reduced }: { exercises: ManifestExercise[];
   const { t } = useT()
   const ui = (t as unknown as { apigym: { ui: Record<string, string> } }).apigym.ui
   const [index, setIndex] = useState(0)
-  const [step, setStep] = useState(0)
-  const [ref, visible] = useInViewFlag<HTMLDivElement>()
+  const [ref, active] = useFrame<HTMLDivElement>(reduced)
   const ex = exercises[index] ?? exercises[0]!
-
-  useEffect(() => {
-    if (reduced || !visible) return
-    const id = window.setInterval(() => setStep((s) => (s + 1) % SEQUENCE.length), FRAME_MS)
-    return () => window.clearInterval(id)
-  }, [reduced, visible])
-
-  const active = reduced ? 0 : (SEQUENCE[step] ?? 0)
   const nameOf = (e: ManifestExercise) => (lang === 'es' ? e.name : e.nameEn)
   const secondary = lang === 'es' ? ex.nameEn : ex.name
 
@@ -141,6 +132,28 @@ function Explorer({ exercises, lang, reduced }: { exercises: ManifestExercise[];
           ))}
         </ul>
       </div>
+    </div>
+  )
+}
+
+/** Cuadro activo del bucle; solo avanza con el elemento a la vista y sin movimiento reducido. */
+function useFrame<T extends Element>(reduced: boolean) {
+  const [ref, visible] = useInViewFlag<T>()
+  const [step, setStep] = useState(0)
+  useEffect(() => {
+    if (reduced || !visible) return
+    const id = window.setInterval(() => setStep((s) => (s + 1) % SEQUENCE.length), FRAME_MS)
+    return () => window.clearInterval(id)
+  }, [reduced, visible])
+  return [ref, reduced ? 0 : (SEQUENCE[step] ?? 0)] as const
+}
+
+/** El ejercicio de la portada, animado junto al total del catálogo. */
+function HeroExercise({ exercise, label, reduced }: { exercise: ManifestExercise; label: string; reduced: boolean }) {
+  const [ref, active] = useFrame<HTMLDivElement>(reduced)
+  return (
+    <div ref={ref} className={styles.heroStage} role="img" aria-label={label}>
+      <AnimatedFrames frames={exercise.frames} active={active} />
     </div>
   )
 }
@@ -348,8 +361,11 @@ export default function ApiGymLayout({ project }: { project: Project }) {
           <ProjectLinks project={project} className={styles.links} build={3} />
         </div>
         <Build i={2} className={styles.heroCount}>
-          <Counter to={1257} reduced={reduced} />
-          <span className={styles.countLabel}>{ui.countLabel}</span>
+          {exercises[0] && <HeroExercise exercise={exercises[0]} label={lang === 'es' ? exercises[0].name : exercises[0].nameEn} reduced={reduced} />}
+          <p className={styles.count}>
+            <Counter to={1257} reduced={reduced} />
+            <span className={styles.countLabel}>{ui.countLabel}</span>
+          </p>
         </Build>
       </ScrollScene>
 
@@ -410,33 +426,7 @@ export default function ApiGymLayout({ project }: { project: Project }) {
         </Build>
       </ScrollScene>
 
-      <ScrollScene as="section" className={styles.block} aria-labelledby={`${project.slug}-role`}>
-        <div className={styles.cols}>
-          <Build>
-            <h2 id={`${project.slug}-role`} className={styles.label}>{t.projects.role}</h2>
-            <ul className={styles.list}>
-              {text.role.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-          </Build>
-          <Build i={1}>
-            <h2 id={`${project.slug}-stack`} className={styles.label}>{t.projects.stack}</h2>
-            <ul className={styles.stack}>
-              {project.stack.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-            {project.team && (
-              <p className={styles.team}>
-                <span>{t.projects.team}</span> {project.team}
-              </p>
-            )}
-          </Build>
-        </div>
-      </ScrollScene>
-
-<CaseNotes slug="apigym" tone="dark" />
+      <CaseNotes slug="apigym" tone="dark" />
       <section className={styles.block}>
         <ProjectClosing project={project} linksClassName={styles.links} />
       </section>

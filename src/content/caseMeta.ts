@@ -21,7 +21,7 @@ export const caseMeta: Record<ProjectSlug, { status: CaseStatus; type: Bi<string
   'lanza-proof': {
     status: {
       kind: 'internal',
-      label: { es: 'Herramienta interna · v0.1', en: 'Internal tool · v0.1' },
+      label: { es: 'v0.1 · uso propio', en: 'v0.1 · for my own use' },
       detail: {
         es: 'La uso en mi computadora para revisar entregas; no es un servicio público. Revisó la renovación de Lanza y este portafolio.',
         en: 'I run it on my machine to review deliveries; it is not a public service. It reviewed the Lanza redesign and this portfolio.',
@@ -104,11 +104,11 @@ export const caseMeta: Record<ProjectSlug, { status: CaseStatus; type: Bi<string
   },
   'catstore': {
     status: {
-      kind: 'school',
-      label: { es: 'Proyecto escolar · en línea', en: 'School project · live' },
+      kind: 'demo',
+      label: { es: 'Muestra sin servidor', en: 'Demo without a server' },
       detail: {
-        es: 'Entrega universitaria en línea en Railway. La tienda es de demostración: no cobra ni envía pedidos reales.',
-        en: 'A university assignment live on Railway. The shop is a demo: it does not charge or ship real orders.',
+        es: 'Entrega universitaria. La muestra pública es estática: menú, catálogo, buscador y filtros. Cuentas, carrito y pedidos se programaron en PHP y MySQL (código en el repositorio), pero ahí no están activos.',
+        en: 'A university assignment. The public demo is static: menu, catalog, search and filters. Accounts, cart and orders were built in PHP and MySQL (code in the repository), but they are not active there.',
       },
     },
     type: { es: 'Proyecto escolar', en: 'School project' },

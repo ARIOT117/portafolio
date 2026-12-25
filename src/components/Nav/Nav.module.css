@@ -7,15 +7,12 @@
   border-bottom: 1px solid transparent;
   transition:
     background-color var(--duration-base) var(--ease-out-quart),
-    border-color var(--duration-base) var(--ease-out-quart),
-    backdrop-filter var(--duration-base) var(--ease-out-quart);
+    border-color var(--duration-base) var(--ease-out-quart);
 }
 
+/* Sólida: debe leerse igual sobre el blanco y sobre el escenario negro de proyectos */
 .scrolled {
-  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
-  /* El prefijo va primero: el minificador se queda con la última declaración */
-  -webkit-backdrop-filter: blur(14px) saturate(1.1);
-  backdrop-filter: blur(14px) saturate(1.1);
+  background: var(--color-bg);
   border-bottom-color: var(--color-line);
 }
 
@@ -78,7 +75,7 @@
 
 .links a[aria-current='location'] {
   text-decoration: underline;
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: currentColor;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.45em;
 }
@@ -86,6 +83,19 @@
 .lang {
   display: flex;
   gap: var(--space-1);
+}
+
+.langBtn,
+.langToggle {
+  position: relative;
+}
+
+/* Área táctil de 44 px de alto sin agrandar la marca */
+.langBtn::after,
+.langToggle::after {
+  content: '';
+  position: absolute;
+  inset: -0.625rem 0;
 }
 
 .langBtn {
@@ -158,7 +168,7 @@
 }
 
 /* Sin espacio para Perfil y Método: se llega a ellas desde la página */
-@media (width < 520px) {
+@media (width < 640px) {
   .linkHide {
     display: none;
   }
@@ -168,5 +178,12 @@
 @media (width >= 390px) and (width <= 480px) {
   .links {
     gap: 0.625rem;
+  }
+}
+
+/* 320 px: Contacto no cabe junto al idioma; la portada ya tiene su botón */
+@media (width < 360px) {
+  .links a:last-child {
+    display: none;
   }
 }

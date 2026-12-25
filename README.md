@@ -1,6 +1,6 @@
 # Portafolio de Diego Esparza (ARIOT117)
 
-Sitio personal publicado en https://ariot117.vercel.app. Muestra nueve proyectos como carpetas sobre una mesa de trabajo. Cuatro de ellos (ARDANG, Lanza Proof, Lanza y Mi Linux) tienen caso de estudio completo. Está en español y en inglés, con el inglés en `/en`.
+Sitio personal publicado en https://ariot117.vercel.app. Muestra nueve proyectos en un anillo de pantallas. Cuatro de ellos (ARDANG, Lanza Proof, Lanza y Mi Linux) tienen caso de estudio completo. Está en español y en inglés, con el inglés en `/en`.
 
 ## Correr el proyecto
 
@@ -15,7 +15,7 @@ npm run build      # tsc -b y vite build, deja todo en dist/
 npm run preview    # sirve dist/ como lo serviría Vercel
 ```
 
-`npm run images` regenera las variantes AVIF y WebP de `public/projects/`. `npm run fonts` recorta las fuentes de las portadas a los caracteres que usan.
+`npm run images` regenera las variantes AVIF y WebP de `public/projects/`.
 
 El sitio no usa variables de entorno ni tiene backend.
 

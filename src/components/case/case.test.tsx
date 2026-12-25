@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import type { ComponentType } from 'react'
 import { MemoryRouter } from 'react-router'
 import { caseNotes, caseStudies } from '../../content/cases'
@@ -14,7 +14,6 @@ const layoutOf: Record<string, ComponentType<{ project: Project }>> = {
   ardang: CaseLayout,
   'lanza-proof': CaseLayout,
   lanza: CaseLayout,
-  milinux: CaseLayout,
 }
 
 function renderIn(node: React.ReactNode) {
@@ -28,7 +27,8 @@ function renderIn(node: React.ReactNode) {
 
 beforeEach(() => window.localStorage.clear())
 
-describe.each(Object.entries(caseStudies))('caso %s', (slug, study) => {
+// Mi Linux tiene landing propia: se prueba en layouts/MilinuxLayout.test.tsx
+describe.each(Object.entries(caseStudies).filter(([slug]) => slug !== 'milinux'))('caso %s', (slug, study) => {
   it('pinta todas sus secciones', () => {
     const { container } = renderIn(<>{(() => { const L = layoutOf[slug]!; return <L project={getProject(slug)!} /> })()}</>)
     expect(screen.getByRole('heading', { name: 'El problema' })).toBeInTheDocument()
@@ -40,8 +40,6 @@ describe.each(Object.entries(caseStudies))('caso %s', (slug, study) => {
     }
     for (const f of study!.facts) expect(screen.getByText(f.source.es)).toBeInTheDocument()
     expect(container.querySelectorAll('#caso-limites li')).toHaveLength(study!.limitations.es.length)
-    const ai = study!.media.filter((m) => m.kind === 'illustration').length
-    expect(screen.queryAllByText('Ilustración generada con IA')).toHaveLength(ai)
   })
 
   it('cada imagen existe en public/ y declara su tamaño', () => {
@@ -53,19 +51,25 @@ describe.each(Object.entries(caseStudies))('caso %s', (slug, study) => {
   })
 })
 
-describe('caso milinux', () => {
-  it('pone los créditos de Christian al principio y el saludo de Lin', async () => {
-    renderIn(<CaseLayout project={getProject('milinux')!} />)
-    expect(screen.getAllByText(/Christian Estrada/).length).toBeGreaterThan(1)
-    fireEvent.click(await screen.findByRole('button', { name: 'Saludar a Lin' }))
-    expect(screen.getByRole('status')).toHaveTextContent('Me creó Christian Estrada.')
-  })
-})
-
 describe('CaseNotes', () => {
   it.each(Object.keys(caseNotes) as ProjectSlug[])('muestra la ficha de %s', (slug) => {
     renderIn(<CaseNotes slug={slug} />)
     expect(screen.getByRole('heading', { name: 'Ficha técnica' })).toBeInTheDocument()
     expect(screen.getByText('Estado')).toBeInTheDocument()
+  })
+
+  it.each([
+    ['es', 'Proyecto mío de principio a fin. Ideas, QA y propuestas de diseño: Irvin Chavez y Diego Soto.'],
+    ['en', 'My project end to end. Ideas, QA and design proposals: Irvin Chavez and Diego Soto.'],
+  ])('muestra los créditos de Gym Zong en %s', (lang, credits) => {
+    window.localStorage.setItem('lang', lang)
+    render(
+      <MemoryRouter initialEntries={[lang === 'en' ? '/en' : '/']}>
+        <LangProvider>
+          <CaseNotes slug="gym-zong" />
+        </LangProvider>
+      </MemoryRouter>,
+    )
+    expect(screen.getByText(credits)).toBeInTheDocument()
   })
 })

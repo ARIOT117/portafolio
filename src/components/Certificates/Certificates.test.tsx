@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { LangProvider } from '../../i18n/LangProvider'
 import Certificates from './index'
@@ -26,17 +26,20 @@ beforeAll(() => {
 beforeEach(() => window.localStorage.setItem('lang', 'es'))
 
 describe('Certificates', () => {
-  it('muestra una carpeta por evento', () => {
+  it('muestra una fila por evento con distinción y proyecto, sin repetir el año', () => {
     renderSection()
     expect(screen.getByRole('heading', { name: 'Constancias' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /NASA Space Apps Challenge 2026/ })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Innovathon 2026/ })).toBeInTheDocument()
+    const nasa = screen.getByRole('button', { name: /^Ver la constancia de NASA Space Apps Challenge 2026 1er lugar local Operación Eclipse Rojo/ })
+    expect(nasa).toHaveTextContent('NASA Space Apps Challenge 2026')
+    expect(screen.getByRole('button', { name: 'Ver la constancia de Innovathon 2026 Constancia de participación Zumek' })).toBeInTheDocument()
   })
 
-  it('el nombre del botón es el título visible (más el aviso para lectores)', () => {
+  it('al cerrar, el foco vuelve a la fila', async () => {
     renderSection()
-    expect(screen.getByRole('button', { name: 'Ver la constancia de NASA Space Apps Challenge 2026' })).toHaveTextContent('NASA Space Apps Challenge 2026')
-    expect(screen.getByRole('button', { name: 'Ver la constancia de Innovathon 2026' })).not.toHaveAttribute('aria-label')
+    const row = screen.getByRole('button', { name: /Innovathon 2026/ })
+    fireEvent.click(row)
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar', hidden: true }))
+    await waitFor(() => expect(row).toHaveFocus())
   })
 
   it('Space Apps abre la constancia con lo que hice, el equipo y los enlaces', () => {

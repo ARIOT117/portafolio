@@ -7,6 +7,11 @@
   --er-ink-3: #8a98a8;
   --er-red-text: #ef7b4f; /* rojo legible sobre fondo oscuro (>= 4.5:1) */
   --er-cyan-text: #5cd0e8;
+  --c-ink: var(--er-ink);
+  --c-ink-2: var(--er-ink-2);
+  --c-ink-3: var(--er-ink-3);
+  --c-line: var(--er-line);
+  --c-accent: var(--er-cyan-text);
   --pb-ink: var(--er-ink);
   --pb-ink-2: var(--er-ink-2);
   --pb-ink-3: var(--er-ink-3);
@@ -225,10 +230,12 @@ a.award:hover .awardCta {
 .body {
   max-width: 76rem;
   margin-inline: auto;
-  padding: 1rem var(--gutter) 6rem;
+  padding: 1rem var(--gutter) 4rem;
   display: flex;
   flex-direction: column;
-  gap: 5rem;
+  gap: 3.5rem;
+  --sec-max: 100%;
+  --sec-pad: 0;
 }
 
 .h2 {
@@ -279,31 +286,20 @@ a.award:hover .awardCta {
 
 .node {
   position: absolute;
-  inset-inline-start: -3.5rem;
-  inset-block-start: -0.25rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  display: grid;
-  place-items: center;
+  inset-inline-start: -2.6875rem;
+  inset-block-start: 0.5625rem;
+  width: 0.875rem;
+  height: 0.875rem;
   background: var(--er-bg);
   border: 1px solid #34465a;
-  color: var(--er-ink-3);
   transition:
     border-color var(--duration-base) var(--ease-out-quart),
-    color var(--duration-base) var(--ease-out-quart),
     background-color var(--duration-base) var(--ease-out-quart);
-}
-
-.nodeNum {
-  font-family: 'IBM Plex Mono', var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 500;
 }
 
 .step[data-on] .node {
   border-color: var(--er-cyan);
-  color: var(--er-cyan-text);
-  background: var(--er-panel);
+  background: var(--er-cyan);
 }
 
 .phaseTitle {
@@ -338,8 +334,8 @@ a.award:hover .awardCta {
     transform: scaleX(var(--p));
   }
   .node {
-    inset-inline-start: 0;
-    inset-block-start: -4rem;
+    inset-inline-start: 0.8125rem;
+    inset-block-start: -3.1875rem;
   }
 }
 
@@ -482,77 +478,6 @@ a.award:hover .awardCta {
   filter: brightness(0.85);
 }
 
-/* ---------- Rol, stack, esenciales ---------- */
-.cols {
-  display: grid;
-  gap: 3rem;
-}
-
-@media (min-width: 700px) {
-  .cols {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.label {
-  font-size: 1.125rem;
-  color: var(--er-cyan-text);
-  margin-block-end: 1rem;
-}
-
-.list {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  max-width: 62ch;
-}
-
-.list li {
-  padding-block: 0.75rem;
-  border-block-end: 1px solid var(--er-line);
-  color: var(--er-ink);
-  text-wrap: pretty;
-}
-
-.list li:first-child {
-  border-block-start: 1px solid var(--er-line);
-}
-
-.chips {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.chip {
-  padding: 0.25rem 0.75rem;
-  border: 1px solid #34465a;
-  background: var(--er-panel);
-  font-family: 'IBM Plex Mono', var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--er-ink);
-}
-
-.team {
-  margin-block-start: 1.5rem;
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-}
-
-.teamLabel {
-  color: var(--er-ink-3);
-  font-size: 0.9375rem;
-}
-
-.teamName {
-  font-family: 'Rajdhani', var(--font-sans);
-  font-weight: 600;
-  font-size: 1.375rem;
-}
 
 .honest {
   font-size: 0.875rem;
@@ -815,19 +740,6 @@ a.award:hover .awardCta {
   inset-inline-end: 6px;
   border-inline-start: 0;
   border-block-start: 0;
-}
-
-.cardTag {
-  position: absolute;
-  z-index: 2;
-  inset-block-start: 6px;
-  inset-inline-end: 6px;
-  padding: 1px 6px;
-  background: rgb(7 11 17 / 0.82);
-  color: var(--er-cyan-text);
-  font-family: 'IBM Plex Mono', var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.4;
 }
 
 .scanline {

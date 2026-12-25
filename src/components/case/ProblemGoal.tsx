@@ -16,7 +16,7 @@ export default function ProblemGoal({ study }: { study: CaseStudy }) {
         <p className={s.p}>{study.goal[lang]}</p>
       </Build>
       <Build as="div" i={2} className={s.part}>
-        <h2 className={s.label}>{l.part}</h2>
+        <h2 className={s.h2}>{l.part}</h2>
         <p className={s.p}>{study.participation[lang]}</p>
       </Build>
     </ScrollScene>

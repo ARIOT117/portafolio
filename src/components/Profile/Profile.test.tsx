@@ -7,7 +7,7 @@ import Profile from './index'
 beforeEach(() => window.localStorage.setItem('lang', 'es'))
 
 describe('Profile', () => {
-  it('muestra las 9 competencias con enlaces a sus proyectos', () => {
+  it('muestra 4 competencias con enlaces a sus proyectos', () => {
     render(
       <MemoryRouter>
         <LangProvider>
@@ -15,9 +15,9 @@ describe('Profile', () => {
         </LangProvider>
       </MemoryRouter>,
     )
-    expect(screen.getByRole('heading', { level: 2, name: 'Perfil' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Quién soy' })).toBeInTheDocument()
     const rows = screen.getAllByRole('listitem').filter((li) => li.querySelector('ul'))
-    expect(rows).toHaveLength(9)
+    expect(rows).toHaveLength(4)
     rows.forEach((row, i) => {
       const links = within(row).getAllByRole('link')
       expect(links.map((a) => a.getAttribute('href'))).toEqual(skills[i]!.projects.map((s) => `/p/${s}`))

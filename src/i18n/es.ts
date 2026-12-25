@@ -23,7 +23,6 @@ export const es = {
     skipLabel: 'Saltar la animación de entrada',
   },
   hero: {
-    greeting: 'Hola, soy',
     name: 'Diego Esparza',
     role: 'Estudiante de Ingeniería de Software. Construyo productos completos: IA local, herramientas de calidad y apps.',
     about:
@@ -34,7 +33,8 @@ export const es = {
   },
   projects: {
     title: 'Proyectos',
-    intro: 'Una selección de lo que he construido, de juegos a APIs.',
+    open: 'Ver proyecto',
+    list: 'Todos los proyectos',
     close: 'Cerrar',
     back: 'Volver',
     backLabel: 'Volver a los proyectos',
@@ -326,12 +326,12 @@ export const es = {
     name: 'CATSTORE · Snacks and Cats',
     kicker: 'Sitio de una cafetería gatuna en Chihuahua',
     summary:
-      'Sitio en PHP de una cafetería gatuna en Chihuahua. Tiene menú, ubicación y una tienda de demostración con cuentas, carrito persistente y pedidos. Cada cuenta puede subir una foto de perfil privada. Está en línea en Railway.',
+      'Sitio en PHP de una cafetería gatuna en Chihuahua. Tiene menú, ubicación y una tienda de demostración. Programé cuentas, carrito persistente, pedidos y foto de perfil privada en PHP y MySQL. La muestra en línea no tiene servidor, así que esas funciones no están activas ahí.',
     role: ['Desarrollo de software', 'Base de datos'],
     highlights: [
       'Menú, ubicación y tienda de demostración.',
-      'Cuentas, carrito persistente y pedidos.',
-      'Foto de perfil privada. PHP y MySQL, en línea en Railway.',
+      'Cuentas, carrito persistente y pedidos: están en el código, no en la muestra.',
+      'Foto de perfil privada. PHP y MySQL; la muestra en línea es estática.',
     ],
   },
 } as const

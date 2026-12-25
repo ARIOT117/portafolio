@@ -12,7 +12,7 @@ const loaders: Record<ProjectSlug, () => Promise<LayoutModule>> = {
   ardang: () => Promise.all([import('./ardangFonts'), caseLayout()]).then(([, m]) => m),
   'lanza-proof': caseLayout,
   lanza: caseLayout,
-  milinux: caseLayout,
+  milinux: () => import('./MilinuxLayout'),
   'eclipse-rojo': () => import('./EclipseRojoLayout'),
   'gym-zong': () => import('./GymZongLayout'),
   apigym: () => import('./ApiGymLayout'),

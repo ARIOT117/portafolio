@@ -11,6 +11,12 @@
   --ag-line: #27434c;
   --ag-track: #2a4750;
   --ag-sans: 'Manrope Variable', var(--font-sans);
+  --c-ink: var(--ag-ink);
+  --c-ink-2: var(--ag-ink-2);
+  --c-ink-3: var(--ag-ink-2);
+  --c-line: var(--ag-line);
+  --c-accent: var(--ag-accent-ink);
+  --sec-max: var(--content-max);
   --pc-ink: var(--ag-ink);
   --pc-ink-2: var(--ag-ink-2);
   --pc-line: var(--ag-line);
@@ -33,14 +39,14 @@
   padding: var(--space-8) var(--gutter) var(--space-7);
   display: grid;
   gap: var(--space-7);
-  align-items: end;
+  align-items: center;
 }
 
 @media (min-width: 900px) {
   .hero {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: var(--space-8);
-    padding-block: var(--space-9) var(--space-8);
+    padding-block: 6rem var(--space-6);
   }
 }
 
@@ -94,38 +100,33 @@
   margin-block-start: var(--space-3);
 }
 
-.team {
-  margin-block-start: var(--space-5);
-  font-size: var(--text-sm);
-  color: var(--ag-ink-2);
-}
-
-.team span {
-  color: var(--ag-ink);
-  font-weight: var(--weight-medium);
-  margin-inline-end: var(--space-2);
-}
-
 .heroCount {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding-block-start: var(--space-5);
-  border-block-start: 1px solid var(--ag-line);
+  gap: var(--space-3);
+  min-width: 0;
 }
 
-@media (min-width: 900px) {
-  .heroCount {
-    padding: 0 0 0 var(--space-7);
-    border-block-start: 0;
-    border-inline-start: 1px solid var(--ag-line);
-  }
+.heroStage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: clamp(14rem, 44svh, 24rem);
+  background: var(--ag-muted-surface);
+  border-radius: var(--radius-lg);
+}
+
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
 }
 
 .bigNum {
   font-family: var(--ag-sans);
   font-weight: 700;
-  font-size: clamp(4.5rem, 2rem + 12vw, 10rem);
+  font-size: clamp(4rem, 2rem + 6vw, 7rem);
   letter-spacing: -0.05em;
   line-height: 0.95;
   font-variant-numeric: tabular-nums;
@@ -143,7 +144,7 @@
 .block {
   max-width: 76rem;
   margin-inline: auto;
-  padding: var(--space-9) var(--gutter) 0;
+  padding: var(--space-8) var(--gutter) 0;
 }
 
 .h2 {
@@ -310,7 +311,6 @@
 
 .chip:focus-visible,
 .tab:focus-visible,
-.docs:focus-visible,
 .url:focus-visible,
 .pre:focus-visible {
   outline: 2px solid var(--ag-accent-ink);
@@ -422,23 +422,6 @@
   text-wrap: pretty;
 }
 
-.docs {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 2.75rem;
-  color: var(--ag-accent-ink);
-  font-weight: var(--weight-medium);
-  text-decoration: underline;
-  text-decoration-color: var(--ag-track);
-  text-underline-offset: 0.3em;
-}
-
-.docs:hover {
-  text-decoration-color: var(--ag-accent-ink);
-}
-
 /* Navegador */
 .browserWrap {
   display: flex;
@@ -528,7 +511,7 @@
 }
 
 .tab {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding-inline: var(--space-5);
   border: 0;
   border-radius: var(--radius-full);
@@ -551,75 +534,14 @@
   color: var(--ag-accent-ink);
 }
 
-/* Rol, stack, esencial */
-.cols {
-  display: grid;
-  gap: var(--space-7);
-  padding-block-start: var(--space-7);
-  border-block-start: 1px solid var(--ag-line);
-}
-
-@media (min-width: 900px) {
-  .cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-8);
-  }
-}
-
-.label {
-  font-family: var(--ag-sans);
-  font-weight: 700;
-  font-size: var(--text-lg);
-  color: var(--ag-ink);
-  margin-block-end: var(--space-4);
-}
-
-.list {
-  display: grid;
-  gap: var(--space-3);
-  color: var(--ag-ink-2);
-  text-wrap: pretty;
-}
-
-.list li {
-  padding-inline-start: var(--space-4);
-  position: relative;
-}
-
-.list li::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0.7em;
-  width: 0.4rem;
-  height: 1px;
-  background: var(--ag-accent);
-}
-
-.stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.stack li {
-  padding: 0.35rem var(--space-4);
-  border-radius: var(--radius-full);
-  background: var(--ag-wash);
-  color: var(--ag-accent-ink);
-  font-size: var(--text-sm);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .shot {
     transition-duration: 0.12s;
   }
 }
-
 .chips,
-.facts,
-.stack,
-.list {
+.facts {
   list-style: none;
   margin: 0;
   padding: 0;

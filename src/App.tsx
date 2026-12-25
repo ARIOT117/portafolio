@@ -4,7 +4,6 @@ import { Route, Routes, useLocation, useMatch, useNavigationType } from 'react-r
 import Certificates from './components/Certificates'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import FolderGrid from './components/FolderGrid'
 import Hero from './components/Hero'
 import Intro from './components/Intro'
 import { useIntroPhase } from './components/Intro/introStore'
@@ -12,6 +11,7 @@ import { preloadAllLayouts } from './components/layouts'
 import Method from './components/Method'
 import Nav from './components/Nav'
 import Profile from './components/Profile'
+import Ring from './components/Ring'
 import { loadProjectView } from './components/ProjectView/load'
 import { OpenProjectContext } from './components/ProjectView/context'
 import { useT } from './i18n/context'
@@ -35,10 +35,10 @@ function Home() {
     <div style={{ display: 'contents' }} inert={open !== null}>
       <main id="contenido" tabIndex={-1}>
         <Hero />
-        <FolderGrid />
+        <Ring />
         <Profile />
-        <Method />
         <Certificates />
+        <Method />
         <Contact />
       </main>
       <Footer />

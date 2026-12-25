@@ -148,9 +148,7 @@ function Timeline({ reduced, lang }: { reduced: boolean; lang: Lang }) {
       </li>
       {phases.map((p, i) => (
         <li key={p.title.en} className={styles.step} data-on={i <= active || undefined}>
-          <span className={styles.node} aria-hidden>
-            <span className={styles.nodeNum}>0{i + 1}</span>
-          </span>
+          <span className={styles.node} aria-hidden />
           <h3 className={styles.phaseTitle}>
             <span className="sr-only">{pick(L.phase, lang)} {i + 1}: </span>
             {pick(p.title, lang)}
@@ -349,7 +347,6 @@ export default function EclipseRojoLayout({ project }: { project: Project }) {
                         loading="lazy"
                       />
                       <span className={styles.scanline} aria-hidden />
-                      <span className={styles.cardTag}>0{i + 1}</span>
                     </div>
                     <figcaption className={styles.cardCap}>
                       <span className={styles.cardName}>{pick(e.name, lang)}</span>
@@ -363,32 +360,7 @@ export default function EclipseRojoLayout({ project }: { project: Project }) {
           <Build as="p" i={3} className={styles.credit}>{pick(L.evCredit, lang)}</Build>
         </ScrollScene>
 
-        <ScrollScene className={styles.cols}>
-          <Build as="section" aria-labelledby="er-role">
-            <h2 id="er-role" className={styles.label}>{t.projects.role}</h2>
-            <ul className={styles.list}>
-              {text.role.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-          </Build>
-          <Build as="section" i={1} aria-labelledby="er-stack">
-            <h2 id="er-stack" className={styles.label}>{t.projects.stack}</h2>
-            <ul className={styles.chips}>
-              {project.stack.map((s) => (
-                <li key={s} className={styles.chip}>{s}</li>
-              ))}
-            </ul>
-            {project.team && (
-              <p className={styles.team}>
-                <span className={styles.teamLabel}>{t.projects.team}</span>
-                <span className={styles.teamName}>{project.team}</span>
-              </p>
-            )}
-          </Build>
-        </ScrollScene>
-
-<CaseNotes slug="eclipse-rojo" tone="dark" />
+        <CaseNotes slug="eclipse-rojo" tone="dark" />
         <ProjectClosing project={project} linksClassName={styles.actions} />
 
         <Build as="p" className={styles.honest}>{pick(L.honest, lang)}</Build>

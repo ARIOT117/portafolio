@@ -10,15 +10,8 @@ export default function Challenges({ items }: { items: CaseStudy['challenges'] }
       <ul className={s.challenges}>
         {items[lang].map((c, i) => (
           <Build as="li" i={i} key={c.challenge}>
-            <div>
-              <p className={s.label}>{l.challenge}</p>
-              <p className={s.p}>{c.challenge}</p>
-            </div>
-            <span className={s.arrow} aria-hidden>→</span>
-            <div>
-              <p className={s.label}>{l.solution}</p>
-              <p className={s.p}>{c.solution}</p>
-            </div>
+            <h3 className={s.h3}>{c.challenge}</h3>
+            <p className={s.p}>{c.solution}</p>
           </Build>
         ))}
       </ul>

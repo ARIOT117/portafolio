@@ -1,0 +1,42 @@
+.audit {
+  padding-block: var(--space-7);
+}
+
+.facts {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-5);
+}
+
+.value {
+  display: block;
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-heading);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.label {
+  display: block;
+  margin-block-start: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--k-ink-2);
+}
+
+.run {
+  margin-block-start: var(--space-5);
+  font-size: var(--text-xs);
+  color: var(--k-ink-3);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin-block-start: var(--space-2);
+  max-width: 60ch;
+  font-size: var(--text-xs);
+  color: var(--k-ink-3);
+}

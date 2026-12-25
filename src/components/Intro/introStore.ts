@@ -12,25 +12,16 @@ export const INTRO_STORAGE_KEY = 'intro-seen'
 
 /** Línea de tiempo de la versión completa (ms desde que arranca la intro). Una sola fuente para JS y CSS. */
 export const INTRO_TIMELINE = {
-  marks: 0, // marcas de registro (dibujo 900)
-  guides: 200, // guías horizontales
-  labels: 300, // rótulos mono de la hoja
-  decode: 900, // ARIOT117 se decodifica (hasta ~2000)
-  dim: 1300, // línea de cota (dibujo 900)
-  note: 1900, // anotación sobre la cota
-  punch: 2200, // golpe de luz y bloqueo
-  track: 2600, // el tracking se cierra (1000)
-  rows: 2700, // primera fila del cajetín; cada una +300
-  underline: 3100, // subrayado azul bajo "Diego Esparza"
-  name: 4400, // aparece el nombre; cota y guías se retraen (700)
-  fade: 5400, // todo menos la palabra se desvanece (400)
-  marksFade: 4800, // las marcas se desvanecen (1000)
+  decode: 200, // ARIOT117 se decodifica (hasta ~1300)
+  track: 1300, // el tracking se cierra (1000)
+  name: 1700, // aparece el nombre
+  fade: 2800, // el nombre se desvanece (400)
 } as const
 
-/** Duración de la fase `type`: versión completa (~5.8 s, solo al repetir) y corta (0.6 s, la automática). */
-export const TYPE_MS = 5800
+/** Duración de la fase `type`: versión completa (~3.3 s, solo al repetir) y corta (0.6 s, la automática). */
+export const TYPE_MS = 3300
 export const TYPE_MS_SHORT = 600
-/** Duración del vuelo a la Nav (igual en ambos modos). Total: completa 6.2 s, corta 1 s. */
+/** Duración del vuelo a la Nav (igual en ambos modos). Total: completa 3.7 s, corta 1 s. */
 export const FLY_MS = 400
 
 export type IntroMode = 'full' | 'short'

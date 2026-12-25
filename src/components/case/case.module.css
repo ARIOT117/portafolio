@@ -12,9 +12,9 @@
   --k-hl: var(--c-hl, transparent);
 
   width: 100%;
-  max-width: 56rem;
+  max-width: var(--sec-max, 56rem);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: var(--sec-pad, var(--gutter));
   color: var(--k-ink);
 }
 
@@ -39,16 +39,41 @@
 .flow {
   display: flex;
   flex-direction: column;
-  gap: var(--space-9);
-  padding-block-end: var(--space-9);
+  gap: clamp(3rem, 6vw, var(--space-8));
+  padding-block-end: var(--space-8);
 }
 
 .notes {
-  padding-block: var(--space-8);
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-7);
+}
+
+.notes > * {
+  margin-block-end: 0;
+  min-width: 0;
+}
+
+.notesBody {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
-  max-width: 56rem;
+  gap: var(--space-4);
+}
+
+.notesBody h3:not(:first-child) {
+  margin-block-start: var(--space-4);
+}
+
+@media (min-width: 62rem) {
+  .notes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .notes > h2 {
+    grid-column: 1 / -1;
+  }
 }
 
 .h2 {
@@ -71,80 +96,34 @@
   text-wrap: pretty;
 }
 
-.label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--k-ink-3);
-  margin-block-end: var(--space-2);
-}
-
-/* ---------- Cajetín ---------- */
+/* ---------- Ficha en texto ---------- */
 .sheet {
-  border: 1px solid var(--k-line);
-  background: var(--c-sheet, transparent);
-}
-
-.cells {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-3) var(--space-5);
   margin: 0;
+  max-width: 56rem;
+  font-size: max(0.875rem, var(--text-sm));
 }
 
-.cell {
-  padding: var(--space-3) var(--space-4);
-  border-block-end: 1px solid var(--k-line);
-  min-width: 0;
-}
-
-.cell:nth-child(odd) {
-  border-inline-end: 1px solid var(--k-line);
-}
-
-.cell dt {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.sheet dt {
   color: var(--k-ink-3);
 }
 
-.cell dd {
-  margin: 2px 0 0;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  color: var(--k-ink);
+.sheet dd {
+  margin: 0;
   display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  text-wrap: balance;
-}
-
-.dot {
-  flex: none;
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 50%;
-  background: var(--k-ink);
-  outline: 1px solid var(--k-line);
-  outline-offset: 1px;
-  translate: 0 0.05em;
-}
-
-.dot[data-kind='production'] { background: #2f7d4f; }
-.dot[data-kind='development'] { background: var(--c-amber, #b7791f); }
-.dot[data-kind='demo'] { background: var(--c-demo, #2a479a); }
-.dot[data-kind='school'] { background: var(--k-ink-3); }
-.dot[data-kind='offline'] { background: #b4532a; }
-
-.detail {
-  padding: var(--space-3) var(--space-4);
-  font-size: var(--text-sm);
-  color: var(--k-ink-2);
-  max-width: none;
+  flex-direction: column;
+  color: var(--k-ink);
   text-wrap: pretty;
+}
+
+.sheet strong {
+  font-weight: var(--weight-medium);
+}
+
+.sheet strong + span {
+  color: var(--k-ink-2);
 }
 
 /* ---------- Problema y objetivo ---------- */
@@ -178,22 +157,12 @@
 }
 
 .decisions li {
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
-  gap: var(--space-3);
   padding-block: var(--space-4);
   border-block-start: 1px solid var(--k-line);
 }
 
 .decisions li:last-child {
   border-block-end: 1px solid var(--k-line);
-}
-
-.num {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--k-accent);
-  padding-block-start: 0.2em;
 }
 
 /* ---------- Diagrama ---------- */
@@ -344,21 +313,10 @@
   border-block-end: 1px solid var(--k-line);
 }
 
-.arrow {
-  display: none;
-  color: var(--k-accent);
-  font-family: var(--font-mono);
-}
-
 @media (min-width: 48rem) {
   .challenges li {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-6);
-  }
-
-  .arrow {
-    display: block;
-    padding-block-start: 1.4rem;
   }
 }
 
@@ -398,7 +356,7 @@
   padding: 0;
   margin: 0 0 var(--space-6);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
   gap: var(--space-6) var(--space-5);
 }
 
@@ -429,8 +387,7 @@
 }
 
 .source {
-  font-family: var(--font-mono);
-  font-size: 0.71875rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   color: var(--k-ink-3);
 }
@@ -534,20 +491,6 @@
   border-radius: var(--radius-sm);
 }
 
-.ai {
-  position: absolute;
-  inset-block-start: var(--space-3);
-  inset-inline-start: var(--space-3);
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  background: rgb(18 17 15 / 0.88);
-  color: #f8f6f1;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-  pointer-events: none;
-}
-
 .mark {
   position: absolute;
   color: var(--k-ink);
@@ -633,4 +576,55 @@
   width: 0.5rem;
   height: 0.5rem;
   border: 1px solid var(--k-ink-3);
+}
+
+/* ---------- Casos de estudio: título a la izquierda y detalles plegados ---------- */
+@media (min-width: 62rem) {
+  .study > section:is([id='caso-ficha'], [id='caso-resultados'], [id='caso-decisiones'], [id='caso-limites']) {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: var(--space-7);
+    align-content: start;
+  }
+
+  .study > section:is([id='caso-ficha'], [id='caso-resultados'], [id='caso-decisiones'], [id='caso-limites']) > * {
+    grid-column: 2;
+  }
+
+  .study > section:is([id='caso-ficha'], [id='caso-resultados'], [id='caso-decisiones'], [id='caso-limites']) > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 9;
+  }
+}
+
+.summaryText {
+  font-size: var(--text-lg);
+  margin-block-end: var(--space-6);
+}
+
+.details {
+  border-block: 1px solid var(--k-line);
+}
+
+.details > summary {
+  min-height: 3.5rem;
+  padding-block: var(--space-4);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.details[open] {
+  padding-block-end: var(--space-6);
+}
+
+.detailsBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  padding-block-start: var(--space-5);
+}
+
+.detailsBody > section {
+  padding-inline: 0;
 }

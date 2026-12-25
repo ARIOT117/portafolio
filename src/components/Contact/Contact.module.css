@@ -1,7 +1,5 @@
 .root {
   scroll-margin-top: 4rem;
-  /* La sección de proyectos ya deja su propio aire debajo: se recoge para no abrir un hueco */
-  margin-block-start: calc(var(--space-section) * -0.45);
   padding-block: var(--space-8) var(--space-9);
   border-top: 1px solid var(--color-line);
 }
@@ -17,7 +15,7 @@
 
 .title {
   font-size: var(--text-display);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
 }
@@ -45,7 +43,7 @@
   gap: var(--space-2);
   height: 3rem;
   padding-inline: var(--space-5);
-  border-radius: var(--radius-full);
+  border-radius: 6px;
   font-size: var(--text-base);
   font-weight: var(--weight-medium);
   text-decoration: none;
@@ -56,21 +54,21 @@
 }
 
 .primary {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  background: var(--color-ink);
+  color: var(--color-bg);
 }
 
 .primary:hover {
-  background: var(--color-accent-hover);
+  background: #2c2c31;
 }
 
 .secondary {
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-ink);
   color: var(--color-ink);
 }
 
 .secondary:hover {
-  border-color: var(--color-ink-3);
+  background: var(--color-surface-sunken);
 }
 
 .primary:active,

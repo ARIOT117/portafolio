@@ -3,8 +3,6 @@ import { Link, useLocation } from 'react-router'
 import { certificates, type Certificate } from '../../content/certificates'
 import { useT } from '../../i18n/context'
 import { localePath } from '../../i18n/localePath'
-import { Build, ScrollScene } from '../motion/ScrollScene'
-import CertificateFolder from './CertificateFolder'
 import styles from './Certificates.module.css'
 import Picture from '../Picture'
 
@@ -148,36 +146,53 @@ export default function Certificates() {
 
   const close = (restoreFocus = true) => {
     setOpen(null)
-    // Devuelve el foco a la carpeta que abrió el diálogo, sin saltar el scroll (salvo al navegar).
+    // Devuelve el foco a la fila que abrió el diálogo, sin saltar el scroll (salvo al navegar).
     if (restoreFocus) requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }))
   }
 
   return (
-    <ScrollScene as="section" id="constancias" className={styles.root} aria-labelledby="constancias-titulo">
+    <section id="constancias" className={styles.root} aria-labelledby="constancias-titulo">
       <div className={styles.inner}>
         <header className={styles.head}>
-          <Build as="h2" id="constancias-titulo" className={styles.heading}>
+          <h2 id="constancias-titulo" className={styles.heading}>
             {t.certificates.title}
-          </Build>
-          <Build as="p" i={1} className={styles.intro}>
-            {t.certificates.intro}
-          </Build>
+          </h2>
+          <p className={styles.intro}>{t.certificates.intro}</p>
         </header>
-        <ul className={styles.row}>
-          {certificates.map((c, i) => (
-            <Build as="li" i={2 + i} key={c.slug} className={styles.item}>
-              <CertificateFolder
-                cert={c}
-                onOpen={(el) => {
-                  opener.current = el
-                  setOpen(c)
-                }}
-              />
-            </Build>
-          ))}
+        <ul className={styles.list}>
+          {certificates.map((c) => {
+            const text = t.certificates[c.i18nKey]
+            return (
+              <li key={c.slug}>
+                <button
+                  type="button"
+                  className={styles.row}
+                  aria-haspopup="dialog"
+                  onClick={(e) => {
+                    opener.current = e.currentTarget
+                    setOpen(c)
+                  }}
+                >
+                  <span>
+                    <span className={styles.event}>
+                      <span className="sr-only">{t.certificates.open}</span>{' '}
+                      {text.event}
+                    </span>{' '}
+                    <span className={styles.data}>
+                      <span>{text.distinction || text.kind}</span>{' '}
+                      <span>{text.project}</span>
+                    </span>
+                  </span>
+                  <span className={styles.peek}>
+                    <Picture src={c.image} width={c.imageW} height={c.imageH} sizes="(min-width: 640px) 416px, 144px" alt="" loading="lazy" decoding="async" />
+                  </span>
+                </button>
+              </li>
+            )
+          })}
         </ul>
       </div>
       {open && <CertificateDialog key={open.slug} cert={open} onClose={close} />}
-    </ScrollScene>
+    </section>
   )
 }

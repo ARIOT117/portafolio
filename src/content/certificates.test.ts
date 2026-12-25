@@ -29,12 +29,8 @@ describe('certificates', () => {
     expect(en.certificates.innovathon.distinction).toBe('')
   })
 
-  it('todas las imágenes de cada constancia existen en public/', () => {
-    for (const c of certificates) {
-      const files = [c.image, c.projectImage, c.logo, ...Object.values(c.minis)]
-      expect(files).toHaveLength(6)
-      for (const f of files) expect(publicFiles).toContain(`/public${f}`)
-    }
+  it('la imagen de cada constancia existe en public/', () => {
+    for (const c of certificates) expect(publicFiles).toContain(`/public${c.image}`)
   })
 
   it('los enlaces son https o un caso interno del portafolio', () => {
