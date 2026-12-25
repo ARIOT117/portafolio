@@ -67,7 +67,7 @@
   mask-image: radial-gradient(circle at 72% 26%, #000 0%, #000 45%, transparent 85%);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 899px) {
   .planet {
     --d: min(78vw, 22rem);
     right: calc(var(--d) * -0.22);

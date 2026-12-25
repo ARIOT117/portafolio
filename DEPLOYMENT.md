@@ -48,7 +48,7 @@ El HTML por ruta lo escribe el plugin `seoPages` de `vite.config.ts` al cerrar e
 - `https://ariot117.vercel.app/robots.txt` y `/sitemap.xml` deben devolver texto y XML, no la página de la app.
 - `/en`, `/p/ardang` y `/en/p/lanza-proof` deben responder 200 con su `<title>` propio (ver código fuente).
 - `/p/no-existe` debe mostrar el aviso de la app.
-- Repetir la auditoría externa de Lanza Proof sobre producción (proyecto `ariot-portafolio-produccion`, aislamiento con bwrap) y compararla con la última corrida, `3cee0e` (antes de la renovación era `29b378`).
+- Repetir la auditoría externa de Lanza Proof sobre producción (proyecto `ariot-portafolio-produccion`, aislamiento con bwrap) y compararla con la última corrida, `971e01` (2026-12-25, commit `1f770c1`; antes era `3cee0e`).
 
 ## Volver atrás
 

@@ -77,14 +77,14 @@ Posiciones en fracción del alto del visor (0 arriba, 1 abajo):
 
 | Fase | Rango | Efecto |
 |---|---|---|
-| Entrada | El borde superior recorre de 1 a 0.88 | opacidad 0 a 1, `y` de 40 a 0, desenfoque de 8 px a 0 |
-| Retraso por índice | Empieza `i × 0.01` más tarde, con tope en `i = 6`; todos terminan en 0.88 | Cada elemento de una secuencia entra un poco después |
+| Entrada | El borde superior recorre de 1 a 0.94 | opacidad 0 a 1, `y` de 40 a 0 |
+| Retraso por índice | Empieza `i × 0.005` más tarde, con tope en `i = 6`; todos terminan en 0.94 | Cada elemento de una secuencia entra un poco después |
 | Salida | No hay | Lo que ya entró se queda armado y legible |
 
 Reglas:
 
-- En reposo, todo lo que tiene su borde superior por encima del 88 % del visor está a opacidad 1 y sin filtro. El armado solo ocurre en la franja inferior.
-- Con un elemento más alto que 0.22 del visor no se aplica desenfoque (rasterizar un desenfoque grande es caro); solo opacidad y movimiento.
+- En reposo, todo lo que tiene su borde superior por encima del 94 % del visor está a opacidad 1. El armado solo ocurre en la franja inferior.
+- No hay desenfoque: el texto se quedaba borroso al detener el scroll.
 - Lo que ya está a la vista con scroll 0 nace construido.
 - Si la página no llega a tener scroll suficiente para construir lo de abajo, la construcción se comprime al scroll disponible.
 - La variante `line` se dibuja con `scaleX` de 0 a 1 desde la izquierda.
@@ -92,17 +92,10 @@ Reglas:
 
 Por qué no hay salida: la primera versión borraba los elementos al irse por arriba (opacidad, escala y desenfoque). En la revisión se vio que el texto quieto cerca de los bordes se quedaba borroso o a media opacidad mientras nadie hacía scroll, y que axe lo marcaba como falta de contraste. Se quitó el borrado y se comprimió la entrada.
 
-Modos (`useSceneMode`):
-
-| Modo | Cuándo | Qué hace |
-|---|---|---|
-| `full` | Ancho de 768 px o más con puntero fino | Opacidad, movimiento, escala y desenfoque |
-| `lite` | Móvil o puntero grueso | Igual, sin desenfoque |
-| `static` | Movimiento reducido | Sin estilos: el contenido está siempre armado |
+Con movimiento reducido no se aplica ningún estilo: el contenido está siempre armado.
 
 ### Opciones de `Build`
 
-- `blur={false}`: se apaga el desenfoque sobre contenido pesado.
 - `line`: variante de línea con `scaleX`.
 
 ## 4. Anillo de proyectos

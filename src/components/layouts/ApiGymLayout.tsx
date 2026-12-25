@@ -1,6 +1,6 @@
 import '../../styles/fonts/manrope.css'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { AnimatePresence, animate, motion, useInView } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import type { Project } from '../../content/projects'
 import { useProjectText } from '../../content/useProjectText'
 import { useT } from '../../i18n/context'
@@ -169,27 +169,6 @@ function useInViewFlag<T extends Element>() {
     return () => io.disconnect()
   }, [])
   return [ref, visible] as const
-}
-
-function Counter({ to, reduced }: { to: number; reduced: boolean }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true })
-  const [n, setN] = useState(reduced ? to : 0)
-  useEffect(() => {
-    if (reduced) {
-      setN(to)
-      return
-    }
-    if (!inView) return
-    const c = animate(0, to, { duration: 1.6, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setN(Math.round(v)) })
-    return () => c.stop()
-  }, [inView, reduced, to])
-  return (
-    <span ref={ref} className={styles.bigNum}>
-      <span className="sr-only">{to.toLocaleString('en-US')}</span>
-      <span aria-hidden>{n.toLocaleString('en-US')}</span>
-    </span>
-  )
 }
 
 /* Resaltado de sintaxis JSON hecho a mano. */
@@ -363,7 +342,7 @@ export default function ApiGymLayout({ project }: { project: Project }) {
         <Build i={2} className={styles.heroCount}>
           {exercises[0] && <HeroExercise exercise={exercises[0]} label={lang === 'es' ? exercises[0].name : exercises[0].nameEn} reduced={reduced} />}
           <p className={styles.count}>
-            <Counter to={1257} reduced={reduced} />
+            <span className={styles.bigNum}>1,257</span>
             <span className={styles.countLabel}>{ui.countLabel}</span>
           </p>
         </Build>
@@ -388,6 +367,7 @@ export default function ApiGymLayout({ project }: { project: Project }) {
         <Build as="p" i={1} className={styles.lead}>{ui.apiLead}</Build>
         <div className={styles.apiGrid}>
             <Build as="figure" i={2} className={styles.code}>
+              <figcaption className={styles.codeCap}>{ui.apiCaption}</figcaption>
               <div className={styles.request}>
                 <span className={styles.verb}>GET</span>
                 <code>
@@ -401,7 +381,6 @@ export default function ApiGymLayout({ project }: { project: Project }) {
               <pre className={styles.pre} tabIndex={0} aria-label="JSON">
                 <code>{renderJson(SAMPLE)}</code>
               </pre>
-              <figcaption className={styles.codeCap}>{ui.apiCaption}</figcaption>
             </Build>
             <Build i={3} className={styles.factsCol}>
               <ul className={styles.facts}>

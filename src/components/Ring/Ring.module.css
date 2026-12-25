@@ -141,6 +141,17 @@
   text-underline-offset: 6px;
 }
 
+.openRow {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.count {
+  color: #a6a6ad;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
 .controls {
   display: flex;
   gap: 8px;

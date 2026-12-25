@@ -184,7 +184,7 @@ export default function Certificates() {
                     </span>
                   </span>
                   <span className={styles.peek}>
-                    <Picture src={c.image} width={c.imageW} height={c.imageH} sizes="(min-width: 640px) 416px, 144px" alt="" loading="lazy" decoding="async" />
+                    <Picture src={c.image} width={c.imageW} height={c.imageH} sizes="(min-width: 640px) 416px, 100vw" alt="" loading="lazy" decoding="async" />
                   </span>
                 </button>
               </li>

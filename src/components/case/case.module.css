@@ -441,6 +441,13 @@
   height: auto;
 }
 
+/* La captura de Estado es casi toda fondo vacío: se muestra su parte con datos */
+.row .frame img[src$='/ardang/estado.webp'] {
+  aspect-ratio: 16 / 6;
+  object-fit: cover;
+  object-position: top;
+}
+
 .zoom {
   display: block;
   width: 100%;
@@ -514,6 +521,7 @@
 }
 
 .lightbox {
+  margin: auto;
   border: 0;
   padding: 0;
   background: transparent;

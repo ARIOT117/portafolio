@@ -98,6 +98,7 @@ function NextCard({ next }: { next: Project }) {
     >
       <Picture
         className={styles.nextThumb}
+        data-slug={next.slug}
         src={thumb.src}
         sizes="112px"
         width={thumb.width}

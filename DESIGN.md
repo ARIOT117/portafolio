@@ -121,7 +121,7 @@ Orden de `CaseLayout`: portada (`CaseCover`: título, una frase, enlaces y el pr
 
 | Caso | Portada |
 |---|---|
-| ARDANG | Texto a la izquierda y la captura de la app saliendo por el borde derecho |
+| ARDANG | Texto a la izquierda y la captura completa de la app a la derecha |
 | Lanza | Video `demo.mp4` a todo lo ancho, con botón de pausa; con movimiento reducido no arranca solo |
 | Lanza Proof | El informe como hoja junto al texto |
 

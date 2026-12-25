@@ -1,5 +1,6 @@
 .root {
-  scroll-margin-top: 4rem;
+  /* El título queda a 6rem del borde, como en las demás secciones */
+  scroll-margin-top: calc(6rem - var(--space-section));
   padding-block: var(--space-section);
 }
 

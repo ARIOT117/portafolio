@@ -29,8 +29,8 @@ describe('auditoría del portafolio', () => {
   it('está en el caso de Lanza Proof con cifras, corrida y condiciones', () => {
     renderCase('lanza-proof')
     expect(screen.getByRole('heading', { name: 'Este portafolio, revisado con Lanza Proof' })).toBeInTheDocument()
-    expect(screen.getByText('87 → 91')).toBeInTheDocument()
-    expect(screen.getByText(/Corrida 3cee0e · 2026-12-12 · commit 7ac401f/)).toBeInTheDocument()
+    expect(screen.getByText('91 → 96')).toBeInTheDocument()
+    expect(screen.getByText(/Corrida 971e01 · 2026-12-25 · commit 1f770c1/)).toBeInTheDocument()
     expect(screen.getByText(/Medianas de 5 corridas sobre el sitio publicado/)).toBeInTheDocument()
   })
 

@@ -46,7 +46,7 @@ export const en: Dict = {
     viewSite: 'View site',
     viewRepo: 'View repository',
     play: 'Play',
-    showcase: 'See the app',
+    showcase: 'View the showcase on GitHub',
     next: 'Next project',
     publication: 'Post',
     privateRepo: 'Private repository',

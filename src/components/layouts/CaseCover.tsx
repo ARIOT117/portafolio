@@ -59,7 +59,7 @@ export default function CaseCover({ project, media, className }: { project: Proj
         {project.slug === 'lanza' ? (
           <LoopVideo src="/projects/lanza/demo.mp4" poster="/projects/lanza/demo.webp" label={media.alt[lang]} />
         ) : (
-          <MediaFigure media={media} marks={project.slug === 'lanza-proof'} eager sizes="(min-width: 900px) 56rem, 150vw" />
+          <MediaFigure media={media} marks={project.slug === 'lanza-proof'} eager sizes="(min-width: 900px) 56rem, 100vw" />
         )}
       </div>
     </header>

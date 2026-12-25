@@ -199,14 +199,17 @@ function ProjectDialog({ project }: { project: Project }) {
   // Bloqueo de scroll del body
   useEffect(() => {
     const root = document.documentElement
-    const prev = { overflow: root.style.overflow, padding: root.style.paddingInlineEnd }
+    const prev = { overflow: root.style.overflow, padding: root.style.paddingInlineEnd, gutter: root.style.scrollbarGutter }
     // Compensa la barra de scroll que desaparece para que la home no se desplace
     const bar = window.innerWidth - root.clientWidth
     root.style.overflow = 'hidden'
+    // El hueco reservado de la barra dejaría una franja clara junto a la vista
+    root.style.scrollbarGutter = 'auto'
     if (bar > 0) root.style.paddingInlineEnd = `${bar}px`
     return () => {
       root.style.overflow = prev.overflow
       root.style.paddingInlineEnd = prev.padding
+      root.style.scrollbarGutter = prev.gutter
     }
   }, [])
 

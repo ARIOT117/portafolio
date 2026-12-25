@@ -15,7 +15,7 @@
 }
 
 .title {
-  font-size: clamp(3.5rem, 2rem + 6.5vw, 7rem);
+  font-size: min(clamp(3.5rem, 2rem + 6.5vw, 7rem), 20vw);
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -69,26 +69,26 @@
   cursor: pointer;
 }
 
+/* Móvil: fuera del video, para no tapar la demo */
+@media (max-width: 639px) {
+  .video button {
+    position: static;
+    display: block;
+    margin: var(--space-2) 0 0 auto;
+  }
+}
+
 .video button:focus-visible {
   outline: 2px solid var(--pb-accent);
   outline-offset: 3px;
 }
 
-/* ARDANG: la app grande sale por el borde derecho */
-.cover[data-cover='ardang'] .media {
-  width: 150%;
-}
-
+/* ARDANG: texto y app completa */
 @media (min-width: 56rem) {
   .cover[data-cover='ardang'] {
     grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
     align-items: center;
     gap: var(--space-7);
-    padding-inline-end: 0;
-  }
-
-  .cover[data-cover='ardang'] .media {
-    width: max(112%, 52rem);
   }
 
   .cover[data-cover='ardang'] .title {
@@ -112,11 +112,5 @@
 
   .cover[data-cover='lanza-proof'] .title {
     font-size: clamp(3.5rem, 7vw, 6rem);
-  }
-}
-
-@media (max-width: 55.999rem) {
-  .cover[data-cover='ardang'] .media figcaption {
-    max-width: 66%;
   }
 }

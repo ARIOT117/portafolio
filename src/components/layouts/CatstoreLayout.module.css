@@ -198,7 +198,7 @@
 
 .phone {
   width: min(9.5rem, 38%);
-  margin: calc(var(--space-7) * -1) 0 0 auto;
+  margin-inline: auto;
   padding: 6px;
   border-radius: 1.5rem;
   background: var(--cs-ink);
@@ -219,7 +219,7 @@
 @media (min-width: 62rem) {
   .stage {
     padding-block-end: 3rem;
-    padding-inline-end: 2rem;
+    padding-inline-end: 9rem;
   }
 
   .browser {

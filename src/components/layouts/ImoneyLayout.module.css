@@ -44,7 +44,7 @@
 .hero {
   max-width: 76rem;
   margin-inline: auto;
-  padding: var(--space-8) var(--gutter) var(--space-7);
+  padding: 6rem var(--gutter) var(--space-7);
   display: grid;
   gap: var(--space-7);
   align-items: center;
@@ -267,6 +267,10 @@
 .steps {
   display: grid;
   gap: var(--space-3);
+}
+
+/* Con .root delante: si no, el reinicio de `.root ol` le gana */
+.root .steps {
   margin-block-end: var(--space-7);
 }
 
@@ -485,26 +489,31 @@
   animation: press 9s ease-in-out infinite;
 }
 
+/* Las etapas por venir se ven atenuadas: detenido en cualquier cuadro, el panel no queda vacío */
 @keyframes print {
   0% {
-    transform: translateY(-100%);
+    transform: translateY(-40%);
+    opacity: 0.4;
   }
   26%,
   86% {
     transform: translateY(0);
     opacity: 1;
   }
-  94%,
-  100% {
+  94% {
     transform: translateY(0);
-    opacity: 0;
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-40%);
+    opacity: 0.4;
   }
 }
 
 @keyframes nudge {
   0%,
   26% {
-    opacity: 0.2;
+    opacity: 0.4;
   }
   34%,
   86% {
@@ -512,14 +521,14 @@
   }
   94%,
   100% {
-    opacity: 0;
+    opacity: 0.4;
   }
 }
 
 @keyframes appear {
   0%,
   30% {
-    opacity: 0;
+    opacity: 0.4;
     transform: translateY(0.75rem);
   }
   40%,
@@ -529,7 +538,7 @@
   }
   94%,
   100% {
-    opacity: 0;
+    opacity: 0.4;
     transform: translateY(0);
   }
 }

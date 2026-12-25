@@ -23,6 +23,8 @@ const USER_S = 0.8
 const INTRO_S = 1.7
 const INTRO_DEG = 110
 const DRAG_THRESHOLD = 6
+/** Velocidad máxima al soltar, en grados por segundo. */
+const FLING_MAX = 200
 const MOBILE = '(max-width: 767px)'
 const VIDEOS: Partial<Record<ProjectSlug, string>> = {
   lanza: '/projects/lanza/demo.mp4',
@@ -30,8 +32,8 @@ const VIDEOS: Partial<Record<ProjectSlug, string>> = {
 }
 
 const labels = {
-  es: { prev: 'Proyecto anterior', next: 'Proyecto siguiente', ring: 'Carrusel de proyectos', pause: 'Pausar el carrusel' },
-  en: { prev: 'Previous project', next: 'Next project', ring: 'Project carousel', pause: 'Pause the carousel' },
+  es: { prev: 'Proyecto anterior', next: 'Proyecto siguiente', ring: 'Carrusel de proyectos', pause: 'Pausar el carrusel', of: 'de' },
+  en: { prev: 'Previous project', next: 'Next project', ring: 'Project carousel', pause: 'Pause the carousel', of: 'of' },
 }
 
 function Video({ src }: { src: string }) {
@@ -54,7 +56,7 @@ function Video({ src }: { src: string }) {
   )
 }
 
-function Caption({ project }: { project: Project }) {
+function Caption({ project, count }: { project: Project; count?: string }) {
   const { t, lang } = useT()
   const text = useProjectText(project)
   const location = useLocation()
@@ -62,9 +64,13 @@ function Caption({ project }: { project: Project }) {
     <>
       <p className={styles.name}>{text.name}</p>
       <p className={styles.kicker}>{text.kicker}</p>
-      <Link to={localePath(lang, `/p/${project.slug}`)} state={{ backgroundLocation: location }} className={styles.open}>
-        {t.projects.open}
-      </Link>
+      <div className={styles.openRow}>
+        <Link to={localePath(lang, `/p/${project.slug}`)} state={{ backgroundLocation: location }} className={styles.open}>
+          {t.projects.open}
+        </Link>
+        {/* Oculto al lector: la lista ya da la posición y aquí solo añadiría anuncios */}
+        {count && <span className={styles.count} aria-hidden>{count}</span>}
+      </div>
     </>
   )
 }
@@ -308,7 +314,8 @@ export default function Ring() {
     d.down = false
     if (!s.dragging) return
     s.dragging = false
-    const v = performance.now() - d.lastT > 90 ? 0 : d.v
+    // Tope: algunos navegadores juntan eventos y la velocidad medida sale enorme.
+    const v = performance.now() - d.lastT > 90 ? 0 : Math.max(-FLING_MAX, Math.min(FLING_MAX, d.v))
     const from = Math.round(d.angle / STEP)
     let k = Math.round((s.angle + v * 0.3) / STEP)
     const dx = e.clientX - d.x
@@ -323,10 +330,10 @@ export default function Ring() {
   const onFace = (i: number) => (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
     const s = c.current
-    if (s.moved) {
-      s.moved = false
-      return e.preventDefault()
-    }
+    // detail 0 es teclado: tras un arrastre no debe tragarse el primer Enter
+    const dragged = s.moved
+    s.moved = false
+    if (dragged && e.detail !== 0) return e.preventDefault()
     if (i !== (mobile ? front : frontIndex(s.move?.to ?? s.angle))) {
       e.preventDefault()
       setLive(true)
@@ -429,7 +436,7 @@ export default function Ring() {
                 animate={{ opacity: 1, y: 0, transition: { duration: reduced ? 0 : 0.4, delay: reduced ? 0 : 0.1, ease: easeOutExpo } }}
                 exit={{ opacity: 0, y: reduced ? 0 : -10, transition: { duration: reduced ? 0 : 0.18, ease: 'easeIn' } }}
               >
-                <Caption project={projects[front]!} />
+                <Caption project={projects[front]!} count={mobile ? `${front + 1} ${l.of} ${N}` : undefined} />
               </motion.div>
             </AnimatePresence>
           </div>

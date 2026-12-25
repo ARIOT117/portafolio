@@ -64,19 +64,19 @@ export const method = {
     },
     {
       title: { es: 'Entrega con evidencia', en: 'Delivery with evidence' },
-      text: { es: 'Capturas, cifras medianas y límites por escrito. Si algo no está probado, lo digo.', en: 'Screenshots, median figures and limits in writing. If something is not tested, I say so.' },
+      text: { es: 'Capturas, cifras medidas y límites por escrito. Si algo no está probado, lo digo.', en: 'Screenshots, measured figures and limits in writing. If something is not tested, I say so.' },
     },
   ],
   auditTitle: { es: 'Este portafolio, revisado con Lanza Proof', en: 'This portfolio, reviewed with Lanza Proof' },
   auditNote: {
-    es: 'Estas cifras son del 12 de diciembre de 2026 y corresponden a la versión anterior del portafolio, no a la que ves ahora. Medianas de 5 corridas sobre el sitio publicado, antes y después de aquella renovación, en la misma máquina y con las mismas condiciones. Son pruebas automáticas: no sustituyen una revisión con lector de pantalla.',
-    en: 'These figures are from December 12, 2026 and belong to the previous version of this portfolio, not the one you are seeing. Medians of 5 runs on the published site, before and after that redesign, same machine and conditions. These are automated checks: they do not replace a screen reader review.',
+    es: 'Estas cifras son del 25 de diciembre de 2026. Medianas de 5 corridas sobre el sitio publicado, la versión anterior del portafolio contra el rediseño, en la misma máquina y con las mismas condiciones. Son pruebas automáticas: no sustituyen una revisión con lector de pantalla.',
+    en: 'These figures are from December 25, 2026. Medians of 5 runs on the published site, the previous version of this portfolio against the redesign, same machine and conditions. These are automated checks: they do not replace a screen reader review.',
   },
 } as const
 
 /**
  * Resultado real de la auditoría de este portafolio con Lanza Proof.
- * Medianas de 5 corridas de Lighthouse sobre producción (ariot117.vercel.app), antes (29b378, commit aab0f59) y después (3cee0e).
+ * Medianas de 5 corridas de Lighthouse sobre producción (ariot117.vercel.app), antes (3cee0e, 2026-12-12, versión anterior) y después (971e01, commit 1f770c1).
  * Mientras sea null, el bloque no se muestra.
  */
 export interface QualityAudit {
@@ -87,13 +87,13 @@ export interface QualityAudit {
 }
 
 export const qualityAudit: QualityAudit | null = {
-  runId: '3cee0e',
-  date: '2026-12-12',
-  commit: '7ac401f',
+  runId: '971e01',
+  date: '2026-12-25',
+  commit: '1f770c1',
   facts: [
-    { value: '87 → 91', label: { es: 'Rendimiento en móvil', en: 'Mobile performance' } },
-    { value: '3.0 → 1.9 s', label: { es: 'LCP en móvil', en: 'Mobile LCP' } },
-    { value: '91 → 100', label: { es: 'SEO', en: 'SEO' } },
-    { value: '24 → 10', label: { es: 'Incidencias, ninguna crítica ni alta', en: 'Issues, none critical or high' } },
+    { value: '91 → 96', label: { es: 'Rendimiento en móvil', en: 'Mobile performance' } },
+    { value: '1.9 → 1.0 s', label: { es: 'LCP en móvil', en: 'Mobile LCP' } },
+    { value: '96 → 100', label: { es: 'Buenas prácticas', en: 'Best practices' } },
+    { value: '10 → 9', label: { es: 'Incidencias, todas de gravedad baja', en: 'Issues, all low severity' } },
   ],
 }

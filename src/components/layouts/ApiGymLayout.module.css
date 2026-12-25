@@ -36,7 +36,7 @@
 .hero {
   max-width: 76rem;
   margin-inline: auto;
-  padding: var(--space-8) var(--gutter) var(--space-7);
+  padding: 6rem var(--gutter) var(--space-7);
   display: grid;
   gap: var(--space-7);
   align-items: center;
@@ -369,9 +369,6 @@
   margin: 0;
   padding: var(--space-5);
   overflow-x: auto;
-  /* Las cadenas largas se parten en lugar de cortarse sin aviso en pantallas angostas */
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   line-height: 1.7;
@@ -381,7 +378,7 @@
 
 .codeCap {
   padding: var(--space-3) var(--space-5);
-  border-block-start: 1px solid var(--ag-line);
+  border-block-end: 1px solid var(--ag-line);
   font-size: var(--text-xs);
   color: var(--ag-ink-2);
 }

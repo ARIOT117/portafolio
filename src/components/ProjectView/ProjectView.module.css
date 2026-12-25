@@ -6,6 +6,11 @@
   outline: none;
 }
 
+.view:focus-visible {
+  border-radius: 0;
+  outline: none;
+}
+
 .bg {
   position: absolute;
   inset: 0;
@@ -74,7 +79,8 @@
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   color: var(--color-ink);
-  font-size: var(--text-sm);
+  /* Tope en vw: con texto al 200 % no debe chocar con el selector de idioma */
+  font-size: min(var(--text-sm), 5vw);
   font-weight: var(--weight-medium);
   box-shadow: 0 2px 10px rgb(0 0 0 / 0.14);
   transition:
@@ -110,12 +116,12 @@
 
 .lang button {
   position: relative;
-  min-width: 2.5rem;
+  min-width: min(2.5rem, 11vw);
   min-height: 1.75rem;
   padding-inline: var(--space-2);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-size: min(var(--text-xs), 4.5vw);
   color: inherit;
 }
 

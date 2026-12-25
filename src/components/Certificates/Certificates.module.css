@@ -94,14 +94,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .peek {
-    display: none;
-  }
-}
-
-@media (max-width: 639px) and (hover: none) {
-  .peek {
-    display: block;
-    width: 9rem;
+    width: 100%;
   }
 }
 

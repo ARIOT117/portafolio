@@ -313,7 +313,7 @@ export default function EclipseRojoLayout({ project }: { project: Project }) {
                 ))}
               </ul>
             </Build>
-            <Build as="figure" i={2} blur={false} className={styles.shot}>
+            <Build as="figure" i={2} className={styles.shot}>
               <Picture src={project.assets.cover} sizes="(min-width: 700px) 50vw, 100vw" alt={pick(L.screenAlt, lang)} loading="lazy" width={1440} height={900} />
             </Build>
           </div>
@@ -324,7 +324,7 @@ export default function EclipseRojoLayout({ project }: { project: Project }) {
             <h2 id="er-scan" className={styles.h2}>{pick(L.scanTitle, lang)}</h2>
           </Build>
           <Build as="p" i={1} className={styles.lead}>{pick(L.scanIntro, lang)}</Build>
-          <Build i={2} blur={false}>
+          <Build i={2}>
             <ScanFrame reduced={reduced} lang={lang} />
           </Build>
         </ScrollScene>
@@ -336,7 +336,7 @@ export default function EclipseRojoLayout({ project }: { project: Project }) {
           <ul className={styles.board}>
             {evidence.map((e, i) => (
               <ScrollScene as="li" key={e.src}>
-                <Build i={i % 3} blur={false}>
+                <Build i={i % 3}>
                   <figure className={styles.card}>
                     <div className={styles.cardMedia}>
                       <Picture

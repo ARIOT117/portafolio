@@ -46,7 +46,7 @@ export const es = {
     viewSite: 'Ver sitio',
     viewRepo: 'Ver repositorio',
     play: 'Jugar',
-    showcase: 'Ver la app',
+    showcase: 'Ver la vitrina en GitHub',
     next: 'Siguiente proyecto',
     publication: 'Publicación',
     privateRepo: 'Repositorio privado',

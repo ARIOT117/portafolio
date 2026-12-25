@@ -16,31 +16,17 @@ import { useReducedMotionSafe } from '../../styles/motion'
    sale de MotionValues: sin re-render por fotograma.
 
    Posiciones en fracción del alto del visor (0 = arriba, 1 = abajo):
-   - Construcción: el borde superior recorre 1 → 0.88 (opacidad 0→1, y 40→0,
-     desenfoque 8→0). Cada índice de la secuencia empieza un poco después.
+   - Construcción: el borde superior recorre 1 → 0.94 (opacidad 0→1, y 40→0).
+     Cada índice de la secuencia empieza un poco después.
    - Lo que ya está a la vista con scrollTop 0 nace construido. Si la página no
      llega a scroll suficiente para construir lo de abajo, la construcción se
      comprime al scroll disponible. */
 const ENTER_FROM = 1
-const ENTER_TO = 0.88
-const ENTER_STEP = 0.01
+const ENTER_TO = 0.94
+const ENTER_STEP = 0.005
 const ENTER_Y = 40
-const BLUR = 8
-const MAX_BLUR_HEIGHT = 0.22
-
-type Mode = 'static' | 'lite' | 'full'
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
-
-/** Desenfoque solo en escritorio con puntero fino; en móvil, solo opacidad y transform. */
-function useSceneMode(): Mode {
-  const reduced = useReducedMotionSafe()
-  const [fine] = useState(
-    () => typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 768px) and (pointer: fine)').matches,
-  )
-  if (reduced) return 'static'
-  return fine ? 'full' : 'lite'
-}
 
 /* ---------- Scroll compartido por contenedor ---------- */
 
@@ -100,14 +86,13 @@ const pageTop = (el: HTMLElement | null) => {
 interface Metrics {
   /** Borde superior en coordenadas del contenido desplazable. */
   top: number
-  height: number
   vh: number
   max: number
   /** Medido con scrollTop 0 y ya a la vista: nace construido. */
   built0: boolean
 }
 
-const NO_METRICS: Metrics = { top: 0, height: 0, vh: 0, max: 0, built0: true }
+const NO_METRICS: Metrics = { top: 0, vh: 0, max: 0, built0: true }
 
 function measure(el: HTMLElement, root: Root): Metrics {
   const win = isWindow(root)
@@ -119,7 +104,6 @@ function measure(el: HTMLElement, root: Root): Metrics {
   const rest = y < 2
   return {
     top,
-    height: el.offsetHeight,
     vh,
     max: Math.max(0, scrollH - vh),
     built0: rest && (top - y) / vh < ENTER_FROM,
@@ -139,7 +123,6 @@ function progress(m: Metrics, y: number, i: number): number {
 interface BuildOpts {
   i?: number
   line?: boolean
-  blur?: boolean
 }
 
 /**
@@ -147,12 +130,11 @@ interface BuildOpts {
  * componentes que no son `<Build>`, p. ej. `Link`). El ref es obligatorio:
  * de él sale la posición del elemento.
  */
-export function useBuildStyle({ i = 0, line = false, blur = true }: BuildOpts = {}): {
+export function useBuildStyle({ i = 0, line = false }: BuildOpts = {}): {
   ref: RefObject<HTMLElement | null>
   style: Record<string, unknown> | undefined
 } {
-  const mode = useSceneMode()
-  const animate = mode !== 'static'
+  const animate = !useReducedMotionSafe()
   const ref = useRef<HTMLElement>(null)
   const metrics = useRef<Metrics>(NO_METRICS)
   const [yMv] = useState(() => motionValue(0))
@@ -193,15 +175,10 @@ export function useBuildStyle({ i = 0, line = false, blur = true }: BuildOpts = 
 
   const e = useTransform([yMv, ready], () => progress(metrics.current, yMv.get(), i))
   const y = useTransform(e, (a) => (1 - a) * ENTER_Y)
-  const filter = useTransform(e, (a) => {
-    // Rasterizar un desenfoque sobre piezas grandes es caro: ahí solo opacidad y movimiento
-    const px = metrics.current.height > metrics.current.vh * MAX_BLUR_HEIGHT ? 0 : (1 - a) * BLUR
-    return px < 0.05 ? 'none' : `blur(${px.toFixed(2)}px)`
-  })
 
   if (!animate) return { ref, style: undefined }
   if (line) return { ref, style: { scaleX: e, transformOrigin: '0% 50%' } }
-  return { ref, style: { opacity: e, y, ...(mode === 'full' && blur ? { filter } : null) } }
+  return { ref, style: { opacity: e, y } }
 }
 
 type SceneTag = 'section' | 'div' | 'header' | 'footer' | 'ul' | 'li'
@@ -250,13 +227,11 @@ type BuildProps = Omit<ComponentPropsWithoutRef<'div'>, 'children'> & {
   i?: number
   /** Variante línea: se dibuja con scaleX 0→1 desde la izquierda. */
   line?: boolean
-  /** Desenfoque (apágalo sobre contenido 3D). */
-  blur?: boolean
   children?: ReactNode
 }
 
-export function Build({ as = 'div', i = 0, line = false, blur = true, style: userStyle, children, ...rest }: BuildProps) {
-  const { ref, style } = useBuildStyle({ i, line, blur })
+export function Build({ as = 'div', i = 0, line = false, style: userStyle, children, ...rest }: BuildProps) {
+  const { ref, style } = useBuildStyle({ i, line })
   const Tag = buildTags[as] as ElementType
   return (
     <Tag ref={ref as never} {...rest} style={userStyle || style ? { ...userStyle, ...style } : undefined}>
