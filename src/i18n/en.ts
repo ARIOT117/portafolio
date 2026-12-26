@@ -176,7 +176,7 @@ export const en: Dict = {
     role: [
       'Mi Linux Migration: a desktop app in Rust and Tauri 2, with a GUI and a command line',
       '.milinux backup format, safe restore and tests in virtual machines',
-      'milinux.app landing: hero, scroll cards and the final CTA (July 2026)',
+      'milinux.app website: I contributed ideas and helped Christian build it; I made the hero, scroll cards and the final CTA (July 2026)',
       'Profile and script flow: Arch Linux, a personal-machine filter and button fixes',
     ],
     credits:

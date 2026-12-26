@@ -1,6 +1,10 @@
 /* Deja asomar Proyectos al final de la primera pantalla */
 .hero {
+  position: relative;
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-6);
   min-height: calc(100svh - 9.5rem);
   padding: 5.5rem clamp(20px, 4.5vw, 64px) var(--space-6);
 }
@@ -76,6 +80,13 @@
   margin-block-start: var(--space-6);
   font-size: var(--text-sm);
   color: var(--color-ink-3);
+}
+
+/* La firma ocupa la mitad derecha: el texto se queda en la izquierda */
+@media (min-width: 1024px) {
+  .role {
+    max-width: min(44ch, 45vw);
+  }
 }
 
 @media (max-width: 767px) {

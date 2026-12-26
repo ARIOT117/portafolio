@@ -1,0 +1,213 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Geist; src: url(../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2); font-weight: 100 900 }
+@font-face { font-family: Figtree; src: url(../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2); font-weight: 300 900 }
+@font-face { font-family: Manrope; src: url(../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2); font-weight: 200 800 }
+@font-face { font-family: Inter; src: url(../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2); font-weight: 100 900 }
+@font-face { font-family: Bricolage; src: url(../../src/assets/fonts/bricolage/bricolage-grotesque.woff2); font-weight: 200 800 }
+@font-face { font-family: Rajdhani; src: url(../../node_modules/@fontsource/rajdhani/files/rajdhani-latin-700-normal.woff2); font-weight: 700 }
+@font-face { font-family: Barlow; src: url(../../node_modules/@fontsource/barlow/files/barlow-latin-900-normal.woff2); font-weight: 900 }
+* { margin: 0; padding: 0; box-sizing: border-box }
+html, body { width: 1440px; height: 900px; overflow: hidden }
+section { position: relative; width: 1440px; height: 900px; overflow: hidden; display: none }
+section.on { display: block }
+section * { position: absolute; display: block }
+h1 { z-index: 5; line-height: .92; letter-spacing: -.035em }
+h1 span, h1 em { position: static; display: block; font-style: normal; white-space: nowrap }
+p, p b { position: static }
+p b { display: inline }
+
+/* ardang */
+#ardang { background: #16151a; font-family: Figtree }
+#ardang .app { left: 560px; top: 40px; width: 1150px; transform: perspective(1400px) rotateY(-28deg) rotate(4deg); opacity: .3 }
+#ardang h1 { left: 80px; top: 110px; color: #f4efe4; font-size: 184px; font-weight: 900 }
+#ardang h1 em { color: #e8b04b }
+#ardang .note { background: #ece6da; border-radius: 18px; box-shadow: -20px 40px 70px #000b }
+#ardang .note i { height: 22px; border-radius: 11px; background: #16151a2e; left: 44px }
+#ardang .big { z-index: 6; left: 610px; top: 520px; width: 790px; height: 330px; padding: 50px 40px; transform: rotate(-5deg); font-size: 76px; line-height: 1.28; font-weight: 800; color: #16151a }
+#ardang .big p { white-space: nowrap }
+#ardang .big mark { background: #f2b63d; padding: 0 12px; border-radius: 8px }
+
+/* lanza-proof */
+#lanza-proof { background: #c4f24a; font-family: Geist; color: #16180b }
+#lanza-proof h1 { left: 76px; top: 80px; font-size: 200px; font-weight: 900 }
+#lanza-proof[lang=en] h1 { font-size: 190px }
+#lanza-proof .win { left: 420px; top: 500px; width: 1100px; height: 620px; background: #fff; border-radius: 24px; border: 8px solid #16180b; transform: rotate(-5deg); overflow: hidden; box-shadow: 30px 40px 0 #3f4a12 }
+#lanza-proof .bar { left: 0; top: 0; right: 0; height: 64px; background: #16180b }
+#lanza-proof .bar i { top: 20px; width: 24px; height: 24px; border-radius: 50%; background: #c4f24a }
+#lanza-proof .win img { left: 0; top: -142px; width: 1800px }
+#lanza-proof .lens { z-index: 6; left: 965px; top: 305px; width: 440px; height: 440px; border-radius: 50%; border: 34px solid #16180b; background: #fff; box-shadow: 24px 30px 60px #0006, inset 0 0 40px #3f4a1266; overflow: hidden }
+#lanza-proof .lens b { left: 0; right: 0; top: 66px; text-align: center; font-size: 190px; font-weight: 900; letter-spacing: -.05em; color: #16180b }
+#lanza-proof .lens svg { left: 118px; top: 268px }
+#lanza-proof .grip { z-index: 5; left: 1315px; top: 700px; width: 90px; height: 330px; background: #16180b; border-radius: 45px; transform: rotate(-40deg) }
+
+/* lanza */
+#lanza { background: #0a0a0b; font-family: Bricolage; color: #fafaf7 }
+#lanza .photo { left: 560px; top: 0; width: 880px; height: 900px; background: url(../../public/projects/lanza/inicio.webp) 100% 50% / auto 1010px; clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%); filter: brightness(1.55) saturate(1.2) }
+#lanza .cut { left: 560px; top: 0; width: 320px; height: 900px; background: #c4f24a; clip-path: polygon(94% 0, 100% 0, 6% 100%, 0 100%) }
+#lanza h1 { left: 80px; top: 70px; font-size: 190px; font-weight: 800; text-shadow: 0 8px 40px #000 }
+#lanza h1 em { color: #c4f24a }
+#lanza .site { z-index: 6; left: 800px; top: 520px; width: 640px; height: 470px; background: #fafaf7; border-radius: 28px; transform: rotate(-8deg); box-shadow: -30px 40px 80px #000c }
+#lanza .site i { border-radius: 16px; background: #0a0a0b }
+#lanza .mark { left: 90px; top: 660px; width: 200px; height: 200px; background: #c4f24a; border-radius: 44px; transform: rotate(-6deg) }
+
+/* milinux */
+#milinux { background: #d3d5fd; font-family: Inter; color: #17153a }
+#milinux h1 { left: 80px; top: 55px; font-size: 200px; font-weight: 900; letter-spacing: -.05em }
+#milinux .floor { left: 0; right: 0; bottom: 0; height: 120px; background: #8b8fe0 }
+#milinux .pc { top: 560px; width: 320px; height: 220px; border: 20px solid #17153a; border-radius: 22px; background: #fff }
+#milinux .pc::before { content: ''; position: absolute; left: 112px; top: 200px; width: 56px; height: 70px; background: #17153a }
+#milinux .pc::after { content: ''; position: absolute; left: 60px; top: 254px; width: 160px; height: 24px; border-radius: 12px; background: #17153a }
+#milinux .pc b { left: 34px; top: 22px; font: 900 130px/130px Inter; letter-spacing: -.04em; color: #d3d5fd }
+#milinux .box { width: 130px; height: 110px; background: #e9a84c; border: 9px solid #17153a; border-radius: 14px; z-index: 4 }
+#milinux .box::before { content: ''; position: absolute; left: 40px; top: 0; width: 32px; height: 44px; background: #fbe2b8 }
+#milinux .lin { z-index: 6; left: 900px; top: 318px; width: 576px; height: 528px; background: url(../../public/projects/milinux/lin/mudanza.png) 0 0 / 4608px 528px no-repeat; image-rendering: pixelated }
+
+/* eclipse-rojo */
+#eclipse-rojo { background: radial-gradient(circle at 70% 40%, #1a1220, #04070d 70%); font-family: Rajdhani; color: #f6f1e8 }
+#eclipse-rojo .stars { inset: 0; background: radial-gradient(circle, #fff 0 3px, transparent 4px) 30px 50px / 263px 221px, radial-gradient(circle, #8fc8d8 0 2px, transparent 3px) 100px 10px / 157px 187px; opacity: .7 }
+#eclipse-rojo .mars { left: 690px; top: -70px; width: 1040px; height: 1040px; border-radius: 50%; background: url(../../public/projects/eclipse-rojo/mars-texture.webp) 40% 50% / auto 100%; box-shadow: 0 0 90px #c1440eaa }
+#eclipse-rojo .mars::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 130px -60px 170px #04070ddd, inset -20px 20px 60px #ffb07066 }
+#eclipse-rojo h1 { left: 76px; top: 70px; font-size: 230px; line-height: .82; letter-spacing: -.01em; text-transform: uppercase; text-shadow: 0 10px 40px #000 }
+#eclipse-rojo h1 em { color: #ff6a2b }
+#eclipse-rojo[lang=en] h1 { font-size: 214px }
+#eclipse-rojo svg { left: 0; top: 0; z-index: 4 }
+#eclipse-rojo .badge { z-index: 6; left: 76px; top: 630px; padding: 26px 40px 20px; background: #f6c445; color: #180c04; border-radius: 26px; transform: rotate(-4deg); box-shadow: 0 24px 50px #000c; line-height: 1; white-space: nowrap }
+#eclipse-rojo .badge b { position: static; font-size: 108px }
+#eclipse-rojo .badge u { position: static; font-size: 68px; text-decoration: none; margin-top: 6px }
+
+/* gym-zong */
+#gym-zong { background: #3dd9b8; font-family: Manrope; color: #0b1b20 }
+#gym-zong .disc { left: 740px; top: 60px; width: 920px; height: 920px; border-radius: 50%; border: 130px solid #0f2e36; opacity: .16 }
+#gym-zong h1 { left: 76px; top: 76px; font-size: 176px; font-weight: 800; letter-spacing: -.05em }
+#gym-zong[lang=en] h1 { font-size: 210px }
+#gym-zong .phone { left: 885px; top: 70px; width: 470px; height: 1010px; padding: 18px; background: #0b1b20; border-radius: 72px; transform: rotate(9deg); box-shadow: -40px 50px 80px #0b1b2077; overflow: hidden; z-index: 4 }
+#gym-zong .phone i { left: 18px; top: 18px; width: 434px; height: 974px; border-radius: 56px; background: url(../../public/projects/gym-zong/screen-04.webp) 0 -30px / 100% auto #faf8f4 }
+#gym-zong .bell { left: 90px; top: 650px; width: 760px; height: 160px; transform: rotate(-9deg); z-index: 6; filter: drop-shadow(0 30px 24px #0b1b2066) }
+#gym-zong .bell i { background: #0b1b20; border-radius: 30px; border: 6px solid #faf8f4 }
+
+/* imoney */
+#imoney { background: #ff8a3d; font-family: Figtree; color: #111112 }
+#imoney .hole { left: 740px; top: 150px; width: 900px; height: 900px; border-radius: 50%; background: #111112 }
+#imoney h1 { left: 76px; top: 76px; font-size: 186px; font-weight: 900 }
+#imoney[lang=en] h1 { font-size: 142px }
+#imoney .axo { left: 810px; top: 360px; width: 620px; z-index: 4; transform: rotate(-8deg) }
+#imoney .coin { width: 150px; height: 150px; border-radius: 50%; background: #ffd65c; border: 14px solid #b8791a; text-align: center; font: 900 96px/122px Figtree; color: #8a560c; z-index: 6; box-shadow: 0 20px 30px #0006 }
+#imoney .ticket { left: 140px; top: 630px; width: 520px; height: 420px; background: #fffaf0; transform: rotate(-9deg); z-index: 5; box-shadow: 0 30px 60px #0007; padding: 46px 44px; font-weight: 900; font-size: 92px; letter-spacing: -.03em }
+#imoney .ticket i { left: 44px; height: 22px; background: #11111233; border-radius: 11px }
+
+/* apigym */
+#apigym { background: #0b1b20; font-family: Barlow; color: #f4fbf9 }
+#apigym .floor { left: 700px; top: 800px; width: 800px; height: 24px; background: #3dd9b8 }
+#apigym h1 { left: 76px; top: 110px; letter-spacing: -.02em }
+#apigym h1 b { position: static; display: block; font-size: 400px; line-height: .86; color: #3dd9b8 }
+#apigym h1 span { font-size: 124px; line-height: 1 }
+#apigym img { width: 820px; height: 820px; top: 60px }
+
+/* catstore */
+#catstore { background: #a84129; font-family: Bricolage; color: #fff6e8 }
+#catstore h1 { left: 76px; top: 56px; font-size: 208px; font-weight: 800 }
+#catstore h1 em { color: #ffd9a0 }
+#catstore .cat { left: 857px; top: 46px; width: 537px; height: 854px; background: url(../../public/projects/catstore/home.webp) -1120px -147px / 1886px 1179px }
+#catstore svg { left: 620px; top: 610px }
+</style>
+
+<section id="ardang">
+  <img class="app" src="../../public/projects/ardang/conversacion.webp">
+  <h1></h1>
+  <div class="note" style="left:1010px;top:60px;width:340px;height:250px;transform:rotate(11deg)"><i style="top:60px;width:200px;background:#c98d1f"></i><i style="top:116px;width:250px"></i><i style="top:172px;width:170px"></i></div>
+  <div class="note" style="left:1120px;top:300px;width:300px;height:210px;transform:rotate(-13deg)"><i style="top:54px;width:200px"></i><i style="top:108px;width:150px;background:#f2b63d"></i></div>
+  <div class="note big"></div>
+</section>
+
+<section id="lanza-proof">
+  <h1></h1>
+  <div class="win"><div class="bar"><i style="left:30px"></i><i style="left:68px"></i><i style="left:106px"></i></div><div style="left:0;top:64px;right:0;bottom:0;overflow:hidden"><img src="../../public/projects/lanza-proof/lighthouse-lanza.webp"></div></div>
+  <div class="grip"></div>
+  <div class="lens"><b>100</b><svg width="140" height="90" viewBox="0 0 140 90"><path d="M10 45l40 35L130 8" fill="none" stroke="#5d7a0c" stroke-width="22" stroke-linecap="round"/></svg></div>
+</section>
+
+<section id="lanza">
+  <div class="photo"></div><div class="cut"></div>
+  <h1></h1>
+  <div class="site"><i style="left:44px;top:44px;width:90px;height:34px;background:#c4f24a"></i><i style="left:44px;top:120px;width:420px;height:52px"></i><i style="left:44px;top:192px;width:320px;height:52px"></i><i style="left:44px;top:284px;width:250px;height:86px;border-radius:43px;background:#c4f24a"></i></div>
+  <svg class="mark" viewBox="-4 -4 32 32"><path d="M5 11.5 12 5l7 6.5M5 19l7-6.5 7 6.5" fill="none" stroke="#0a0a0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</section>
+
+<section id="milinux">
+  <div class="floor"></div>
+  <h1></h1>
+  <div class="pc" style="left:90px;background:#9aa0ae"></div>
+  <div class="pc" style="left:630px;background:#17153a"><b>&gt;_</b></div>
+  <div class="box" style="left:270px;top:494px;transform:rotate(-24deg)"></div>
+  <div class="box" style="left:440px;top:456px;transform:rotate(6deg)"></div>
+  <div class="box" style="left:610px;top:486px;transform:rotate(28deg)"></div>
+  <div class="lin"></div>
+</section>
+
+<section id="eclipse-rojo">
+  <div class="stars"></div><div class="mars"></div>
+  <svg width="1440" height="900" viewBox="0 0 1440 900"><ellipse cx="1150" cy="450" rx="480" ry="170" transform="rotate(-24 1150 450)" fill="none" stroke="#2fb8d6" stroke-width="8" stroke-dasharray="30 22"/>
+    <g transform="translate(1220 607) rotate(-28) scale(1.3)"><rect x="-110" y="-26" width="70" height="52" fill="#2fb8d6"/><rect x="40" y="-26" width="70" height="52" fill="#2fb8d6"/><rect x="-44" y="-8" width="88" height="16" fill="#f6f1e8"/><rect x="-28" y="-36" width="56" height="72" rx="14" fill="#f6f1e8"/></g></svg>
+  <h1></h1>
+  <div class="badge"></div>
+</section>
+
+<section id="gym-zong">
+  <div class="disc"></div>
+  <h1></h1>
+  <div class="phone"><i></i></div>
+  <div class="bell"><i style="left:110px;top:58px;width:540px;height:44px"></i><i style="left:60px;top:0;width:80px;height:160px"></i><i style="left:0;top:28px;width:66px;height:104px"></i><i style="left:620px;top:0;width:80px;height:160px"></i><i style="left:694px;top:28px;width:66px;height:104px"></i></div>
+</section>
+
+<section id="imoney">
+  <div class="hole"></div>
+  <h1></h1>
+  <img class="axo" src="../../public/projects/imoney/ajolote-perfil.webp">
+  <div class="ticket">$87.50<i style="top:190px;width:400px"></i><i style="top:244px;width:300px"></i></div>
+  <div class="coin" style="left:740px;top:680px;transform:rotate(-18deg)">$</div>
+  <div class="coin" style="left:1230px;top:200px;transform:rotate(22deg) scale(1.15)">$</div>
+  <div class="coin" style="left:1010px;top:110px;transform:rotate(-30deg) scale(.7)">$</div>
+</section>
+
+<section id="apigym">
+  <div class="floor"></div>
+  <img src="../../public/projects/apigym/0043/frame-00.svg" style="left:480px;opacity:.16">
+  <img src="../../public/projects/apigym/0043/frame-01.svg" style="left:570px;opacity:.38">
+  <img src="../../public/projects/apigym/0043/frame-02.svg" style="left:670px">
+  <h1></h1>
+</section>
+
+<section id="catstore">
+  <div class="cat"></div>
+  <h1></h1>
+  <svg width="300" height="260" viewBox="0 0 300 260"><g fill="none" stroke="#fff6e8" stroke-width="16" stroke-linecap="round"><path d="M80 70c-24-22 22-34 0-60M140 70c-24-22 22-34 0-60"/><path d="M212 122h26a34 34 0 0 1 0 68h-30"/></g><path d="M20 100h200v60a80 80 0 0 1-80 80h-40a80 80 0 0 1-80-80z" fill="#fff6e8"/><g fill="#a84129"><ellipse cx="120" cy="178" rx="28" ry="22"/><circle cx="84" cy="148" r="12"/><circle cx="108" cy="134" r="12"/><circle cx="136" cy="134" r="12"/><circle cx="158" cy="148" r="12"/></g></svg>
+</section>
+
+<script>
+// Cada línea del gancho; la que va entre *asteriscos* toma el color de acento.
+const T = {
+  ardang: { es: ['Pregúntale', 'a tus', '*notas*'], en: ['Ask', 'your', '*notes*'] },
+  'lanza-proof': { es: ['¿Tu sitio', 'aprueba?'], en: ['Does your', 'site pass?'] },
+  lanza: { es: ['Software', 'para tu', '*negocio*'], en: ['Software', 'for your', '*business*'] },
+  milinux: { es: ['Múdate', 'a Linux'], en: ['Move', 'to Linux'] },
+  'eclipse-rojo': { es: ['Tu misión', '*a Marte*'], en: ['Your mission', '*to Mars*'] },
+  'gym-zong': { es: ['Entrena', 'sin', 'internet'], en: ['Train', 'offline'] },
+  imoney: { es: ['¿A dónde', 'va tu', 'dinero?'], en: ['Where does', 'your money', 'go?'] },
+  apigym: { es: ['<b>1,257</b>', 'ejercicios', 'animados'], en: ['<b>1,257</b>', 'animated', 'exercises'] },
+  catstore: { es: ['Café', 'con', '*gatos*'], en: ['Coffee', 'with', '*cats*'] },
+}
+const EXTRA = {
+  '#ardang .big': { es: '<p>«…cada dos días,</p><p><mark>al amanecer</mark>»</p>', en: '<p>“…every two days,</p><p><mark>at dawn</mark>”</p>' },
+  '#eclipse-rojo .badge': { es: '<b>1er lugar local</b><u>NASA Space Apps 2026</u>', en: '<b>1st place local</b><u>NASA Space Apps 2026</u>' },
+}
+const q = new URLSearchParams(location.search)
+const slug = q.get('slug') ?? 'ardang'
+const lang = q.get('lang') ?? 'es'
+const s = document.getElementById(slug)
+s.classList.add('on')
+s.lang = lang
+s.querySelector('h1').innerHTML = T[slug][lang].map((l) => (l[0] === '*' ? `<em>${l.slice(1, -1)}</em>` : l[0] === '<' ? l : `<span>${l}</span>`)).join('')
+for (const [sel, text] of Object.entries(EXTRA)) document.querySelector(sel).innerHTML = text[lang]
+</script>

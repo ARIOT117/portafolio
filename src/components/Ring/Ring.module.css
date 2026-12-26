@@ -20,7 +20,6 @@
   position: relative;
   height: calc(var(--w) * 0.86);
   margin: 24px calc(var(--pad) * -1) 0;
-  perspective: calc(var(--w) * 4.3);
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
@@ -50,6 +49,7 @@
   border-radius: 12px;
   background: #c9cacf;
   pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
 }
 .face:focus-visible {
   outline: 2px solid #fff;
@@ -176,40 +176,33 @@
   outline-offset: 3px;
 }
 
-/* Móvil: sin anillo; fila con scroll-snap nativo, centrada y con las vecinas asomando */
-.row {
-  display: flex;
-  gap: 10px;
-  margin: 28px calc(var(--pad) * -1) 0;
-  padding: 4px 8vw;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.row::-webkit-scrollbar {
-  display: none;
-}
-.rowItem {
-  flex: 0 0 84vw;
-  scroll-snap-align: center;
-}
-.rowItem .face {
-  position: relative;
-  aspect-ratio: 16 / 10;
-}
-
+/* Angosto: la pantalla frontal ocupa casi todo el ancho y los controles van junto al anillo */
 @media (max-width: 767px) {
   .root {
+    --w: 80vw;
     padding-top: 56px;
     padding-bottom: 64px;
   }
+  .stage {
+    height: calc(var(--w) * 1.05);
+    margin-top: 16px;
+  }
+  .ring {
+    margin-top: calc(var(--w) * -0.42);
+  }
   .foot {
-    margin-top: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    margin-top: 12px;
     margin-bottom: -24px;
   }
+  .controls {
+    order: -1;
+    align-self: center;
+  }
   .caption {
-    min-height: 196px;
+    min-height: 208px;
   }
 }
 

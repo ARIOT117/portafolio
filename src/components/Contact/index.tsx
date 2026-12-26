@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL, WHATSAPP_NUMBER } from '../../content/contact'
 import { useT } from '../../i18n/context'
 import styles from './Contact.module.css'
+import Signature from './Signature'
 
 const WHATSAPP_TEXT = {
   es: 'Hola Diego, vi tu portafolio y me gustaría platicar contigo.',
@@ -65,6 +66,7 @@ export default function Contact() {
         <p className={styles.status} role="status" aria-live="polite">
           {copied ? t.contact.copied : ''}
         </p>
+        <Signature />
       </div>
     </section>
   )

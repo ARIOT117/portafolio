@@ -2,12 +2,12 @@
 
 Corte: 25 de diciembre de 2026. Rama `renovacion-integral`.
 
-Todo lo de este documento sale del código. Archivos principales: `src/styles/motion.ts`, `src/styles/tokens.css`, `src/components/Intro/`, `src/components/motion/ScrollScene.tsx`, `src/components/Ring/`, `src/components/case/` y `src/components/ProjectView/`. La librería es `motion/react` (v14); no se añadió ninguna dependencia de animación.
+Todo lo de este documento sale del código. Archivos principales: `src/styles/motion.ts`, `src/styles/tokens.css`, `src/components/Intro/`, `src/components/motion/ScrollScene.tsx`, `src/components/Ring/`, `src/components/case/` y `src/components/ProjectView/`. La librería es `motion/react` (v14); la única escena WebGL es el muñeco del inicio (`three`, carga diferida).
 
 ## 1. Principios
 
-1. Movimiento con propósito. Cada animación hace una de tres cosas: orienta (la marca vuela a la Nav, la pantalla crece hasta ser la página), construye (el anillo se ensambla al llegar) o muestra estado (el carrusel avanza, el caption cambia). El único movimiento continuo es la deriva del anillo, con botón de pausa. En la home solo Hero y Proyectos tienen entrada.
-2. Nunca bloquea. La intro se salta con cualquier gesto, el scroll nunca se desactiva, el carrusel se detiene si el usuario lo toca y ninguna animación espera a que termine otra para dejar leer.
+1. Movimiento con propósito. Cada animación hace una de tres cosas: orienta (la marca vuela a la Nav, la pantalla crece hasta ser la página), construye (el anillo se ensambla al llegar) o muestra estado (el carrusel avanza, el caption cambia). El único movimiento continuo es el giro del anillo, con botón de pausa. En la home solo Hero y Proyectos tienen entrada.
+2. Nunca bloquea. La intro se salta con cualquier gesto, el scroll nunca se desactiva, el carrusel sigue el dedo mientras se arrastra y ninguna animación espera a que termine otra para dejar leer.
 3. Todo tiene un estado reducido. Con `prefers-reduced-motion: reduce` el contenido aparece ya armado, sin intro, sin carrusel animado y sin vuelos. Ver la sección 9.
 4. Barato en equipos modestos. La intro automática es corta (1 s), se evita el desenfoque en móvil, se pausan las animaciones fuera de pantalla y como mucho hay un video montado.
 5. Una sola fuente de tiempos. La línea de tiempo de la intro vive en `INTRO_TIMELINE` y se comparte con el CSS por variables `--t-*`. Las curvas y duraciones viven en `tokens.css` y se espejan en `motion.ts`.
@@ -100,18 +100,17 @@ Con movimiento reducido no se aplica ningún estilo: el contenido está siempre 
 
 ## 4. Anillo de proyectos
 
-`src/components/Ring/`. Anillo 3D real: radio 1.6 anchos de pantalla, cámara a 4.3 anchos, inclinado 8° para que las traseras asomen. Solo cambian el `transform` del anillo y la opacidad de una capa oscura por cara.
+`src/components/Ring/`. Anillo 3D real: radio 1.6 anchos de pantalla, cámara a 4.3 anchos, inclinado 8° para que las traseras asomen. Bajo 768 px es el mismo anillo con otra geometría: pantalla de 80vw, radio 1.42, cámara a 3.4 e inclinación de 13°. Solo cambian el `transform` del anillo y la opacidad de una capa oscura por cara.
 
 | Qué | Cómo |
 |---|---|
 | Entrada | Una vez: giro de 110° que desacelera en 1.7 s, con escala de 0.86 a 1 y fundido |
-| Reposo | Deriva lineal de 3.5° a cada lado del frente durante 3.8 s |
-| Avance | 1.35 s con curva de quinto grado que empalma con la velocidad de la deriva (`cyclePose`) |
-| Clic, flechas y arrastre | Salida inmediata y freno suave (0.45 a 1.2 s); el arrastre es 1:1 con inercia |
-| Pausa | Hover sobre una pantalla, foco o botón frenan la deriva poco a poco; un avance empezado termina. Sección fuera de vista, pestaña oculta o diálogo abierto detienen el bucle |
-| Video | Entra a menos de 6.5° del frente y sale a media vuelta |
+| Giro | Continuo a 7° por segundo, sin reposo (lo pidió Diego: «que nunca pare»). En celular va de 0.4x con una pantalla centrada a 1.6x entre dos, sin llegar a cero (`dwell`) |
+| Clic, flechas y arrastre | Se suman al giro, así que no hay parada al terminar (0.45 a 1.2 s); el arrastre es 1:1 con inercia |
+| Pausa | Solo el botón y el foco visible de teclado, con freno suave; el mouse no lo frena. Sección fuera de vista, pestaña oculta o diálogo abierto detienen el bucle |
+| Abrir | La pantalla frontal se centra en 180 ms y después vuela |
+| Video | Vista previa: solo con el mouse encima de la pantalla frontal. En táctil no hay |
 | Pie | Cruce de opacidad y desplazamiento; `aria-live` solo tras interactuar |
-| Móvil | Fila con `scroll-snap`, sin anillo |
 
 ## 5. Diagramas y galería
 
@@ -154,6 +153,8 @@ Entrada directa, enlaces de la lista u otras secciones, o movimiento reducido: f
 | Nav | La marca llega volando (`layoutId`); el grupo derecho aparece con fundido | 400 ms y 600 ms (retraso 0.3 s) |
 | Nav, sección activa | Cambio de color del enlace con `aria-current` | 180 ms |
 | Hero | El bloque sube 18 px una vez | 800 ms |
+| Firma del inicio | Un muñeco 3D de Diego entra, agita la lata, pinta «ARIOT117» y se queda a un lado (`src/components/Tag/`). Una vez por carga, después de la intro; al terminar el bucle se detiene y solo queda un parpadeo ocasional. Sin WebGL el alias se pinta solo | 5.7 s |
+| Firma de Contacto | Firma en aerosol junto a «Hablemos», sin muñeco: sus 5 trazos se pintan en orden con CSS (`src/components/Contact/Signature.tsx`) la primera vez que se ve el 40 %. Una vez por carga; sin `IntersectionObserver` sale completa | 1.4 s |
 | Video de la portada de Lanza | En bucle y sin sonido; se pausa fuera de vista y tiene botón. Con movimiento reducido no arranca solo | |
 | Diálogo de constancias | Fundido del fondo y subida de la tarjeta | 320 ms y 600 ms |
 
@@ -192,7 +193,9 @@ Resortes definidos en `motion.ts`: `soft` (260, 32, 1), `layout` (220, 30, 1) y 
 | Intro | No se muestra. El botón de repetir tampoco |
 | Hero | El bloque no se desplaza (`y: 0`) y usan `reducedTransition` |
 | `ScrollScene` y `Build` | Modo `static`: sin estilos, el contenido siempre está armado |
-| Anillo | Quieto: sin entrada, deriva, giro, video ni botón de pausa. Flechas y clics cambian al instante |
+| Firma del inicio | Alias pintado y muñeco en su pose final, sin animación |
+| Firma de Contacto | Completa desde el principio |
+| Anillo | Quieto: sin entrada, giro, video ni botón de pausa. Flechas y clics cambian al instante |
 | Diagrama y galería | Las reglas de movimiento están dentro de `@media (prefers-reduced-motion: no-preference)`: se ve el estado final desde el principio |
 | Diálogo de proyecto | Sin vuelo. Aparece con fundido de 150 ms, sin escala |
 | Diálogo de constancias | Sin animación |
@@ -202,10 +205,10 @@ Resortes definidos en `motion.ts`: `soft` (260, 32, 1), `layout` (220, 30, 1) y 
 | Opción | Decisión | Por qué |
 |---|---|---|
 | GSAP | Descartada | `motion` ya estaba instalada y cubre resortes, `layoutId` y animación imperativa. Sumar otra librería de animación duplicaría peso. |
-| Canvas o WebGL | Descartado | Un lienzo para la intro o el fondo costaría rendimiento en equipos sin GPU. La intro se resolvió con SVG y CSS. El anillo de proyectos usa solo CSS 3D. |
+| Canvas o WebGL | Solo en las firmas del inicio y de Contacto (esta, sin WebGL) | Para la intro o el fondo costaría rendimiento en equipos sin GPU: la intro usa SVG y CSS, y el anillo CSS 3D. El muñeco sí lo necesita; `three` (145 kB gzip) se descarga aparte y al terminar solo dibuja un parpadeo ocasional. |
 | Video de fondo o loops | Descartado | Rompería la identidad de papel y costaría rendimiento en equipos sin GPU (`ASSET_INVENTORY.md`). |
 | Partículas | Descartadas | Decoración sin función, con costo continuo de pintura. No dicen nada del trabajo. |
 | Sonido en la intro | Descartado | Obligaba a añadir un control más y peso a la primera carga, para una intro que se ve una vez por sesión (`ASSET_INVENTORY.md`). |
 | Texturas de papel en mapa de bits | Descartadas | El papel ya es un color plano; una textura subiría el peso de cada pantalla sin ayudar a leer. |
 
-Criterio común: sin dependencias pesadas. El `package.json` solo trae `motion`, `react`, `react-dom` y `react-router` en tiempo de ejecución, además de fuentes.
+Criterio común: sin dependencias pesadas en la primera carga. El `package.json` trae `motion`, `react`, `react-dom`, `react-router` y `three` (diferida) en tiempo de ejecución, además de fuentes.

@@ -6,6 +6,7 @@ import { localePath } from '../../i18n/localePath'
 import { easeOutExpo, reducedTransition, useReducedMotionSafe } from '../../styles/motion'
 import { useIntroPhase } from '../Intro/introStore'
 import { OpenProjectContext } from '../ProjectView/context'
+import Tag from '../Tag'
 import styles from './Hero.module.css'
 
 export default function Hero() {
@@ -41,6 +42,7 @@ export default function Hero() {
           <span>{t.hero.location}</span> <span>{t.hero.about}</span>
         </p>
       </motion.div>
+      <Tag />
     </section>
   )
 }

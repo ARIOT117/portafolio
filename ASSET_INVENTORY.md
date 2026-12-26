@@ -55,3 +55,7 @@ Los activos de los cinco proyectos anteriores (Eclipse Rojo, Gym Zong, ApiGym, i
 ## 3. Formatos y optimización
 
 `npm run images` (`scripts/optimize-images.mjs`) genera AVIF y variantes WebP por ancho y escribe `src/content/imageVariants.json`, que usa el componente `Picture`. Se agregaron los anchos de origen 1280 (variantes 640 y 960) y 2880 (variantes 960 y 1440).
+
+## 4. Miniaturas del anillo (25 dic 2026)
+
+`public/projects/<slug>/miniatura-{es,en}.{webp,avif}` y sus variantes `-640` y `-960`, para los nueve proyectos. Son composiciones propias en HTML, CSS y SVG, sin IA ni fotos descargadas. La fuente está en `scripts/miniaturas/index.html` y se regeneran con `CHROMIUM=/ruta/al/binario node scripts/miniaturas/generar.mjs`. Usan material ya inventariado (capturas, logos, foto de fondo del sitio de Lanza, textura de Marte, gato de la portada de CATSTORE, figura SVG de ApiGym y el sprite `mudanza` de Lin, escalado sin redibujar y con el permiso descrito arriba). La cita de ARDANG sale de la bóveda ficticia (traducida en la versión EN) y el «100» de Lanza Proof es el de su informe de Lighthouse sobre un build local.

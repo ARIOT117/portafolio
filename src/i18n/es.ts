@@ -176,7 +176,7 @@ export const es = {
     role: [
       'Mi Linux Migration: app de escritorio en Rust y Tauri 2, con interfaz y línea de comandos',
       'Formato de respaldo .milinux, restauración segura y pruebas en máquinas virtuales',
-      'Landing de milinux.app: hero, tarjetas con scroll y CTA final (julio de 2026)',
+      'Página milinux.app: aporté ideas y ayudé a Christian a construirla; hice el hero, las tarjetas con scroll y el CTA final (julio de 2026)',
       'Flujo de perfil y script: Arch Linux, filtro a equipos personales y arreglos del botón',
     ],
     credits:

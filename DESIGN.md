@@ -8,7 +8,7 @@ Stack: Vite 8, React 19, TypeScript, `motion/react`, `react-router` 8, CSS Modul
 
 ## 1. Dirección actual
 
-Corte: 25 de diciembre de 2026. Fondo blanco neutro (`#fafafa`), tinta casi negra (`#0e0e10`), botones en tinta. El ultramar `#2a479a` queda solo para foco y enlaces. El color lo ponen las capturas, sobre un escenario casi negro (`#0a0a0b`) en Proyectos.
+Corte: 25 de diciembre de 2026. Fondo blanco neutro (`#fafafa`), tinta casi negra (`#0e0e10`), botones en tinta. El ultramar `#2a479a` queda para foco, enlaces, el grafiti del inicio y la firma de Contacto. El color lo ponen las miniaturas de los proyectos, sobre un escenario casi negro (`#0a0a0b`) en Proyectos.
 
 Se conservan Geist, la intro de ARIOT117 (decodificación y vuelo de la marca a la Nav) y las vistas de proyecto con sus tonos propios. Se retiraron las carpetas, sus portadas y el lenguaje "plano de taller" de la home e intro.
 
@@ -101,7 +101,7 @@ Orden en `src/App.tsx`: `Hero`, `Ring` (Proyectos), `Profile`, `Certificates`, `
 | Sección | Id | Contenido |
 |---|---|---|
 | Hero | `inicio` | Nombre (5.5 rem como máximo), rol, premio de NASA Space Apps, dos botones y ubicación con disponibilidad |
-| Proyectos | `proyectos` | Anillo 3D de 9 pantallas (fila deslizable bajo 768 px), pie del proyecto al frente y lista con nombre, tipo y estado |
+| Proyectos | `proyectos` | Anillo 3D de 9 miniaturas, también en celular, pie del proyecto al frente y lista con nombre, tipo y estado |
 | Quién soy | `perfil` | Presentación y cuatro competencias con evidencia y enlaces |
 | Constancias | `constancias` | Una fila por evento; la constancia se asoma al apuntar o enfocar y abre su diálogo |
 | Cómo trabajo | `metodo` | Tres líneas. La auditoría con Lanza Proof vive en el caso de Lanza Proof |
@@ -111,7 +111,7 @@ La Nav marca la sección activa con `aria-current="location"`.
 
 ## 5. Proyectos
 
-El orden de `src/content/projects.ts` es el del anillo, la lista y "Siguiente proyecto". Las pantallas salen de `SCREENS` en `src/components/Ring/Screen.tsx`; Lanza e iMoney usan como póster el primer cuadro de su video (`demo.mp4`).
+El orden de `src/content/projects.ts` es el del anillo, la lista y "Siguiente proyecto". Cada pantalla es una miniatura tipo YouTube (gancho de 5 palabras o menos, un sujeto grande y la paleta del proyecto), en español e inglés. Se generan con `scripts/miniaturas/`; `src/components/Ring/Screen.tsx` elige por idioma.
 
 ## 6. Páginas de proyecto
 
