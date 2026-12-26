@@ -153,7 +153,7 @@ Entrada directa, enlaces de la lista u otras secciones, o movimiento reducido: f
 | Nav | La marca llega volando (`layoutId`); el grupo derecho aparece con fundido | 400 ms y 600 ms (retraso 0.3 s) |
 | Nav, sección activa | Cambio de color del enlace con `aria-current` | 180 ms |
 | Hero | El bloque sube 18 px una vez | 800 ms |
-| Firma del inicio | Un muñeco 3D de Diego entra, agita la lata, pinta «ARIOT117» y se queda a un lado (`src/components/Tag/`). Una vez por carga, después de la intro; al terminar el bucle se detiene y solo queda un parpadeo ocasional. Sin WebGL el alias se pinta solo | 5.7 s |
+| Firma del inicio | Un muñeco 3D de Diego entra, agita la lata, pinta «ARIOT117» y se queda a un lado (`src/components/Tag/`). Una vez por carga, después de la intro; al terminar el bucle se detiene y solo queda un parpadeo ocasional. Sin WebGL el mismo muñeco sale grabado (`muneco.webm`, de `scripts/muneco`, con la firma al reloj del video); en Safari, con movimiento reducido o si el video falla, solo su cuadro final | 5.7 s |
 | Firma de Contacto | Firma en aerosol junto a «Hablemos», sin muñeco: sus 5 trazos se pintan en orden con CSS (`src/components/Contact/Signature.tsx`) la primera vez que se ve el 40 %. Una vez por carga; sin `IntersectionObserver` sale completa | 1.4 s |
 | Video de la portada de Lanza | En bucle y sin sonido; se pausa fuera de vista y tiene botón. Con movimiento reducido no arranca solo | |
 | Diálogo de constancias | Fundido del fondo y subida de la tarjeta | 320 ms y 600 ms |

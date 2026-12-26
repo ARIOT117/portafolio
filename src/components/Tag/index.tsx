@@ -2,6 +2,7 @@ import { useContext, useEffect, useId, useRef } from 'react'
 import { useReducedMotionSafe } from '../../styles/motion'
 import { useIntroPhase } from '../Intro/introStore'
 import { OpenProjectContext } from '../ProjectView/context'
+import { createRecording, type Recording } from './fallback'
 import { createSignature, T } from './reveal'
 import type { Scene } from './scene'
 import { sprayTexture } from './spray'
@@ -31,7 +32,7 @@ export default function Tag() {
     const svg = host.querySelector('svg')!
     const signature = createSignature(svg)
     let scene: Scene | null = null
-    let failed = false
+    let recording: Recording | null = null
     let dead = false
     let visible = typeof IntersectionObserver === 'undefined'
     let t = reduced ? T.end : elapsed
@@ -43,10 +44,11 @@ export default function Tag() {
       const tip = signature.at(t)
       scene?.render(t, tip)
     }
-    const running = () => visible && !document.hidden && (scene !== null || failed)
+    const running = () => visible && !document.hidden && (scene !== null || recording !== null)
     const frame = (now: number) => {
-      // Tope para que una pausa larga no salte la coreografía
-      t = Math.min(T.end, t + Math.min(0.1, last ? (now - last) / 1000 : 0))
+      // Con grabación manda su reloj, para que mano y trazo coincidan.
+      // Sin ella, tope para que una pausa larga no salte la coreografía
+      t = Math.min(T.end, recording?.time() ?? t + Math.min(0.1, last ? (now - last) / 1000 : 0))
       last = now
       draw()
       if (t < T.end) raf = requestAnimationFrame(frame)
@@ -67,6 +69,7 @@ export default function Tag() {
     const update = () => {
       cancelAnimationFrame(raf)
       last = 0
+      recording?.play(running() && t < T.end)
       if (!running()) return
       if (t < T.end) raf = requestAnimationFrame(frame)
       else {
@@ -74,10 +77,12 @@ export default function Tag() {
         idle()
       }
     }
-    // Sin escena (sin WebGL o falló la carga) la firma se pinta sola
+    // Sin escena (sin WebGL o falló la carga) entra el muñeco grabado
     const fallback = () => {
-      failed = true
-      t = Math.max(t, T.shake)
+      recording = createRecording(host, t, (to) => {
+        t = Math.max(t, to)
+        update()
+      })
       update()
     }
 
@@ -127,6 +132,7 @@ export default function Tag() {
       observer?.disconnect()
       document.removeEventListener('visibilitychange', update)
       scene?.dispose()
+      recording?.dispose()
     }
   }, [ready, reduced])
 

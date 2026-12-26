@@ -10,7 +10,9 @@
 }
 
 .svg,
-.tag canvas {
+.tag canvas,
+.tag video,
+.tag img {
   position: absolute;
   inset: 0;
   /* Puede salirse de la caja hasta el borde de la pantalla */
@@ -19,6 +21,13 @@
 
 .svg {
   width: 100%;
+  height: 100%;
+}
+
+/* La grabación trae el mismo aire a la derecha que scripts/muneco/generar.mjs */
+.tag video,
+.tag img {
+  width: calc(100% * 1216 / 1200);
   height: 100%;
 }
 
