@@ -3,6 +3,7 @@ import {
   BufferGeometry,
   CapsuleGeometry,
   CatmullRomCurve3,
+  Color,
   CylinderGeometry,
   DoubleSide,
   Float32BufferAttribute,
@@ -83,7 +84,7 @@ function scalpGeometry() {
   for (let i = 0; i < position.count; i++) {
     p.fromBufferAttribute(position, i)
     const theta = Math.abs(Math.atan2(p.x, p.z))
-    const limit = theta < 1 ? 36 + theta * 36 : theta < 1.9 ? 72 + (theta - 1) * 8 : Math.min(118, 79 + (theta - 1.9) * 80)
+    const limit = theta < 1.4 ? 36 + Math.max(0, theta - 0.25) * 32 : theta < 1.9 ? 73 + (theta - 1.4) * 12 : Math.min(118, 79 + (theta - 1.9) * 80)
     const phi = Math.min(Math.acos(p.y / HEAD_R), (limit * Math.PI) / 180)
     p.copy(onHead((Math.atan2(p.x, p.z) * 180) / Math.PI, (phi * 180) / Math.PI, 1.04))
     position.setXYZ(i, p.x, p.y, p.z)
@@ -92,69 +93,117 @@ function scalpGeometry() {
   return geometry
 }
 
-/** Mechón: cinta gruesa y achatada sobre una curva, pegada a la cabeza y terminada en punta. */
-function lock(points: Vector3[], width: number, thickness: number) {
-  const curve = new CatmullRomCurve3(points)
-  const N = 28
-  const M = 12
+type Strand = [number, number, number][]
+
+/**
+ * Líneas de peinado del lado izquierdo, [theta, phi, radio] de la raíz a la punta; la última mete la punta
+ * hacia la cabeza para que el borde tenga grosor. Van de la frente a la nuca y la piel del lado es continua.
+ */
+const STRANDS: Strand[] = [
+  // Vuelta de abajo: cierra el canto para que no se vea hueco contra la frente
+  [[0, 43, 1.04], [8, 43, 1.03], [15, 50, 1.03], [21, 60, 1.03], [27, 69, 1.03], [34, 73, 1.03], [45, 78, 1.05], [59, 79, 1.13], [54, 78, 1.07]],
+  // Canto de la cortina: curva en S que baja hasta el final de la ceja y se abre en la sien
+  [[0, 41, 1.09], [8, 40, 1.14], [15, 49, 1.14], [20, 62, 1.13], [25, 73, 1.12], [33, 79, 1.13], [46, 81, 1.17], [60, 80, 1.17], [55, 78, 1.09]],
+  [[0, 34, 1.12], [9, 28, 1.22], [23, 33, 1.29], [33, 47, 1.27], [39, 63, 1.23], [47, 76, 1.21], [55, 82, 1.22], [66, 85, 1.2], [60, 83, 1.1]],
+  [[0, 21, 1.13], [21, 17, 1.27], [45, 28, 1.33], [58, 46, 1.3], [65, 62, 1.26], [69, 75, 1.23], [73, 87, 1.23], [83, 96, 1.31], [76, 92, 1.11]],
+  // Encima de la oreja
+  [[0, 9, 1.14], [52, 12, 1.26], [72, 32, 1.31], [83, 52, 1.29], [89, 68, 1.25], [91, 81, 1.24], [92, 91, 1.23], [99, 101, 1.3], [93, 96, 1.08]],
+  [[180, 9, 1.14], [112, 20, 1.23], [112, 43, 1.26], [113, 62, 1.23], [113, 79, 1.2], [115, 93, 1.18], [117, 105, 1.18], [122, 115, 1.25], [118, 108, 1.07]],
+  // Nuca
+  [[180, 22, 1.12], [146, 33, 1.21], [141, 56, 1.22], [139, 76, 1.19], [138, 96, 1.13], [137, 112, 1.1], [135, 126, 1.11], [137, 137, 1.18], [135, 130, 1.02]],
+  [[180, 37, 1.09], [180, 49, 1.18], [180, 64, 1.2], [180, 80, 1.17], [180, 97, 1.12], [180, 113, 1.09], [180, 126, 1.09], [180, 137, 1.14], [180, 130, 1.0]],
+]
+
+const HAIR_LOW = new Color('#2b170d')
+const HAIR_MID = new Color('#4b2c1a')
+const HAIR_SHINE = new Color('#7c4e30')
+
+/** Superficie que pasa por todas las líneas de peinado, con surcos en su dirección y reflejo arriba. */
+function sheet(strands: Vector3[][], clumps: number, mirrored: boolean) {
+  const U = 88
+  const V = 34
+  const along = strands.map((points) => new CatmullRomCurve3(points).getPoints(V))
   const position: number[] = []
+  const color: number[] = []
   const index: number[] = []
-  const p = new Vector3()
-  const side = new Vector3()
-  const out = new Vector3()
-  for (let i = 0; i <= N; i++) {
-    const t = i / N
-    curve.getPoint(t, p)
-    const tangent = curve.getTangent(t)
-    side.crossVectors(tangent, p).normalize()
-    out.crossVectors(side, tangent).normalize()
-    // Nace angosto, se abre y remata en punta
-    const taper = Math.sin(Math.PI * (0.16 + 0.84 * t ** 0.8)) ** 0.8
-    for (let j = 0; j <= M; j++) {
-      const a = (j / M) * Math.PI * 2
-      const groove = 1 + 0.16 * Math.sin(a * 5)
-      const w = Math.cos(a) * width * taper
-      const h = Math.sin(a) * thickness * taper * groove
-      position.push(p.x + side.x * w + out.x * h, p.y + side.y * w + out.y * h, p.z + side.z * w + out.z * h)
-      if (i < N && j < M) {
-        const k = i * (M + 1) + j
-        const n = k + M + 1
-        index.push(k, k + 1, n, n, k + 1, n + 1)
+  const tone = new Color()
+  for (let i = 0; i <= U; i++) {
+    const u = i / U
+    const across = new CatmullRomCurve3(along.map((points) => points[0]!), false, 'centripetal')
+    // Mechones anchos: lomo redondo y surco angosto
+    const ridge = Math.abs(Math.sin(u * Math.PI * clumps)) ** 0.45
+    for (let j = 0; j <= V; j++) {
+      const v = j / V
+      across.points = along.map((points) => points[j]!)
+      const p = across.getPoint(u)
+      const swell = Math.sin(Math.PI * clamp01(v * 0.9 + 0.04))
+      // Vetas finas dentro de cada mechón
+      const strand = Math.abs(Math.sin(u * Math.PI * clumps * 3)) ** 0.6
+      // Hacia la nuca las capas se enciman: unas salen más y bajan más que otras
+      const nape = clamp01((u - 0.55) / 0.2)
+      const layer = Math.sin(u * 21) * nape * clamp01((v - 0.45) / 0.3)
+      p.multiplyScalar(1 + ((ridge - 0.75) * 0.075 * (1 - nape * 0.5) + (strand - 0.65) * 0.022) * swell + layer * 0.045)
+      // Puntas desparejas: cada mechón remata a un largo distinto
+      p.y += ((1 - ridge ** 3) * 9 * (1 - nape * 0.6) + Math.sin(u * 17 + clumps) * 6) * clamp01((v - 0.55) / 0.3) - layer * 15
+      position.push(p.x, p.y, p.z)
+      const shine = clamp01((p.y - 40) / 55) * clamp01(1 - Math.abs(v - 0.3) / 0.25) * (p.z > -30 ? 1 : 0.3)
+      tone.lerpColors(HAIR_LOW, HAIR_MID, clamp01(ridge * 0.55 + strand * 0.45))
+      tone.lerp(HAIR_SHINE, shine * ridge * strand)
+      color.push(tone.r, tone.g, tone.b)
+      if (i < U && j < V) {
+        const k = i * (V + 1) + j
+        const n = k + V + 1
+        // El espejo invierte las caras: se reordenan para que la de fuera quede al frente en los dos lados
+        if (!mirrored) index.push(k, k + 1, n, n, k + 1, n + 1)
+        else index.push(k, n, k + 1, n, n + 1, k + 1)
       }
     }
   }
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(position, 3))
+  geometry.setAttribute('color', new Float32BufferAttribute(color, 3))
   geometry.setIndex(index)
   geometry.computeVertexNormals()
   return geometry
 }
 
-/** [tono, ancho, grosor, puntos [theta, phi, radio]] del lado izquierdo; el derecho es su espejo corrido por la raya. */
-const LOCKS: [number, number, number, [number, number, number][]][] = [
-  // Cortinas: suben desde la raya y caen curvas sobre la frente y la sien
-  [1, 20, 9, [[2, 30, 1.03], [13, 28, 1.21], [30, 46, 1.2], [42, 66, 1.14], [50, 85, 1.09], [62, 98, 1.14]]],
-  [0, 21, 10, [[10, 10, 1.05], [34, 24, 1.25], [52, 48, 1.24], [61, 70, 1.17], [62, 92, 1.11], [55, 106, 1.14]]],
-  // Patilla delante de la oreja
-  [1, 12, 8, [[46, 12, 1.08], [64, 36, 1.2], [70, 60, 1.17], [68, 86, 1.1], [65, 110, 1.07], [57, 122, 1.08]]],
-  // Encima y detrás de la oreja, con las puntas levantadas
-  [0, 18, 9, [[92, 8, 1.06], [106, 36, 1.2], [116, 64, 1.18], [120, 90, 1.13], [112, 110, 1.2]]],
-  [1, 19, 9, [[130, 8, 1.05], [134, 44, 1.19], [134, 80, 1.15], [128, 106, 1.09], [120, 122, 1.14]]],
-  // Nuca
-  [0, 22, 9, [[164, 10, 1.05], [162, 50, 1.17], [160, 86, 1.12], [150, 112, 1.06], [144, 128, 1.1]]],
-]
+/** Mechón: cinta achatada que nace angosta y remata en punta. */
+function lock(points: Vector3[], width: number, thickness: number) {
+  const curve = new CatmullRomCurve3(points)
+  const geometry = new TubeGeometry(curve, 20, 1, 10)
+  const position = geometry.getAttribute('position')
+  const p = new Vector3()
+  const centre = new Vector3()
+  const out = new Vector3()
+  const side = new Vector3()
+  const offset = new Vector3()
+  for (let i = 0; i < position.count; i++) {
+    const t = Math.floor(i / 11) / 20
+    curve.getPointAt(t, centre)
+    out.copy(centre).normalize()
+    side.crossVectors(curve.getTangentAt(t), out).normalize()
+    offset.fromBufferAttribute(position, i).sub(centre)
+    const taper = Math.sin(Math.PI * (0.12 + 0.86 * t)) ** 0.7
+    p.copy(centre)
+      .addScaledVector(side, offset.dot(side) * width * taper)
+      .addScaledVector(out, offset.dot(out) * thickness * taper)
+    position.setXYZ(i, p.x, p.y, p.z)
+  }
+  geometry.computeVertexNormals()
+  return geometry
+}
 
-function addHair(skull: Group, dark: MeshStandardMaterial, light: MeshStandardMaterial) {
+function addHair(skull: Group, dark: MeshStandardMaterial, sheen: MeshStandardMaterial) {
   add(skull, scalpGeometry(), dark)
   for (const side of [-1, 1]) {
-    LOCKS.forEach(([tone, width, thickness, points], i) => {
-      // La raya va corrida hacia un lado y ningún par queda exactamente igual
-      const bent = points.map(([theta, phi, r]) => onHead(side * theta + 7 * Math.max(0, 1 - theta / 60), phi + (side > 0 ? i % 3 : -(i % 2)) * 3, r))
-      add(skull, lock(bent, width * 1.14, thickness * 1.1), (tone === 1) === side > 0 ? light : dark)
-    })
+    // Raya corrida hacia un lado; la cortina contraria va más llena
+    const full = side < 0 ? 1.025 : 0.98
+    const at = ([theta, phi, r]: [number, number, number]) =>
+      onHead(side * theta + 8 * Math.max(0, 1 - theta / 60), phi + (side > 0 && theta > 20 ? 1.5 : 0), r > 1.15 ? r * full : r)
+    add(skull, sheet(STRANDS.map((strand) => strand.map(at)), side > 0 ? 5 : 6, side < 0), sheen)
+    // Patilla delante de la oreja
+    add(skull, lock(([[68, 54, 1.13], [74, 74, 1.12], [76, 89, 1.07], [74, 101, 1.04]] as Strand).map(at), 12, 4), dark)
   }
-  // Un mechón suelto sobre la frente
-  add(skull, lock([onHead(10, 24, 1.08), onHead(20, 36, 1.18), onHead(30, 52, 1.11), onHead(29, 66, 1.06)], 7, 4), light)
 }
 
 /** Punto sobre la superficie de la cara (elipsoide de la cabeza). */
@@ -165,8 +214,14 @@ function face(x: number, y: number, lift = 0) {
 
 export function createFigure() {
   const skin = flesh('#d7a48a')
-  const hair = vinyl('#4e2c1b', 0.48)
-  const hairLight = vinyl('#754a2f', 0.42)
+  const hair = vinyl('#361f14', 0.6)
+  // Blanco para que el color lo pongan los vértices
+  const sheen = vinyl('#ffffff', 0.58)
+  sheen.vertexColors = true
+  // La cara de dentro de cada lámina va en sombra; con luz se ve como un parche gris
+  sheen.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  if (!gl_FrontFacing) gl_FragColor.rgb *= 0.65;')
+  }
   const brow = vinyl('#2e1a10', 0.6)
   const jacket = vinyl('#33201a', 0.4)
   const rib = vinyl('#0f0c0c', 0.7)
@@ -230,7 +285,7 @@ export function createFigure() {
   }
   cranium.computeVertexNormals()
   add(skull, cranium, skin).scale.set(1, 1.04, 0.96)
-  addHair(skull, hair, hairLight)
+  addHair(skull, hair, sheen)
   for (const side of [-1, 1]) add(skull, new SphereGeometry(19, 20, 14), skin, side * 99, -16, 2).scale.set(0.5, 1.1, 0.8)
   const eyes = [-1, 1].map((side) => {
     const eye = new Group()
