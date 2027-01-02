@@ -1,6 +1,34 @@
-# Portafolio de Diego Esparza (ARIOT117)
+<div align="center">
 
-Sitio personal publicado en https://ariot117.vercel.app. Muestra nueve proyectos en un anillo de pantallas. Cuatro de ellos (ARDANG, Lanza Proof, Lanza y Mi Linux) tienen caso de estudio completo. Está en español y en inglés, con el inglés en `/en`.
+# Portafolio de Diego Esparza
+
+**Sitio personal de ARIOT117: nueve proyectos en un anillo de pantallas, en español y en inglés**
+
+![React 19](https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Vite 8](https://img.shields.io/badge/Vite_8-646CFF?style=flat&logo=vite&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat&logo=threedotjs&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat&logo=vitest&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
+
+[Ver el sitio](https://ariot117.vercel.app) · [English version](https://ariot117.vercel.app/en) · [Correr el proyecto](#correr-el-proyecto) · [Reportar un error](https://github.com/ARIOT117/portafolio/issues)
+
+</div>
+
+---
+
+![Inicio del portafolio: nombre, presentación y un muñeco de Diego](docs/capturas/inicio.webp)
+
+## Qué es
+
+Mi sitio personal. Muestra nueve proyectos en un anillo de pantallas. Cuatro de ellos (ARDANG, Lanza Proof, Lanza y Mi Linux) tienen caso de estudio completo. Está en español y en inglés, con el inglés en `/en`.
+
+## Capturas
+
+| | |
+| --- | --- |
+| ![Anillo de proyectos con la pantalla de ARDANG al frente](docs/capturas/proyectos.webp) | ![Caso de estudio de ARDANG con su captura y ficha técnica](docs/capturas/caso.webp) |
+| **Proyectos**, en un anillo que gira | **Caso de estudio**, con ficha, decisiones y límites |
 
 ## Correr el proyecto
 
@@ -63,3 +91,11 @@ Los casos de ARDANG y Lanza Proof tienen cada uno una imagen de ambiente generad
 ## Publicar
 
 Vercel publica `main`. No se publica nada sin la aprobación de Diego. Los pasos están en `DEPLOYMENT.md`.
+
+---
+
+<div align="center">
+
+<sub>Hecho por <a href="https://github.com/ARIOT117">Diego Esparza (ARIOT117)</a> · Chihuahua, México · <a href="https://ariot117.vercel.app">Portafolio</a></sub>
+
+</div>
